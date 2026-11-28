@@ -710,7 +710,7 @@ html.sequences-paused .marquee-track,html.sequences-paused .onda i{animation-pla
         </div>
 
         <div class="box rv">
-          <div class="seal" aria-hidden="true"><span data-t="pf.s1"></span><b>−10%</b><span data-t="pf.s2"></span></div>
+          <div class="seal"><span data-t="pf.s1"></span><b>−10%</b><span data-t="pf.s2"></span></div>
           <div>
             <p class="lbl" style="color:var(--stone)" data-t="pf.7"></p>
             <h3 style="margin:14px 0 26px"><span data-t="pf.7c"></span> <em data-t="pf.7ce"></em></h3>
@@ -919,7 +919,7 @@ const T={
 es:{
 "ui.simple":"Versión sencilla","ui.skip":"Saltar al índice","ui.sonido":"Sonido","nav.sobre":"Sobre mí","idx.sobre":"Matanzas, radio, Boa Vista","sobre.h1":"Desde Matanzas","sobre.h2":"hasta Boa Vista",
 "idx.contacto":"WhatsApp · Instagram · LinkedIn",
-"idx.apoyo":"PIX · USD",
+"idx.apoyo":"Libro · contacto",
 "idx.reels":"Edición, contenido, voz",
 "idx.libros":"A la sombra de una tiñosa",
 "idx.foto":"Sesiones desde R$ 80",
@@ -1006,7 +1006,7 @@ es:{
 pt:{
 "ui.simple":"Versão simples","ui.skip":"Saltar para o índice","ui.sonido":"Som","nav.sobre":"Sobre mim","idx.sobre":"Matanzas, rádio, Boa Vista","sobre.h1":"De Matanzas","sobre.h2":"a Boa Vista",
 "idx.contacto":"WhatsApp · Instagram · LinkedIn",
-"idx.apoyo":"PIX · USD",
+"idx.apoyo":"Livro · contato",
 "idx.reels":"Edição, conteúdo, voz",
 "idx.libros":"A la sombra de una tiñosa",
 "idx.foto":"Ensaios a partir de R$ 80",
@@ -1093,7 +1093,7 @@ pt:{
 en:{
 "ui.simple":"Simple version","ui.skip":"Skip to contents","ui.sonido":"Sound","nav.sobre":"About","idx.sobre":"Matanzas, radio, Boa Vista","sobre.h1":"From Matanzas","sobre.h2":"to Boa Vista",
 "idx.contacto":"WhatsApp · Instagram · LinkedIn",
-"idx.apoyo":"PIX · USD",
+"idx.apoyo":"Book · contact",
 "idx.reels":"Editing, content, voice",
 "idx.libros":"A la sombra de una tiñosa",
 "idx.foto":"Sessions from R$ 80",
@@ -1331,6 +1331,7 @@ function renderShop(){
   $("#tiendaTx").textContent=t(open?"tienda.textO":"tienda.textW");
   $("#disc").hidden=!open;
   $("#cTiendaChip").hidden=open;$("#tienda").hidden=!open;document.querySelectorAll('a[href="#tienda"]').forEach(a=>{a.closest("li").hidden=!open;});
+  const chapters=CAPS.filter(id=>!document.getElementById(id)?.hidden);chapters.forEach((id,i)=>{const n=String(i+1).padStart(2,"0");const a=document.querySelector(`#indice a[href="#${id}"] > i`);if(a)a.textContent=n;const b=document.querySelector(`#${id} .num`);if(b)b.textContent=n;});
   $("#shop").innerHTML=open
     ? `<div class="prods">${P.map(p=>`<a class="prod" href="${esc(p.enlace)}" target="_blank" rel="noopener sponsored"><div class="im">${okImg(p.foto)?`<img src="${esc(p.foto)}" alt="" loading="lazy">`:""}</div><div class="tx"><b>${esc(p.nombre)}</b><span>${esc(p.tienda||t("tienda.ver"))} ↗</span></div></a>`).join("")}</div>`
     : `<div class="window" aria-hidden="true"><div class="sign"><b>${esc(t("tienda.espera"))}</b><span>${esc(t("tienda.sign"))}</span></div><div class="sh"><i></i><i></i><i></i></div></div>`;
@@ -1436,10 +1437,11 @@ let lastY=scrollY;
 const CAPS=["fotografia","biblioteca","reels","apoyo","tienda","sobre","contacto"];
 function markSection(){
   let current=null; const line=innerHeight*0.36;
-  for(const id of CAPS){ const el=document.getElementById(id); if(el&&el.getBoundingClientRect().top<=line) current=id; }
+  const visible=CAPS.filter(id=>{const el=document.getElementById(id);return el&&!el.hidden;});
+  for(const id of visible){const el=document.getElementById(id);if(el.getBoundingClientRect().top<=line)current=id; }
   if(markSection.last===current)return;
   $$("#indice a, #menu a").forEach(a=>{ if(current&&a.getAttribute("href")==="#"+current) a.setAttribute("aria-current","location"); else a.removeAttribute("aria-current"); });
-  const chap=$("#chap");if(chap)chap.textContent=current?String(CAPS.indexOf(current)+1).padStart(2,"0")+" / "+String(CAPS.length).padStart(2,"0"):"";
+  const chap=$("#chap");if(chap)chap.textContent=current?String(visible.indexOf(current)+1).padStart(2,"0")+" / "+String(visible.length).padStart(2,"0"):"";
   if(current&&markSection.last&&!document.documentElement.classList.contains("sequences-paused")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){window.ehcCurtain&&window.ehcCurtain();}
   markSection.last=current;
 }

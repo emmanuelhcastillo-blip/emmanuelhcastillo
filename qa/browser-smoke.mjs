@@ -18,6 +18,8 @@ try{
   assert.equal(await page.locator('#tienda').isVisible(),false);
   await page.locator('#inicio').scrollIntoViewIfNeeded();
   await page.evaluate(()=>document.fonts.ready);
+  assert.equal(await page.locator('#chap').textContent(),'','chapter indicator must be empty on cover');
+  assert.equal(await page.locator('#indice li:not([hidden])').count(),6);
   await page.screenshot({path:'qa-evidence/hero-'+width+'.png'});
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true,'horizontal overflow '+width);
   assert.equal(await page.locator('#gal button').count(),8);
