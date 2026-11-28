@@ -47,3 +47,52 @@ jobs:
           path: qa-evidence/
           if-no-files-found: warn
           retention-days: 14
+
+  snapshot:
+    needs: compile
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'experiment/darkroom-audit-20261128'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Store one verified static release in Git
+        shell: bash
+        run: |
+          set -euo pipefail
+          marker=$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$SOURCE_SHA" --jq '.message' | head -1)
+          if [[ "$marker" != "Release V: snapshot exact verified compilation" ]]; then
+            echo "Not the one-time release commit"
+            exit 0
+          fi
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/release/archivo-de-luz-v5" >/dev/null 2>&1; then
+            echo "Release branch already exists; no overwrite"
+            exit 0
+          fi
+          mkdir -p "$RUNNER_TEMP/compiled" "$RUNNER_TEMP/snapshot"
+          gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -n archivo-de-luz-static -D "$RUNNER_TEMP/compiled"
+          python3 - "$RUNNER_TEMP/compiled/archivo-de-luz.zip" "$RUNNER_TEMP/snapshot" "$SOURCE_SHA" <<'PY'
+          import hashlib,json,sys,zipfile,pathlib
+          src,dest,sha=sys.argv[1:]
+          with zipfile.ZipFile(src) as z:
+              m=json.loads(z.read("build-manifest.json"))
+              assert m["source_commit"]==sha
+              expected={f["path"] for f in m["files"]}|{"build-manifest.json"}
+              assert set(z.namelist())==expected
+              assert all(hashlib.sha256(z.read(f["path"])).hexdigest()==f["sha256"] for f in m["files"])
+              assert all(not pathlib.PurePosixPath(p).is_absolute() and ".." not in pathlib.PurePosixPath(p).parts for p in expected)
+              z.extractall(dest)
+          PY
+          cd "$RUNNER_TEMP/snapshot"
+          git init -q -b release
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -qm "Archivo de Luz V compiled from $SOURCE_SHA"
+          gh auth setup-git
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git push origin HEAD:refs/heads/release/archivo-de-luz-v5
