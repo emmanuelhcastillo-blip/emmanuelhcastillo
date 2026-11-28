@@ -186,7 +186,7 @@ function render(){
     <p class="tip">${esc(t("usdTip"))}</p><button class="btn" id="cpUsd">${ic.copy}<span>${esc(t("usdC"))}</span></button><span class="ok" id="okUsd" role="status"></span></div></section>`;
   }
   const prods=S.filter(p=>p&&p.nombre&&okUrl(p.enlace));
-  h+=`<section class="card">${head(ic.bag,"#6b5d4b",t("tiendaT"))}${prods.length?`<p>${esc(t("tiendaO"))}</p>${prods.map(p=>`<a class="prod" href="${esc(p.enlace)}" target="_blank" rel="noopener sponsored">${okImg(p.foto)?`<img src="${esc(p.foto)}" alt="">`:""}<div><b>${esc(p.nombre)}</b><span>${esc(p.tienda||t("ver"))} ↗</span></div></a>`).join("")}`:`<span class="wait">${esc(t("tiendaW"))}</span><p style="margin:0">${esc(t("tiendaP"))}</p>`}</section>`;
+  if(prods.length)h+=`<section class="card">${head(ic.bag,"#6b5d4b",t("tiendaT"))}${prods.length?`<p>${esc(t("tiendaO"))}</p>${prods.map(p=>`<a class="prod" href="${esc(p.enlace)}" target="_blank" rel="noopener sponsored">${okImg(p.foto)?`<img src="${esc(p.foto)}" alt="">`:""}<div><b>${esc(p.nombre)}</b><span>${esc(p.tienda||t("ver"))} ↗</span></div></a>`).join("")}`:`<span class="wait">${esc(t("tiendaW"))}</span><p style="margin:0">${esc(t("tiendaP"))}</p>`}</section>`;
   let c="";
   if(hasWa) c+=a(waHref(""),t("waB"),ic.wa,"wa");
   if(okUrl(E.instagram)) c+=a(E.instagram,t("igB"),ic.ig,"dark");

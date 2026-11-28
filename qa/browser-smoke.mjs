@@ -14,6 +14,8 @@ try{
   await page.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
   await page.goto(base,{waitUntil:'domcontentloaded'});
   await page.locator('#gal button').first().waitFor();
+  assert.equal(await page.locator('#studio').count(),0);
+  assert.equal(await page.locator('#tienda').isVisible(),false);
   await page.locator('#inicio').scrollIntoViewIfNeeded();
   await page.evaluate(()=>document.fonts.ready);
   await page.screenshot({path:'qa-evidence/hero-'+width+'.png'});
@@ -25,6 +27,7 @@ try{
   await page.locator('#gal button').first().click();
   assert.equal(await page.locator('#lb').isVisible(),true);
   await page.locator('#lbNx').click();
+  assert.equal(await page.locator('#lbN').textContent(),'02 / 8');
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('#lb').isVisible(),false);
   assert.equal(await page.locator('#gal button').first().evaluate(e=>e===document.activeElement),true);
