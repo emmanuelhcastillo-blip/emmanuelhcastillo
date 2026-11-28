@@ -55,8 +55,8 @@ function startLight() {
     void main(){
       vec2 q=v-uPos;
       float d=length(q*vec2(0.7,1.2));
-      float halo=smoothstep(0.58,0.05,d);
-      float core=smoothstep(0.18,0.0,d);
+      float halo=1.0-smoothstep(0.05,0.58,d);
+      float core=1.0-smoothstep(0.0,0.18,d);
       float beam=halo*0.62+core*0.38;
       float grain=h(gl_FragCoord.xy)*0.06;
       float a=beam*uAmt*(0.94+grain);
@@ -70,7 +70,9 @@ function startLight() {
   const prog = gl.createProgram();
   gl.attachShader(prog, shader(gl.VERTEX_SHADER, vs));
   gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, fs));
-  gl.linkProgram(prog); gl.useProgram(prog);
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { canvas.remove(); return; }
+  gl.useProgram(prog);
   const buf = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, buf);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
@@ -85,7 +87,7 @@ function startLight() {
   let aim = { x: 0.4, y: 0.64 };
   let cur = { x: 0.4, y: 0.64 };
   let scrollP = 0.15;
-  let id = 0;
+  let id = 0, alive = true;
   const resize = () => {
     const r = frame.getBoundingClientRect();
     const dpr = Math.min(1.15, devicePixelRatio || 1);
@@ -111,23 +113,27 @@ function startLight() {
   };
   const tick = () => {
     id = 0;
+    if (!alive || gl.isContextLost()) return;
     paint();
     if (Math.hypot(aim.x - cur.x, aim.y - cur.y) > 0.004) id = requestAnimationFrame(tick);
   };
   const kick = (p) => {
+    if (!alive) return;
     scrollP = p;
     place();
     if (!id) id = requestAnimationFrame(tick);
   };
-  if (fine) {
-    frame.addEventListener("pointermove", (e) => {
+  const onMove = (e) => {
+      if (!alive) return;
       const r = frame.getBoundingClientRect();
+      if (!r.width || !r.height) return;
       pointer = { x: (e.clientX - r.left) / r.width, y: 1 - (e.clientY - r.top) / r.height };
       place();
       if (!id) id = requestAnimationFrame(tick);
-    }, { passive: true });
-  }
-  mountScene(hero, kick);
+  };
+  if (fine) frame.addEventListener("pointermove", onMove, { passive: true });
+  const stop = mountScene(hero, kick);
+  canvas.addEventListener("webglcontextlost", () => { alive=false; if(id)cancelAnimationFrame(id);stop();frame.removeEventListener("pointermove",onMove);canvas.remove(); }, {once:true});
 }
 
 /* ───────── libro: geometría real ───────── */
@@ -237,6 +243,7 @@ function mountBook() {
   img.decoding = "async";
   img.onload = () => {
     if (!alive) return;
+    try {
     texture = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, texture);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 1);
@@ -245,11 +252,14 @@ function mountBook() {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    if(gl.isContextLost() || gl.getError() !== gl.NO_ERROR) throw new Error("WebGL texture unavailable");
     texReady = true;
     stage.classList.add("live");
     schedule();
+    } catch (_) { if(alive)bookDispose(); }
   };
-  img.onerror = () => { if (alive) { canvas.remove(); } };
+  img.onerror = () => { if(alive)bookDispose(); };
+  if(/^https?:\/\//i.test(src))img.crossOrigin="anonymous";
   img.src = src;
 
   function lit(model) {
@@ -289,7 +299,7 @@ function mountBook() {
 
   function frame() {
     raf = 0;
-    if (!alive) return;
+    if (!alive || gl.isContextLost()) return;
     const rect = stage.getBoundingClientRect();
     if (rect.width < 2 || rect.height < 2) return;
     const dpr = Math.min(1.5, devicePixelRatio || 1);
@@ -330,7 +340,7 @@ function mountBook() {
     if (Math.abs(target - open) >= 0.003 || Math.hypot(vx, vy) > 0) schedule();
   }
   function schedule() {
-    if (!raf) raf = requestAnimationFrame(frame);
+    if (alive && !raf) raf = requestAnimationFrame(frame);
   }
 
   const ui = document.createElement("div");
@@ -378,6 +388,7 @@ function mountBook() {
   const release = () => { dragging = false; if (Math.hypot(vx, vy) > 0.002) schedule(); };
   canvas.addEventListener("pointerup", release);
   canvas.addEventListener("pointercancel", release);
+  canvas.addEventListener("lostpointercapture", release);
 
   const onResize = () => schedule();
   addEventListener("resize", onResize);
@@ -396,11 +407,16 @@ function mountBook() {
     removeEventListener("resize", onResize);
     stopScene();
     ui.remove();
-    const lose = gl.getExtension("WEBGL_lose_context");
-    lose?.loseContext();
+    if(!gl.isContextLost()){
+      if(texture)gl.deleteTexture(texture);
+      [pbuf,ubuf,ibuf].forEach(b=>gl.deleteBuffer(b));
+      gl.deleteProgram(prog);
+      gl.getExtension("WEBGL_lose_context")?.loseContext();
+    }
     canvas.remove();
     stage.classList.remove("live");
   };
+  canvas.addEventListener("webglcontextlost",()=>{if(alive)bookDispose();},{once:true});
   schedule();
 }
 
@@ -431,9 +447,9 @@ const soundOn = () => document.getElementById("sonido")?.getAttribute("aria-pres
 let audioCtx = null;
 function audio() {
   if (!soundOn()) return null;
-  if (!audioCtx) audioCtx = new AudioContext();
-  if (audioCtx.state === "suspended") audioCtx.resume();
-  return audioCtx;
+  const AudioEngine=window.AudioContext||window.webkitAudioContext;
+  if(!AudioEngine)return null;
+  try{if(!audioCtx)audioCtx=new AudioEngine();if(audioCtx.state==="suspended")audioCtx.resume().catch(()=>{});return audioCtx;}catch(_){return null;}
 }
 function noise(seconds, colorFreq, gain) {
   const c = audio();
@@ -529,7 +545,9 @@ function mountCurtain() {
     gl.viewport(0, 0, canvas.width, canvas.height);
   };
   const frame = (t) => {
+    if(gl.isContextLost()||document.hidden){playing=false;canvas.classList.remove("on");return;}
     const p = Math.min(1, (t - t0) / 820);
+    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform1f(uP, p);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     if (p < 1) raf = requestAnimationFrame(frame);
@@ -537,7 +555,7 @@ function mountCurtain() {
   };
   window.ehcCurtain = () => {
     const now = performance.now();
-    if (playing || now - last < 900) return;
+    if (gl.isContextLost() || document.hidden || matchMedia("(prefers-reduced-motion: reduce)").matches || playing || now - last < 900) return;
     last = now;
     resize();
     canvas.classList.add("on");
@@ -545,6 +563,7 @@ function mountCurtain() {
     t0 = performance.now();
     raf = requestAnimationFrame(frame);
   };
+  canvas.addEventListener("webglcontextlost",()=>{cancelAnimationFrame(raf);playing=false;canvas.remove();window.ehcCurtain=()=>{};},{once:true});
 }
 function mountLightFollow() {
   if (!fine || reduce) return;
