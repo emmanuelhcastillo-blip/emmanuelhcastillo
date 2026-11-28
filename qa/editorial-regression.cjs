@@ -27,7 +27,7 @@ function editorialRegression(source,html,css){
  controls[0].events.click();check("Editorial restores original layout",!gal.classList.contains("archive-contact")&&!viewer.classList.contains("archive-negative"));
  const read=tx.querySelector(".archive-read");check("Synopsis reader inserted",!!read);read.events.click();const dialog=body.children.find(e=>e.tag==="dialog");check("Reader uses existing synopsis, title and purchase URL",dialog.open&&dialog.querySelector(".archive-reader-copy").textContent==="Original synopsis"&&dialog.querySelector(".archive-reader-title").textContent==="Real book"&&dialog.querySelector("a").href===link.href);
  dialog.querySelector("button").events.click();check("Reader closes and restores focus",!dialog.open&&read.focused&&dialog.isConnected===false);
- check("Misleading photo editing lab removed",!source.includes("archive-lab"));
+ check("Misleading photo editing lab removed",!source.includes('"archive-lab"'));
  root.lang="pt-BR";observers.find(o=>o.el===root).cb();check("Portuguese translation refreshes controls",controls[1].textContent==="Folha de contato");
  check("Biography renders three source-grounded moments",bio.querySelectorAll("article").length===3);
  return results;

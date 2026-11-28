@@ -1,5 +1,5 @@
 """Original digital paper-cut stop motion. 96 distinct exposures, 12 fps, no photos."""
-import math, random, subprocess, tempfile
+import math, random, subprocess, tempfile, json
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 W,H=480,854
@@ -58,4 +58,6 @@ def render_film(out):
         for k in range(96):frame(k).save(Path(td)/f"{k:03d}.png")
         frame(14).save(out/"poster.jpg",quality=87)
         subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-y","-framerate","12","-i",str(Path(td)/"%03d.png"),"-c:v","libx264","-pix_fmt","yuv420p","-crf","21","-preset","medium","-movflags","+faststart",str(out/"um-segundo-de-luz.mp4")],check=True)
-        subprocess.run(["ffprobe","-v","error","-select_streams","v:0","-show_entries","stream=width,height,nb_frames","-of","json",str(out/"um-segundo-de-luz.mp4")],check=True)
+        probe=json.loads(subprocess.check_output(["ffprobe","-v","error","-select_streams","v:0","-show_entries","stream=width,height,nb_frames","-of","json",str(out/"um-segundo-de-luz.mp4")],text=True))["streams"][0]
+        assert (probe["width"],probe["height"],int(probe["nb_frames"]))==(480,854,96),probe
+        print("STOP MOTION:",probe)

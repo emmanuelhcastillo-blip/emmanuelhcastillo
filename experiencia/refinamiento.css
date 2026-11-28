@@ -54,3 +54,5 @@ html.sequences-paused .marquee-track,html.sequences-paused .badge svg,html.seque
 html.sequences-paused .reel-demo .phone{animation-play-state:paused}
 @media(max-width:759px){#svc-edit .edit-slate{display:none}.reel-demo .phone{width:min(205px,62vw)}.bio-monogram{min-height:225px}.cur{display:none!important}}
 @media(prefers-reduced-motion:reduce){.reel-demo .phone{animation:none;transform:none}}
+
+#svc-edit{grid-template-columns:minmax(0,1fr)!important}#svc-edit .svc-copy{max-width:65ch}.reel-demo video{object-fit:contain}
