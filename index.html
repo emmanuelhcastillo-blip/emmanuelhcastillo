@@ -15,7 +15,8 @@
 <link rel="stylesheet" href="experiencia/luz.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Instrument+Sans:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Instrument+Sans:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Instrument+Sans:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap"></noscript>
 
 <script src="contenido.js"></script>
 <style>
@@ -25,7 +26,7 @@
   --copper:#c47a4c; --copper2:#e2a272; --terra:#93452f;
   --line:rgba(244,237,225,.14); --lineD:rgba(15,13,11,.16);
   --g:clamp(20px,5vw,64px); --sec:clamp(96px,13vw,176px);
-  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --serif:"Fraunces","Fraunces Fallback",Georgia,"Times New Roman",serif;
   --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --book:"Cormorant Garamond",Garamond,Georgia,serif;
   --ease:cubic-bezier(.2,.7,.1,1);
@@ -1265,7 +1266,13 @@ if(fine&&!reduce){ const c=$("#cur"); document.addEventListener("pointermove",e=
 
 /* cabecera y barra de progreso */
 let lastY=scrollY;
-const onScroll=()=>{ const y=scrollY, top=$("#top"); top.classList.toggle("solid",y>40); top.classList.toggle("hide",y>lastY&&y>500&&!menu.classList.contains("open")); lastY=y; const max=document.documentElement.scrollHeight-innerHeight; $("#prog").style.setProperty("--p",max>0?(y/max).toFixed(4):0); };
+const CAPS=["fotografia","biblioteca","reels","apoyo","tienda","contacto"];
+function markSection(){
+  let current=CAPS[0]; const line=innerHeight*0.36;
+  for(const id of CAPS){ const el=document.getElementById(id); if(el&&el.getBoundingClientRect().top<=line) current=id; }
+  $$("#indice a, #menu a").forEach(a=>{ if(a.getAttribute("href")==="#"+current) a.setAttribute("aria-current","true"); else a.removeAttribute("aria-current"); });
+}
+const onScroll=()=>{ const y=scrollY, top=$("#top"); top.classList.toggle("solid",y>40); top.classList.toggle("hide",y>lastY&&y>500&&!menu.classList.contains("open")&&!top.contains(document.activeElement)); lastY=y; const max=document.documentElement.scrollHeight-innerHeight; $("#prog").style.setProperty("--p",max>0?(y/max).toFixed(4):0); markSection(); };
 addEventListener("scroll",onScroll,{passive:true});
 
 /* ───────── ESTUDIO (solo para Emmanuel) ───────── */

@@ -53,11 +53,14 @@ function startLight() {
   const fs = `precision mediump float;varying vec2 v;uniform vec2 uPos;uniform float uAmt;
     float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
     void main(){
-      vec2 q=v-uPos; float d=length(q*vec2(0.85,1.25));
-      float beam=smoothstep(0.78,0.02,d);
-      float grain=h(gl_FragCoord.xy+uPos*40.0);
-      float a=beam*uAmt*(0.75+0.25*grain);
-      vec3 col=vec3(1.0,0.72,0.42)*beam;
+      vec2 q=v-uPos;
+      float d=length(q*vec2(0.7,1.2));
+      float halo=smoothstep(0.58,0.05,d);
+      float core=smoothstep(0.18,0.0,d);
+      float beam=halo*0.62+core*0.38;
+      float grain=h(gl_FragCoord.xy)*0.06;
+      float a=beam*uAmt*(0.94+grain);
+      vec3 col=vec3(0.90,0.58,0.34);
       gl_FragColor=vec4(col*a,a);
     }`;
   function shader(type, src) {
@@ -78,32 +81,50 @@ function startLight() {
   const uAmt = gl.getUniformLocation(prog, "uAmt");
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-  let pointer = { x: 0.38, y: 0.62 };
+  let pointer = { x: 0.42, y: 0.58 };
+  let aim = { x: 0.4, y: 0.64 };
+  let cur = { x: 0.4, y: 0.64 };
+  let scrollP = 0.15;
   let id = 0;
   const resize = () => {
     const r = frame.getBoundingClientRect();
-    const dpr = Math.min(1.25, devicePixelRatio || 1);
+    const dpr = Math.min(1.15, devicePixelRatio || 1);
     const w = Math.max(2, Math.round(r.width * dpr));
     const h = Math.max(2, Math.round(r.height * dpr));
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
   };
-  const paint = (p) => {
-    id = 0;
+  const place = () => {
+    aim.x = clamp(0.34 + scrollP * 0.28 + (pointer.x - 0.5) * 0.22);
+    aim.y = clamp(0.66 - scrollP * 0.22 + (pointer.y - 0.5) * 0.16);
+  };
+  const paint = () => {
     resize();
+    cur.x += (aim.x - cur.x) * 0.14;
+    cur.y += (aim.y - cur.y) * 0.14;
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
-    const x = clamp(0.28 + p * 0.42 + (pointer.x - 0.5) * 0.12);
-    const y = clamp(0.72 - p * 0.38 + (pointer.y - 0.5) * 0.1);
-    gl.uniform2f(uPos, x, y);
-    gl.uniform1f(uAmt, 0.55 + 0.4 * (1 - Math.abs(p - 0.35)));
+    const mobile = innerWidth < 760 ? 0.72 : 1;
+    gl.uniform2f(uPos, cur.x, cur.y);
+    gl.uniform1f(uAmt, (0.26 + 0.16 * (1 - Math.abs(scrollP - 0.4))) * mobile);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   };
-  const kick = (p) => { if (!id) id = requestAnimationFrame(() => paint(p)); };
+  const tick = () => {
+    id = 0;
+    paint();
+    if (Math.hypot(aim.x - cur.x, aim.y - cur.y) > 0.004) id = requestAnimationFrame(tick);
+  };
+  const kick = (p) => {
+    scrollP = p;
+    place();
+    if (!id) id = requestAnimationFrame(tick);
+  };
   if (fine) {
     frame.addEventListener("pointermove", (e) => {
       const r = frame.getBoundingClientRect();
       pointer = { x: (e.clientX - r.left) / r.width, y: 1 - (e.clientY - r.top) / r.height };
+      place();
+      if (!id) id = requestAnimationFrame(tick);
     }, { passive: true });
   }
   mountScene(hero, kick);
@@ -184,7 +205,7 @@ function mountBook() {
   const vs = `attribute vec3 aPos;attribute vec2 aUv;uniform mat4 uMvp;varying vec2 vUv;
     void main(){vUv=aUv;gl_Position=uMvp*vec4(aPos,1.0);}`;
   const fs = `precision mediump float;varying vec2 vUv;uniform vec3 uColor;uniform float uShade;uniform sampler2D uMap;uniform float uHas;
-    void main(){vec3 base=uHas>0.5?texture2D(uMap,vUv).rgb:uColor;gl_FragColor=vec4(base*(0.42+0.58*uShade),1.0);}`;
+    void main(){vec3 base=uHas>0.5?texture2D(uMap,vUv).rgb:uColor;float lit=0.46+0.54*uShade;gl_FragColor=vec4(base*lit,1.0);}`;
   function sh(type, srcCode) { const s = gl.createShader(type); gl.shaderSource(s, srcCode); gl.compileShader(s); return s; }
   const prog = gl.createProgram();
   gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs));
@@ -208,7 +229,8 @@ function mountBook() {
   const edge = quad(W, D);
   const page = quad(W * 0.96, H * 0.96);
   const block = quad(W * 0.94, H * 0.94);
-  let yaw = -0.42, pitch = 0.06, open = 0, target = 0, running = false, raf = 0;
+    let yaw = -0.42, pitch = 0.06, open = 0, target = 0, raf = 0;
+    let vx = 0, vy = 0, grabbed = false, dragging = false, lx = 0, ly = 0;
   let alive = true, texReady = false, texture = null;
 
   const img = new Image();
@@ -230,11 +252,17 @@ function mountBook() {
   img.onerror = () => { if (alive) { canvas.remove(); } };
   img.src = src;
 
-  function drawMesh(geo, model, color, shade, useTex) {
+  function lit(model) {
+    const x = model[8], y = model[9], z = model[10];
+    const l = Math.hypot(x, y, z) || 1;
+    const lx = 0.28, ly = 0.74, lz = 0.6, ln = Math.hypot(lx, ly, lz);
+    return clamp((x * lx + y * ly + z * lz) / (l * ln), 0, 1);
+  }
+  function drawMesh(geo, model, color, useTex) {
     const mvp = mul(vp, model);
     gl.uniformMatrix4fv(uMvp, false, mvp);
     gl.uniform3f(uColor, color[0], color[1], color[2]);
-    gl.uniform1f(uShade, shade);
+    gl.uniform1f(uShade, lit(model));
     gl.uniform1f(uHas, useTex && texReady ? 1 : 0);
     gl.bindBuffer(gl.ARRAY_BUFFER, pbuf);
     gl.bufferData(gl.ARRAY_BUFFER, geo.pos, gl.DYNAMIC_DRAW);
@@ -275,28 +303,34 @@ function mountBook() {
     const spin = mul(rotY(yaw), rotX(pitch));
     vp = mul(proj, view);
     const model = (m) => mul(spin, m);
-    open += (target - open) * 0.14;
-    if (Math.abs(target - open) < 0.004) open = target;
+    if (!dragging) {
+      yaw += vx;
+      pitch = clamp(pitch + vy, -0.42, 0.48);
+      vx *= 0.9;
+      vy *= 0.9;
+      if (Math.hypot(vx, vy) < 0.0007) { vx = 0; vy = 0; }
+    }
+    open += (target - open) * 0.1;
+    if (Math.abs(target - open) < 0.003) open = target;
 
-    drawMesh(block, model(trans(0.03, 0, -0.01)), paper, 0.62, false);
-    drawMesh(spine, model(mul(trans(-W / 2, 0, 0), rotY(-Math.PI / 2))), board, 0.5, false);
-    drawMesh(edge, model(mul(trans(0, H / 2, 0), rotX(Math.PI / 2))), board, 0.55, false);
-    drawMesh(edge, model(mul(trans(0, -H / 2, 0), rotX(-Math.PI / 2))), board, 0.35, false);
+    drawMesh(block, model(trans(0.03, 0, -0.01)), paper, false);
+    drawMesh(spine, model(mul(trans(-W / 2, 0, 0), rotY(-Math.PI / 2))), board, false);
+    drawMesh(edge, model(mul(trans(0, H / 2, 0), rotX(Math.PI / 2))), board, false);
+    drawMesh(edge, model(mul(trans(0, -H / 2, 0), rotX(-Math.PI / 2))), board, false);
     const back = model(trans(0, 0, -D * 0.55));
-    drawMesh(face, mul(back, rotY(Math.PI)), board, 0.4, false);
+    drawMesh(face, mul(back, rotY(Math.PI)), board, false);
     for (let i = 0; i < 4; i++) {
       const ang = -open * (0.08 + i * 0.07);
       const z = -0.02 + i * 0.01;
-      drawMesh(page, model(hinge(ang, z, W * 0.96)), paper, 0.9 - i * 0.06, false);
+      drawMesh(page, model(hinge(ang, z, W * 0.96)), paper, false);
     }
     const coverM = model(hinge(-open * 0.62, D * 0.55, W));
-    drawMesh(face, coverM, board, 1, true);
+    drawMesh(face, coverM, board, true);
 
-    if (Math.abs(target - open) >= 0.004) schedule();
-    else running = false;
+    if (Math.abs(target - open) >= 0.003 || Math.hypot(vx, vy) > 0) schedule();
   }
   function schedule() {
-    if (!raf) { running = true; raf = requestAnimationFrame(frame); }
+    if (!raf) raf = requestAnimationFrame(frame);
   }
 
   const ui = document.createElement("div");
@@ -313,33 +347,45 @@ function mountBook() {
     btn.setAttribute("aria-pressed", target > 0.5 ? "true" : "false");
     hint.textContent = L.drag;
   }
+  btn.setAttribute("aria-keyshortcuts", "ArrowLeft ArrowRight");
   btn.addEventListener("click", () => { target = target > 0.5 ? 0 : 1; label(); schedule(); });
+  btn.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.preventDefault();
+    grabbed = true;
+    vx = e.key === "ArrowLeft" ? -0.045 : 0.045;
+    schedule();
+  });
   label();
   ui.append(btn, hint);
   tx?.appendChild(ui);
 
-  let dragging = false, lx = 0, ly = 0;
   canvas.addEventListener("pointerdown", (e) => {
-    dragging = true; lx = e.clientX; ly = e.clientY;
+    dragging = true; grabbed = true; vx = 0; vy = 0;
+    lx = e.clientX; ly = e.clientY;
     canvas.setPointerCapture(e.pointerId);
   });
   canvas.addEventListener("pointermove", (e) => {
     if (!dragging) return;
-    yaw += (e.clientX - lx) * 0.008;
-    pitch = clamp(pitch + (e.clientY - ly) * 0.005, -0.35, 0.45);
+    const dx = e.clientX - lx, dy = e.clientY - ly;
+    vx = dx * 0.009;
+    vy = dy * 0.006;
+    yaw += vx;
+    pitch = clamp(pitch + vy, -0.42, 0.48);
     lx = e.clientX; ly = e.clientY;
     schedule();
   });
-  canvas.addEventListener("pointerup", () => { dragging = false; });
-  canvas.addEventListener("pointercancel", () => { dragging = false; });
+  const release = () => { dragging = false; if (Math.hypot(vx, vy) > 0.002) schedule(); };
+  canvas.addEventListener("pointerup", release);
+  canvas.addEventListener("pointercancel", release);
 
   const onResize = () => schedule();
   addEventListener("resize", onResize);
   const section = document.getElementById("biblioteca");
   const stopScene = section ? mountScene(section, (p) => {
-    if (dragging) return;
-    if (target < 0.5 && !running) {
-      const next = -0.42 - p * 0.18;
+    if (grabbed || dragging) return;
+    if (target < 0.5) {
+      const next = -0.42 - p * 0.2;
       if (Math.abs(next - yaw) > 0.01) { yaw = next; schedule(); }
     }
   }) : () => {};

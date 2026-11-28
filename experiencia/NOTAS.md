@@ -66,7 +66,21 @@ Candidato, `http://127.0.0.1:8765/index.html`, dos pasadas (14:46:56Z y 14:47:44
 - LCP 2,3 s (2252 ms las dos veces). CLS ≈ 0. TBT 0 ms. FCP 2,0 s.
 - Traza directa con CPU ×4 y 1,6 Mbps / 150 ms, viewport 412×823 a 1,75×: el LCP es `experiencia/hero-480.jpg` a los 1376 ms.
 
+Pulido posterior, misma herramienta, dos pasadas seguidas en máquina desocupada (2026-11-28T14:57:57Z y 14:58:07Z, benchmarkIndex 3821 y 3867): rendimiento 98 las dos veces, accesibilidad 100, LCP 2,3 s, CLS ≈ 0, TBT 50 ms, FCP 1,7 s. Una pasada hecha mientras Chromium también hacía capturas bajó a 81, y otra en la misma ráfaga a 73: el CSS de Google Fonts, entonces bloqueante, alargaba el primer pintado. Las fuentes pasan a cargarse sin bloquear el primer render, con una métrica de reserva para Fraunces. Las dos pasadas en limpio quedan en 98.
+
 El objetivo de LCP por debajo de 2,5 s y de rendimiento por encima de 90 se cumple en este laboratorio. FCP subió respecto al original: el primer pintado grande es ahora la foto, no un texto que llegaba antes que ella.
+
+## Revisión estética de este pulido
+
+Leída como un jurado distinto del que construyó la primera pasada, con el criterio de un sitio premiado: la foto manda, el movimiento tiene que tener causa, y el móvil no es una reducción.
+
+Hallazgos aplicados en esta misma rama:
+
+- El haz en modo `screen` lavaba el fotograma. Ahora es más estrecho, va en `soft-light`, sigue al scroll y llega al cursor con un poco de retraso. En pantallas estrechas baja de intensidad para no comerse la cara.
+- El libro tenía una luz plana y el giro se cortaba al soltar. La luz sale de la normal de cada cara, hay una sombra de contacto, y al soltar el volumen sigue un momento (también con el dedo). Si ya lo giraste, el scroll deja de imponer el ángulo. Las flechas, con el botón enfocado, también lo giran.
+- Entre secciones hay un fundido corto del color anterior, no un corte seco.
+- El índice marca la sección visible sin cambiar la itálica (eso movería el texto).
+- La cabecera no se esconde si el foco del teclado está en ella. El botón de abrir el libro mide al menos 48 px.
 
 ## Cómo verla
 
