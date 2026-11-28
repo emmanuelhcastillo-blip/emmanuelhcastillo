@@ -556,6 +556,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
 .sequence-toggle{font:inherit;font-size:13px;line-height:1.3;min-height:44px;padding:10px 14px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;cursor:pointer;text-align:center;align-self:flex-start;max-width:100%;margin-top:6px}
 .sequence-toggle[hidden]{display:none!important}.sequence-toggle:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 html.sequences-paused .marquee-track,html.sequences-paused .onda i{animation-play-state:paused!important}
+.kin-word{display:inline-block;white-space:nowrap}.kin-word .k{display:inline-block}
+@media(prefers-reduced-motion:reduce){.kin-word .k{animation:none!important;transform:none!important;opacity:1!important}}
 @media(min-width:760px){.h-foot{flex-wrap:wrap}.h-foot .sequence-toggle{flex:none}}
 </style>
 </head>
@@ -1551,14 +1553,16 @@ function ehcKinetic(){
     if(!phrase||!phrase.trim()) return;
     if(el.dataset.plain===phrase&&el.querySelector(".k")) return;
     el.dataset.plain=phrase;
-    el.replaceChildren();
-    [...phrase].forEach((ch,i)=>{
-      const s=document.createElement("span");
-      s.className="k";
-      s.style.setProperty("--i",String(i));
-      s.textContent=ch===" "?"\u00a0":ch;
-      el.appendChild(s);
-    });
+    const sr=document.createElement("span");sr.className="sr";sr.textContent=phrase;
+    el.replaceChildren(sr);
+    let i=0;
+    for(const word of phrase.split(/(\s+)/)){
+      if(!word)continue;
+      if(/^\s+$/.test(word)){el.appendChild(document.createTextNode(word));continue;}
+      const wrap=document.createElement("span");wrap.className="kin-word";wrap.setAttribute("aria-hidden","true");
+      for(const ch of word){const letter=document.createElement("span");letter.className="k";letter.style.setProperty("--i",String(i++));letter.textContent=ch;wrap.appendChild(letter);}
+      el.appendChild(wrap);
+    }
   });
 }
 window.ehcKinetic=ehcKinetic;
