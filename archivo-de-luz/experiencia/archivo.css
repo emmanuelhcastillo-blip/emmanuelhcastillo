@@ -1,0 +1,36 @@
+/* Archivo de luz — additive editorial layer. Uses the existing Figma/CSS tokens. */
+.archive-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 26px;min-width:0}
+.archive-tools .archive-kicker{flex:1 1 100%;font:11px/1.4 var(--sans);letter-spacing:.17em;text-transform:uppercase;color:var(--stone)}
+.archive-tools button,.archive-read,.archive-lab button,.archive-reader button{font:500 13px/1.3 var(--sans);min-height:44px;padding:10px 16px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;cursor:pointer}
+.archive-tools button[aria-pressed=true],.archive-lab button[aria-pressed=true]{background:var(--ivory);color:var(--ink);border-color:var(--ivory)}
+.archive-tools button:focus-visible,.archive-read:focus-visible,.archive-lab button:focus-visible,.archive-reader button:focus-visible{outline:2px solid var(--copper2);outline-offset:4px}
+.gal.archive-contact{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;grid-auto-flow:row;gap:12px;padding:14px;background:#16120f;border:1px solid var(--line)}
+.gal.archive-contact button:nth-child(n){grid-area:auto!important;grid-row:auto!important;grid-column:auto!important;aspect-ratio:4/5;padding:10px 7px 26px;border:1px solid #a98b6338;background:#211b16;border-radius:0}
+.gal.archive-contact img{object-fit:contain;height:100%;width:100%}
+.gal.archive-contact button span{opacity:1;bottom:5px;left:10px;font-family:monospace}
+.gal.archive-negative img,#lb.archive-negative img{filter:invert(1) hue-rotate(180deg)}
+.gal.archive-contact button:hover img{transform:none}
+.archive-read{margin-top:12px;display:inline-flex;align-items:center;gap:9px}
+.archive-reader{box-sizing:border-box;width:min(680px,calc(100% - 28px));max-height:calc(100dvh - 32px);overflow:auto;padding:clamp(22px,5vw,64px);border:1px solid #a28e70;color:#201a15;background:var(--paper,#f0e5d4);box-shadow:0 30px 80px #0008}
+.archive-reader::backdrop{background:#0c0908db}
+.archive-reader header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:26px;border-bottom:1px solid #96836f65}
+.archive-reader .archive-reader-title{font:400 clamp(32px,7vw,58px)/1.04 var(--serif);margin:24px 0 8px;overflow-wrap:anywhere}
+.archive-reader .archive-reader-sub{font:italic 22px/1.3 var(--book);margin:0 0 28px}
+.archive-reader .archive-reader-copy{font:400 clamp(18px,3vw,22px)/1.65 var(--book);white-space:pre-wrap;max-width:60ch}
+.archive-reader .archive-reader-copy::first-letter{font-size:2.3em;line-height:.85;float:left;margin:.1em .1em 0 0;color:var(--terra,#8d382b)}
+.archive-reader footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #96836f65;padding-top:20px;margin-top:28px}
+.archive-reader .archive-reader-label,.archive-lab-label,.archive-bio small{font:11px/1.4 var(--sans);letter-spacing:.15em;text-transform:uppercase}
+.archive-lab{padding:14px 0 0;display:grid;gap:12px}
+.archive-lab .archive-lab-frame{position:relative;margin:0;aspect-ratio:16/10;overflow:hidden;background:var(--ink);border:1px solid var(--line)}
+.archive-lab-frame img{width:100%;height:100%;object-fit:contain;display:block}
+.archive-lab-frame figcaption{position:absolute;bottom:0;left:0;right:0;padding:10px 12px;background:#100d0bd9;color:var(--ivory);font:11px/1.4 monospace;letter-spacing:.09em}
+.archive-lab .archive-lab-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.archive-lab input{width:100%;accent-color:var(--copper2);min-height:44px}
+.archive-lab .archive-lab-note{font-size:13px;line-height:1.5;color:var(--stone)}
+.archive-bio{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:32px 0 0;border-top:1px solid #96836f65}
+.archive-bio article{padding:20px 0;border-bottom:1px solid #96836f65;display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px}
+.archive-bio b{font:400 25px/1.1 var(--serif);color:var(--terra)}
+.archive-bio h3{font:400 22px/1.2 var(--serif);margin:0 0 6px}
+.archive-bio p{font-size:14px;margin:0;line-height:1.5}
+@media(min-width:760px){.gal.archive-contact{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:20px}.archive-tools .archive-kicker{flex:1 1 auto}.archive-bio article{grid-template-columns:95px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.archive-contact img,.archive-lab-frame img{transition:none!important}}
