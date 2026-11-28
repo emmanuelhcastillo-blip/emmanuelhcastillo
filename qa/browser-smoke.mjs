@@ -38,6 +38,8 @@ try{
   await page.locator('.archive-lab input').fill('2');
   assert.match(await page.locator('.archive-lab img').getAttribute('src'),/editorial/);
   await page.screenshot({path:'qa-evidence/editor-'+width+'.png'});
+  await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+  await page.waitForFunction(()=>!document.querySelector('#top').classList.contains('hide'));
   await page.locator('.lang button[data-lang="pt"]').click();
   await page.waitForFunction(()=>document.querySelector('[data-mode="contact"]').textContent==='Folha de contato');
   assert.equal(await page.locator('[data-mode="contact"]').textContent(),'Folha de contato');
