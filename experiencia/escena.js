@@ -229,7 +229,17 @@ function mountBook() {
   const block = quad(W * 0.94, H * 0.94);
     let yaw = -0.42, pitch = 0.06, open = 0, target = 0, raf = 0;
     let vx = 0, vy = 0, grabbed = false, dragging = false, lx = 0, ly = 0;
-  let alive = true, texReady = false, texture = null;
+  let alive = true, texReady = false, texture = null, leafTexture=null, lastFrame=0;
+  const sheet=document.createElement("canvas");sheet.width=512;sheet.height=768;
+  const ink=sheet.getContext("2d");
+  if(ink){
+    ink.fillStyle="#eee4cf";ink.fillRect(0,0,512,768);ink.strokeStyle="#b49c76";ink.strokeRect(25,25,462,718);
+    ink.fillStyle="#734b32";ink.font="16px Georgia";ink.fillText("E. H. CASTILLO",48,70);
+    const tx=document.querySelector("#feat .f-tx");const title=tx?.querySelector("h3")?.textContent||"";const synopsis=tx?.querySelector(".sy")?.textContent||"";
+    const wrap=(value,size,y,leading)=>{ink.font=size+"px Georgia";let line="";for(const word of value.split(/\s+/)){const next=line?line+" "+word:word;if(ink.measureText(next).width>416&&line){if(y>690)return y;ink.fillText(line,48,y);y+=leading;line=word;}else line=next;}if(line&&y<=690){ink.fillText(line,48,y);y+=leading;}return y;};
+    ink.fillStyle="#38291d";const y=wrap(title,34,140,42);ink.fillStyle="#7e4a2e";ink.font="14px Georgia";ink.fillText(({es:"SINOPSIS EDITORIAL",pt:"SINOPSE EDITORIAL",en:"EDITORIAL SYNOPSIS"})[langOf()]||"SINOPSIS",48,y+30);ink.fillStyle="#38291d";wrap(synopsis,20,y+68,30);ink.fillText("01",48,715);
+    leafTexture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,leafTexture);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,sheet);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  }
 
   const img = new Image();
   img.decoding = "async";
@@ -260,12 +270,12 @@ function mountBook() {
     const lx = 0.28, ly = 0.74, lz = 0.6, ln = Math.hypot(lx, ly, lz);
     return clamp((x * lx + y * ly + z * lz) / (l * ln), 0, 1);
   }
-  function drawMesh(geo, model, color, useTex) {
+  function drawMesh(geo, model, color, useTex, customTexture=null) {
     const mvp = mul(vp, model);
     gl.uniformMatrix4fv(uMvp, false, mvp);
     gl.uniform3f(uColor, color[0], color[1], color[2]);
     gl.uniform1f(uShade, lit(model));
-    gl.uniform1f(uHas, useTex && texReady ? 1 : 0);
+    const map=customTexture||(useTex&&texReady?texture:null);gl.uniform1f(uHas,map?1:0);if(map)gl.bindTexture(gl.TEXTURE_2D,map);
     const m=gpuMesh(geo);
     gl.bindBuffer(gl.ARRAY_BUFFER,m.p);gl.enableVertexAttribArray(ap);gl.vertexAttribPointer(ap,3,gl.FLOAT,false,0,0);
     gl.bindBuffer(gl.ARRAY_BUFFER,m.u);gl.enableVertexAttribArray(au);gl.vertexAttribPointer(au,2,gl.FLOAT,false,0,0);
@@ -281,7 +291,7 @@ function mountBook() {
     return mul(mul(trans(-meshW / 2, 0, z), rotY(angle)), trans(meshW / 2, 0, 0));
   }
 
-  function frame() {
+  function frame(now) {
     raf = 0;
     if (!alive || gl.isContextLost() || document.hidden) return;
     const rect = stage.getBoundingClientRect();
@@ -293,16 +303,17 @@ function mountBook() {
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     const proj = perspective(0.62, canvas.width / canvas.height, 0.1, 20);
-    const view = look([0.05, 0.12, 4.15], [0, 0, 0]);
+    const dt=lastFrame?Math.min(2.5,Math.max(.25,(now-lastFrame)/16.667)):1;lastFrame=now;
+    const view = look([0.05,0.12,4.15+open*.85],[0,0,0]);
     if (!dragging) {
-      yaw += vx;
-      pitch = clamp(pitch + vy, -0.42, 0.48);
-      vx *= 0.9;
-      vy *= 0.9;
+      yaw += vx*dt;
+      pitch = clamp(pitch + vy*dt, -0.42, 0.48);
+      vx *= Math.pow(.9,dt);
+      vy *= Math.pow(.9,dt);
       if (Math.hypot(vx, vy) < 0.0007) { vx = 0; vy = 0; }
     }
-    const spin=mul(rotY(yaw),rotX(pitch));vp=mul(proj,view);const model=m=>mul(spin,m);
-    open += (target - open) * 0.1;
+    const spin=mul(trans(open*.35,0,0),mul(rotY(yaw),rotX(pitch)));vp=mul(proj,view);const model=m=>mul(spin,m);
+    open += (target - open) * (1-Math.pow(.9,dt));
     if (Math.abs(target - open) < 0.003) open = target;
 
     drawMesh(block, model(trans(0.03, 0, -0.01)), paper, false);
@@ -314,9 +325,9 @@ function mountBook() {
     for (let i = 0; i < 4; i++) {
       const ang = -open * (0.08 + i * 0.07);
       const z = -0.02 + i * 0.01;
-      drawMesh(page, model(hinge(ang, z, W * 0.96)), paper, false);
+      drawMesh(page, model(hinge(ang, z, W * 0.96)), paper, false,i===3?leafTexture:null);
     }
-    const coverM = model(hinge(-open * 0.62, D * 0.55, W));
+    const coverM = model(hinge(-open * 1.95, D * 0.55, W));
     drawMesh(face, coverM, board, true);
 
     if (Math.abs(target - open) >= 0.003 || Math.hypot(vx, vy) > 0) schedule();
@@ -392,7 +403,7 @@ function mountBook() {
     stopScene();
     ui.remove();
     if(!gl.isContextLost()){
-      if(texture)gl.deleteTexture(texture);
+      if(texture)gl.deleteTexture(texture);if(leafTexture)gl.deleteTexture(leafTexture);
       for(const m of meshes.values())[m.p,m.u,m.i].forEach(b=>gl.deleteBuffer(b));meshes.clear();
       gl.deleteProgram(prog);
       gl.getExtension("WEBGL_lose_context")?.loseContext();
@@ -428,7 +439,7 @@ function plate(base, save) {
   pic.appendChild(img);
   return pic;
 }
-const soundOn = () => document.getElementById("sonido")?.getAttribute("aria-pressed") === "true";
+const soundOn = () => !document.hidden&&document.getElementById("sonido")?.getAttribute("aria-pressed") === "true";
 let audioCtx = null;
 function audio() {
   if (!soundOn()) return null;

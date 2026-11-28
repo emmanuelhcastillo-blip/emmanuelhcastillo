@@ -65,11 +65,11 @@ jobs:
         run: |
           set -euo pipefail
           marker=$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$SOURCE_SHA" --jq '.message' | head -1)
-          if [[ "$marker" != "Release V: snapshot exact verified compilation" ]]; then
+          if [[ "$marker" != "Release VI: snapshot exact verified compilation" ]]; then
             echo "Not the one-time release commit"
             exit 0
           fi
-          if gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/release/archivo-de-luz-v5" >/dev/null 2>&1; then
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/release/archivo-de-luz-v6" >/dev/null 2>&1; then
             echo "Release branch already exists; no overwrite"
             exit 0
           fi
@@ -92,7 +92,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add .
-          git commit -qm "Archivo de Luz V compiled from $SOURCE_SHA"
+          git commit -qm "Archivo de Luz VI compiled from $SOURCE_SHA"
           gh auth setup-git
           git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
-          git push origin HEAD:refs/heads/release/archivo-de-luz-v5
+          git push origin HEAD:refs/heads/release/archivo-de-luz-v6

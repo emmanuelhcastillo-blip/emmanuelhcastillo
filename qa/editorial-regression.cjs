@@ -28,7 +28,7 @@ function editorialRegression(source,html,css){
  const read=tx.querySelector(".archive-read");check("Synopsis reader inserted",!!read);read.events.click();const dialog=body.children.find(e=>e.tag==="dialog");check("Reader uses existing synopsis, title and purchase URL",dialog.open&&dialog.querySelector(".archive-reader-copy").textContent==="Original synopsis"&&dialog.querySelector(".archive-reader-title").textContent==="Real book"&&dialog.querySelector("a").href===link.href);
  dialog.querySelector("button").events.click();check("Reader closes and restores focus",!dialog.open&&read.focused&&dialog.isConnected===false);
  const lab=svc.querySelector(".archive-lab"),img=lab.querySelector("img"),range=lab.querySelector("input"),gradeButtons=lab.querySelectorAll("button[data-grade]");check("Three editing treatments",gradeButtons.length===3);range.value="2";range.events.input();check("Manual scrub selects actual third frame",img.src==="editorial.jpg");gradeButtons[2].events.click();check("Monochrome applies CSS without rewriting photo",img.style.filter==="grayscale(1) contrast(1.13)"&&gradeButtons[2].attrs["aria-pressed"]==="true");
- root.lang="pt-BR";observers.find(o=>o.el===root).cb();check("Portuguese translation refreshes controls and slider",controls[1].textContent==="Folha de contato"&&range.attrs["aria-label"]==="Posição da montagem");
+ root.lang="pt-BR";observers.find(o=>o.el===root).cb();check("Portuguese translation refreshes controls and slider",controls[1].textContent==="Folha de contato"&&range.attrs["aria-label"]==="Fotografia selecionada");
  check("Biography renders three source-grounded moments",bio.querySelectorAll("article").length===3);
  return results;
 }

@@ -39,6 +39,8 @@ try{
   assert.equal(await page.locator('.archive-reader[open]').count(),1);
   await page.screenshot({path:'qa-evidence/reader-'+width+'.png'});
   await page.locator('.archive-reader button').click();
+  const packages=page.locator('.package-link a');assert.equal(await packages.count(),2);assert.notEqual(await packages.nth(0).getAttribute('href'),await packages.nth(1).getAttribute('href'));
+  await page.locator('#briefKind').selectOption('voice');await page.locator('#briefText').fill('QA project & voice');assert.ok(decodeURIComponent(await page.locator('#footCta a').getAttribute('href')).includes('QA project & voice'));
   await page.locator('.archive-lab [data-grade="mono"]').click();
   assert.match(await page.locator('.archive-lab img').evaluate(e=>e.style.filter),/grayscale/);
   await page.locator('.archive-lab input').fill('2');
@@ -69,6 +71,7 @@ try{
  await motion.locator('#feat').scrollIntoViewIfNeeded();
  await motion.waitForTimeout(1200);
  const webgl=await motion.locator('canvas.libro').count();
+ if(webgl){await motion.locator('.libro-ui button').click();await motion.waitForTimeout(650);assert.equal(await motion.locator('.libro-ui button').getAttribute('aria-pressed'),'true');await motion.screenshot({path:'qa-evidence/book-open.png'});}
  await motion.screenshot({path:'qa-evidence/library-motion.png'});
  assert.deepEqual(errors,[]);
  results.push({motion:true,webglCanvasPresent:!!webgl,pass:true});

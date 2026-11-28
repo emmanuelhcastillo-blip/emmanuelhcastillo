@@ -581,7 +581,7 @@ html.sequences-paused .marquee-track,html.sequences-paused .onda i{animation-pla
 <p class="chap" id="chap" aria-hidden="true"></p>
 <div class="placa" aria-hidden="true"></div>
 <div class="ave" id="ave" aria-hidden="true"></div>
-<p id="eggLive" class="sr" aria-live="polite"></p>
+<p id="eggLive" class="sr" aria-live="polite"></p><p id="audioStatus" class="sr" role="status"></p>
 
 <nav id="menu" aria-hidden="true" inert>
   <button class="x" id="menuX" data-t="ui.cerrar"></button>
@@ -714,11 +714,11 @@ html.sequences-paused .marquee-track,html.sequences-paused .onda i{animation-pla
           <div>
             <p class="lbl" style="color:var(--stone)" data-t="pf.7"></p>
             <h3 style="margin:14px 0 26px"><span data-t="pf.7c"></span> <em data-t="pf.7ce"></em></h3>
-            <div class="cta"><span class="wa-book"></span><span class="tel" id="tel"></span></div>
+            <div class="cta"><span class="wa-book"></span><span class="tel" id="tel"></span></div><p class="booking-note" data-refine="bookingNote"></p>
           </div>
           <ul class="tix" style="margin:0;padding:0">
-            <li class="tk"><b data-t="pf.t1"></b><span class="pr">R$ 80</span><p data-t="pf.t1d"></p></li>
-            <li class="tk alt"><b data-t="pf.t2"></b><span class="pr">R$ 130</span><p data-t="pf.t2d"></p></li>
+            <li class="tk"><b data-t="pf.t1"></b><span class="pr">R$ 80</span><p data-t="pf.t1d"></p><span class="package-link" data-package="0"></span></li>
+            <li class="tk alt"><b data-t="pf.t2"></b><span class="pr">R$ 130</span><p data-t="pf.t2d"></p><span class="package-link" data-package="1"></span></li>
           </ul>
         </div>
       </div>
@@ -886,7 +886,7 @@ html.sequences-paused .marquee-track,html.sequences-paused .onda i{animation-pla
         <ul class="chan rv" id="chan"></ul>
       </div>
       <div class="dial-box"><button type="button" id="dial" data-refine-aria="dial"><span aria-hidden="true">MW</span></button><div><p class="lbl" data-refine="dial"></p><p id="dialFrase" aria-live="polite"></p></div></div>
-      <div class="foot-cta rv" id="footCta"></div>
+      <div class="project-brief rv"><p class="lbl" data-refine="briefKicker"></p><h3 data-refine="briefTitle"></h3><p data-refine="briefHint"></p><label for="briefKind" data-refine="briefKind"></label><select id="briefKind"><option value="photo" data-refine="kindPhoto"></option><option value="edit" data-refine="kindEdit"></option><option value="content" data-refine="kindContent"></option><option value="voice" data-refine="kindVoice"></option><option value="other" data-refine="kindOther"></option></select><label for="briefText" data-refine="briefText"></label><textarea id="briefText" rows="4" maxlength="1000"></textarea><p class="brief-privacy" data-refine="briefPrivacy"></p><div class="foot-cta" id="footCta"></div></div>
       <footer><span>© <span id="yr"></span> Emmanuel H. Castillo</span><span><span data-t="pie"></span> · <a href="simple.html" data-t="ui.simple"></a></span></footer>
     </div>
   </section>
@@ -1231,6 +1231,7 @@ function renderBooking(){
   const ok=waNum().length>=10;
   $$(".wa-book").forEach(el=>el.innerHTML= ok? ext(waHref(t("foto.wamsg")),t("foto.reservar"),I.wa,"btn solid") : "");
   $("#tel").textContent=fmtPhone();
+  $$(".package-link").forEach(el=>{const name=t(+el.dataset.package===0?"pf.t1":"pf.t2");el.innerHTML=ok?ext(waHref(R[lang].packageMessage+" "+name+"."),R[lang].packageAction,I.wa,"btn dark"):"";});
 }
 
 /* ───────── biblioteca ───────── */
@@ -1342,6 +1343,8 @@ const R={
 es:{role:"Fotógrafo · escritor · realizador audiovisual",intro:"Una mirada entre la imagen, la palabra y la voz. Desde Boa Vista, Brasil.",explore:"Explorar la obra",hire:"Trabajar conmigo",bio1:"La radio, la escritura y la cámara son distintas maneras de acercarme a una misma pregunta: cómo vemos el mundo y cómo lo contamos.",bio2:"Mi trabajo nace en Matanzas y continúa en Boa Vista. Combino retrato, realización audiovisual y escritura con una sensibilidad narrativa.",photo:"Consulta los paquetes y las condiciones en la sección de fotografía.",voice:"Muestras de voz disponibles bajo solicitud.",phone:"Secuencia fotográfica de presentación. No es una muestra de vídeo.",dial:"Dial de frases · pulsa para sintonizar",index:"Explorar el índice",contact:"Conversar por WhatsApp",message:"Hola, vi tu portafolio y me gustaría conversar sobre un proyecto.",support:"Si deseas apoyar mi trabajo, escríbeme para recibir un medio de pago seguro o adquiere mi libro.",supportMessage:"Hola, quiero apoyar tu trabajo. ¿Qué medio de pago recomiendas?"},
 pt:{role:"Fotógrafo · escritor · realizador audiovisual",intro:"Um olhar entre a imagem, a palavra e a voz. De Boa Vista, Brasil.",explore:"Explorar o trabalho",hire:"Trabalhar comigo",bio1:"O rádio, a escrita e a câmera são maneiras diferentes de me aproximar de uma mesma pergunta: como vemos o mundo e como o contamos.",bio2:"Meu trabalho nasce em Matanzas e continua em Boa Vista. Combino retrato, realização audiovisual e escrita com sensibilidade narrativa.",photo:"Confira os pacotes e as condições na seção de fotografia.",voice:"Amostras de voz disponíveis mediante solicitação.",phone:"Sequência fotográfica de apresentação. Não é uma amostra de vídeo.",dial:"Dial de frases · toque para sintonizar",index:"Explorar o índice",contact:"Conversar pelo WhatsApp",message:"Olá! Vi seu portfólio e gostaria de conversar sobre um projeto.",support:"Se quiser apoiar meu trabalho, fale comigo para receber uma forma de pagamento segura ou adquira meu livro.",supportMessage:"Olá! Quero apoiar seu trabalho. Qual forma de pagamento você recomenda?"},
 en:{role:"Photographer · writer · audiovisual creator",intro:"A perspective between image, word and voice. Based in Boa Vista, Brazil.",explore:"Explore the work",hire:"Work with me",bio1:"Radio, writing and the camera are different ways of approaching the same question: how we see the world and how we tell its stories.",bio2:"My work began in Matanzas and continues in Boa Vista. I combine portraiture, audiovisual production and writing with a narrative sensibility.",photo:"See packages and details in the photography section.",voice:"Voice samples available on request.",phone:"Photographic presentation sequence. Not a video sample.",dial:"Phrase dial · tap to tune",index:"Explore the index",contact:"Chat on WhatsApp",message:"Hi, I saw your portfolio and would like to discuss a project.",support:"If you would like to support my work, contact me for a secure payment method or buy my book.",supportMessage:"Hi, I would like to support your work. What payment method do you recommend?"}};
+const extraR={"es":{"bookingNote":"Confirma disponibilidad, entrega y condiciones antes de reservar. Descuento de primera sesión según la oferta indicada.","packageMessage":"Hola, vi tu portafolio y quiero consultar disponibilidad para el paquete","packageAction":"Consultar este paquete","briefKicker":"Correspondencia / nuevos proyectos","briefTitle":"Cuéntame qué quieres crear.","briefHint":"Selecciona un servicio y describe tu idea. Prepararé el mensaje para que lo revises en WhatsApp.","briefKind":"Tipo de proyecto","briefText":"Tu idea (opcional)","kindPhoto":"Fotografía","kindEdit":"Edición de vídeo","kindContent":"Creación de contenido","kindVoice":"Locución","kindOther":"Otra colaboración","briefPrivacy":"El texto permanece en tu navegador hasta que decidas abrir WhatsApp.","briefLead":"Hola, vi tu portafolio y quiero conversar sobre:","audioError":"No se pudo reproducir el ambiente."},"pt":{"bookingNote":"Confirme disponibilidade, entrega e condições antes de agendar. Desconto do primeiro ensaio conforme a oferta indicada.","packageMessage":"Olá! Vi seu portfólio e gostaria de consultar a disponibilidade do pacote","packageAction":"Consultar este pacote","briefKicker":"Correspondência / novos projetos","briefTitle":"Me conte o que você quer criar.","briefHint":"Escolha um serviço e descreva sua ideia. A mensagem ficará pronta para você revisar no WhatsApp.","briefKind":"Tipo de projeto","briefText":"Sua ideia (opcional)","kindPhoto":"Fotografia","kindEdit":"Edição de vídeo","kindContent":"Criação de conteúdo","kindVoice":"Locução","kindOther":"Outra colaboração","briefPrivacy":"O texto fica no seu navegador até você decidir abrir o WhatsApp.","briefLead":"Olá! Vi seu portfólio e gostaria de conversar sobre:","audioError":"Não foi possível reproduzir o ambiente."},"en":{"bookingNote":"Confirm availability, delivery and terms before booking. First-session discount as shown in the offer.","packageMessage":"Hi, I saw your portfolio and would like to check availability for the package","packageAction":"Ask about this package","briefKicker":"Correspondence / new projects","briefTitle":"Tell me what you want to create.","briefHint":"Choose a service and describe your idea. The message will be ready for you to review on WhatsApp.","briefKind":"Project type","briefText":"Your idea (optional)","kindPhoto":"Photography","kindEdit":"Video editing","kindContent":"Content creation","kindVoice":"Voice-over","kindOther":"Other collaboration","briefPrivacy":"Your text stays in your browser until you decide to open WhatsApp.","briefLead":"Hi, I saw your portfolio and would like to discuss:","audioError":"Ambient sound could not be played."}};
+Object.keys(extraR).forEach(k=>Object.assign(R[k],extraR[k]));
 function renderContact(){
   const E=D.enlaces, ig=okUrl(E.instagram)?E.instagram:"", li=okUrl(E.linkedin)?E.linkedin:"";
   const handle=ig?"@"+ig.replace(/\/+$/,"").split("/").pop():"";
@@ -1352,6 +1355,7 @@ function renderContact(){
   $("#chan").innerHTML=items.map(x=>`<li><a href="${esc(x[0])}" target="_blank" rel="noopener">${x[1]}<span><b>${esc(x[2])}</b><small>${esc(x[3])}</small></span><svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></li>`).join("");
   const fc=$("#footCta");
   if(fc) fc.innerHTML=waNum().length>=10?ext(waHref(R[lang].message),R[lang].contact,I.wa,"btn solid"):"";
+  const kind=$("#briefKind"),details=$("#briefText");const update=()=>{const link=fc?.querySelector("a");if(!link)return;const k=kind?.selectedOptions[0]?.textContent||"";link.href=waHref(R[lang].briefLead+" "+k+(details?.value.trim()?"\n"+details.value.trim():""));};if(kind&&details){kind.onchange=update;details.oninput=update;update();}
   const ph=$("#phoneHandle");if(ph)ph.textContent=handle;
 }
 
@@ -1374,22 +1378,17 @@ function setMenu(o){const was=menu.classList.contains("open");if(was===o)return;
 menu.inert=true;
 $("#menuB").onclick=()=>setMenu(true); $("#menuX").onclick=()=>setMenu(false);
 (()=>{
-  const b=$("#sonido"); if(!b) return;
-  const save=!!(navigator.connection&&navigator.connection.saveData);
-  let audio=null;
-  if(save){ b.setAttribute("aria-disabled","true"); b.disabled=true; return; }
-  b.addEventListener("click",async()=>{
-    const on=b.getAttribute("aria-pressed")==="true";
-    if(on){ audio&&audio.pause(); b.setAttribute("aria-pressed","false"); return; }
-    if(!audio){
-      audio=new Audio();
-      audio.preload="none"; audio.loop=true; audio.volume=0.32;
-      const webm=audio.canPlayType('audio/webm; codecs="opus"')||audio.canPlayType("audio/webm");
-      audio.src=webm?"experiencia/audio/cuarto-oscuro-ambiente.webm":"experiencia/audio/cuarto-oscuro-ambiente.mp3";
-    }
-    try{ await audio.play(); b.setAttribute("aria-pressed","true"); }
-    catch(e){ b.setAttribute("aria-pressed","false"); }
-  });
+  const b=$("#sonido");if(!b)return;
+  const save=!!(navigator.connection&&navigator.connection.saveData);let audio=null,wanted=false,serial=0;
+  if(save){b.disabled=true;b.setAttribute("aria-disabled","true");return;}
+  const state=on=>b.setAttribute("aria-pressed",String(on));
+  const play=async()=>{const ticket=++serial;if(!wanted||document.hidden)return;
+    if(!audio){audio=new Audio();audio.preload="none";audio.loop=true;audio.volume=.32;audio.src=audio.canPlayType('audio/webm; codecs="opus"')?"experiencia/audio/cuarto-oscuro-ambiente.webm":"experiencia/audio/cuarto-oscuro-ambiente.mp3";}
+    try{await audio.play();}catch(_){if(ticket!==serial||!wanted||document.hidden)return;if(audio.src.endsWith(".webm")){audio.src="experiencia/audio/cuarto-oscuro-ambiente.mp3";try{await audio.play();}catch(_){if(ticket===serial){wanted=false;state(false);$("#audioStatus").textContent=R[lang].audioError;}return;}}else{wanted=false;state(false);$("#audioStatus").textContent=R[lang].audioError;return;}}
+    if(ticket!==serial||!wanted||document.hidden){audio.pause();return;}state(true);$("#audioStatus").textContent="";
+  };
+  b.addEventListener("click",()=>{wanted=!wanted;state(wanted);if(!wanted){serial++;audio?.pause();}else play();});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden){serial++;audio?.pause();}else if(wanted)play();});
 })();
 $$("#menu a").forEach(a=>a.addEventListener("click",()=>setMenu(false)));
 
