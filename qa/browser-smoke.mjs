@@ -15,6 +15,7 @@ try{
   await page.goto(base,{waitUntil:'domcontentloaded'});
   await page.locator('#gal button').first().waitFor();
   await page.locator('#inicio').scrollIntoViewIfNeeded();
+  await page.evaluate(()=>document.fonts.ready);
   await page.screenshot({path:'qa-evidence/hero-'+width+'.png'});
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true,'horizontal overflow '+width);
   assert.equal(await page.locator('#gal button').count(),8);
@@ -38,6 +39,7 @@ try{
   assert.match(await page.locator('.archive-lab img').getAttribute('src'),/editorial/);
   await page.screenshot({path:'qa-evidence/editor-'+width+'.png'});
   await page.locator('.lang button[data-lang="pt"]').click();
+  await page.waitForFunction(()=>document.querySelector('[data-mode="contact"]').textContent==='Folha de contato');
   assert.equal(await page.locator('[data-mode="contact"]').textContent(),'Folha de contato');
   await page.locator('#menuB').click();
   assert.equal(await page.locator('#menu').evaluate(e=>e.inert),false);
