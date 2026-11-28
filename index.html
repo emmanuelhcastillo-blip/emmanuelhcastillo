@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Emmanuel H. Castillo</title>
-<meta name="description" content="Emmanuel H. Castillo: libros, retratos y edición de reels. Desde Boa Vista, Brasil.">
+<meta name="description" content="Emmanuel H. Castillo: fotografía, libros, edición de vídeo, creación de contenido y locución. Desde Boa Vista, Brasil.">
 <meta property="og:title" content="Emmanuel H. Castillo">
 <meta property="og:description" content="Libros, retratos y reels. Matanzas → Boa Vista.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="abertura.jpg">
+<meta property="og:image" content="https://emmanuelhcastillo-blip.github.io/emmanuelhcastillo/abertura.jpg">
 <meta name="theme-color" content="#0f0d0b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%230f0d0b'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-style='italic' font-size='28' text-anchor='middle' fill='%23e9c9a8'%3EE%3C/text%3E%3C/svg%3E">
 <link rel="preload" as="image" href="experiencia/hero-480.jpg" media="(max-width: 759px)" fetchpriority="high">
@@ -552,6 +552,12 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
   .menu-b{padding:0 12px}
 }
 </style>
+<style>
+.sequence-toggle{font:inherit;font-size:13px;line-height:1.3;min-height:44px;padding:10px 14px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;cursor:pointer;text-align:center;align-self:flex-start;max-width:100%;margin-top:6px}
+.sequence-toggle[hidden]{display:none!important}.sequence-toggle:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+html.sequences-paused .marquee-track,html.sequences-paused .onda i{animation-play-state:paused!important}
+@media(min-width:760px){.h-foot{flex-wrap:wrap}.h-foot .sequence-toggle{flex:none}}
+</style>
 </head>
 <body>
 <a class="skip" href="#indice" data-t="ui.skip"></a>
@@ -571,7 +577,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
 <div class="ave" id="ave" aria-hidden="true"></div>
 <p id="eggLive" class="sr" aria-live="polite"></p>
 
-<nav id="menu" aria-hidden="true">
+<nav id="menu" aria-hidden="true" inert>
   <button class="x" id="menuX" data-t="ui.cerrar"></button>
   <ol>
     <li><a href="#fotografia" data-t="nav.foto"></a></li>
@@ -598,7 +604,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
       </a>
     </div>
     <h1 class="h-name"><span>Emmanuel</span><span class="l2">H. Castillo</span></h1>
-    <div class="h-foot"><p data-t="hero.intro"></p><a class="easy" href="simple.html"><span data-t="ui.simple"></span> →</a></div>
+    <div class="h-foot"><p data-t="hero.intro"></p><a class="easy" href="simple.html"><span data-t="ui.simple"></span> →</a><button type="button" class="sequence-toggle" aria-pressed="false" hidden></button></div>
   </section>
 
   <div class="marquee" aria-hidden="true">
@@ -785,7 +791,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
           <h3 data-t="sv.content"></h3>
           <p data-t="sv.contentp"></p>
           <p class="precio" data-t="sv.price"></p>
-          <div id="waContent"></div>
+          <div id="waContent"></div><button type="button" class="sequence-toggle" aria-pressed="false" hidden></button>
         </div>
         <div class="phone rvi" aria-hidden="true">
           <div class="scr" id="reelFrames">
@@ -1246,13 +1252,17 @@ function renderGal(){
   $$("#gal button").forEach(b=>b.addEventListener("click",()=>openLB(+b.dataset.i)));
   armLazy($("#gal"));
 }
-let lb=-1;
-function openLB(i){ lb=(i+SHOTS.length)%SHOTS.length; const im=$("#lbImg"); im.style.animation="none"; im.src=SHOTS[lb][0]; void im.offsetWidth; im.style.animation=""; $("#lbN").textContent=`${String(lb+1).padStart(2,"0")} / ${SHOTS.length}`; $("#lb").hidden=false; document.body.style.overflow="hidden"; $("#lbX").focus(); window.ehcFx&&window.ehcFx.shutter(); }
-function closeLB(){ $("#lb").hidden=true; document.body.style.overflow=""; lb=-1; }
+let lb=-1, lbReturn=null;
+const galleryLabels={es:{name:"Visor fotográfico",prev:"Fotografía anterior",next:"Fotografía siguiente",view:"Ver fotografía"},pt:{name:"Visualizador de fotografias",prev:"Fotografia anterior",next:"Próxima fotografia",view:"Ver fotografia"},en:{name:"Photo viewer",prev:"Previous photograph",next:"Next photograph",view:"View photograph"}};
+function galleryText(){const L=galleryLabels[lang]||galleryLabels.es;$("#lb").setAttribute("aria-label",L.name);$("#lbP").setAttribute("aria-label",L.prev);$("#lbNx").setAttribute("aria-label",L.next);$("#gal button").forEach((b,i)=>b.setAttribute("aria-label",`${L.view} ${i+1} / ${SHOTS.length}`));}
+function openLB(i){ const opening=lb<0; if(opening) lbReturn=document.activeElement; lb=(i+SHOTS.length)%SHOTS.length; const im=$("#lbImg"); im.style.animation="none"; im.src=SHOTS[lb][0]; void im.offsetWidth; im.style.animation=""; $("#lbN").textContent=`${String(lb+1).padStart(2,"0")} / ${SHOTS.length}`; $("#lb").hidden=false; document.body.style.overflow="hidden"; if(opening) $("#lbX").focus(); window.ehcFx&&window.ehcFx.shutter(); }
+function closeLB(){ if(lb<0)return; $("#lb").hidden=true; document.body.style.overflow=""; lb=-1; if(lbReturn?.isConnected) lbReturn.focus({preventScroll:true}); lbReturn=null; }
 $("#lbX").onclick=closeLB; $("#lbP").onclick=()=>openLB(lb-1); $("#lbNx").onclick=()=>openLB(lb+1);
 $("#lb").addEventListener("click",e=>{ if(e.target.tagName==="FIGURE") closeLB(); });
 (()=>{ let x0=null; const L=$("#lb"); L.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true}); L.addEventListener("touchend",e=>{ if(x0==null) return; const dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>50) openLB(lb+(dx<0?1:-1)); x0=null; }); })();
-addEventListener("keydown",e=>{ if(e.key==="Escape"){ if(lb>=0) closeLB(); setMenu(false); if(!$("#studio").hidden) closeStudio(); } if(lb<0) return; if(e.key==="ArrowRight") openLB(lb+1); if(e.key==="ArrowLeft") openLB(lb-1); });
+addEventListener("keydown",e=>{ if(e.key==="Escape"){ if(lb>=0) closeLB(); else if(!$("#studio").hidden) closeStudio(); else if($("#menu").classList.contains("open")) setMenu(false); return; } if(lb<0) return; if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();openLB(lb+(e.key==="ArrowRight"?1:-1));} });
+function trapTab(e,root){if(e.key!=="Tab")return;const items=[...root.querySelectorAll("a[href],button:not([disabled]),input:not([disabled]),textarea:not([disabled]),[tabindex=\"0\"]")].filter(el=>el.getClientRects().length&&!el.closest("[hidden]"));if(!items.length)return;const first=items[0],last=items[items.length-1];if(!root.contains(document.activeElement)||(e.shiftKey&&document.activeElement===first)||(!e.shiftKey&&document.activeElement===last)){e.preventDefault();(e.shiftKey?last:first).focus();}}
+addEventListener("keydown",e=>{if(lb>=0)trapTab(e,$("#lb"));else if(!$("#studio").hidden)trapTab(e,$("#studio"));else if($("#menu").classList.contains("open"))trapTab(e,$("#menu"));});
 
 function renderBooking(){
   const ok=waNum().length>=10;
@@ -1292,12 +1302,11 @@ function renderBooks(){
 /* ───────── reels ───────── */
 let openSvc=1;
 function renderSvc(){
-  const n=waNum()||"5595991476397";
-  const put=(id,msg,label)=>{ const el=$("#"+id); if(el) el.innerHTML=ext(`https://wa.me/${n}?text=${encodeURIComponent(msg)}`,t(label),I.wa,"btn solid"); };
-  put("waEdit","Hola Emmanuel, vi tu web y quiero un presupuesto de edición para mi proyecto.","sv.bEdit");
-  put("waContent","Hola Emmanuel, vi tu web y quiero creación de contenido para mi proyecto.","sv.bContent");
-  put("waVoz","Hola Emmanuel, vi tu web y quiero una demo de voice over para mi proyecto.","sv.bVoz");
-  put("waFoto","Hola Emmanuel, vi tu web y quiero reservar una sesión de fotografía.","sv.bFoto");
+  const n=waNum();
+  const serviceMessages={es:["Hola Emmanuel, vi tu web y quiero un presupuesto de edición para mi proyecto.","Hola Emmanuel, vi tu web y quiero creación de contenido para mi proyecto.","Hola Emmanuel, vi tu web y quiero una demo de locución para mi proyecto.","Hola Emmanuel, vi tu web y quiero reservar una sesión de fotografía."],pt:["Olá, Emmanuel! Vi seu site e gostaria de um orçamento de edição para meu projeto.","Olá, Emmanuel! Vi seu site e gostaria de conversar sobre criação de conteúdo.","Olá, Emmanuel! Vi seu site e gostaria de solicitar uma demonstração de locução.","Olá, Emmanuel! Vi seu site e gostaria de agendar uma sessão fotográfica."],en:["Hi Emmanuel, I saw your website and would like a quote for video editing.","Hi Emmanuel, I saw your website and would like to discuss content creation.","Hi Emmanuel, I saw your website and would like to request a voice-over demo.","Hi Emmanuel, I saw your website and would like to book a photo session."]};
+  const M=serviceMessages[lang]||serviceMessages.es;
+  const put=(id,msg,label)=>{ const el=$("#"+id); if(el) el.innerHTML=n.length>=10?ext(`https://wa.me/${n}?text=${encodeURIComponent(msg)}`,t(label),I.wa,"btn solid"):""; };
+  put("waEdit",M[0],"sv.bEdit"); put("waContent",M[1],"sv.bContent"); put("waVoz",M[2],"sv.bVoz"); put("waFoto",M[3],"sv.bFoto");
   const g=$("#grade");
   if(g && !g.dataset.bound){
     g.dataset.bound="1";
@@ -1306,15 +1315,22 @@ function renderSvc(){
   }
   document.querySelectorAll("[data-t-aria]").forEach(el=>el.setAttribute("aria-label", t(el.dataset.tAria)));
 }
-let rI=-1, rTimer=null, frameTimer=null;
-function reelStep(){}
-function startReel(){
-  if(reduce||frameTimer) return;
-  const frames=$$(".reel-frame"); if(frames.length<2) return;
-  let i=0;
-  frameTimer=setInterval(()=>{ frames[i].classList.remove("on"); i=(i+1)%frames.length; frames[i].classList.add("on"); }, 3200);
+const motionQuery=matchMedia("(prefers-reduced-motion: reduce)");
+let userPaused=false, heroVisible=false, reelVisible=false, frameTimer=null, heroTimer=null;
+const seqLabels={es:["Pausar secuencias","Reanudar secuencias"],pt:["Pausar sequências","Retomar sequências"],en:["Pause sequences","Resume sequences"]};
+function canAnimate(){return !motionQuery.matches&&!userPaused&&!document.hidden;}
+function stepFrames(selector){const frames=$(selector);if(frames.length<2)return;const i=frames.findIndex(el=>el.classList.contains("on"));frames.forEach((el,j)=>el.classList.toggle("on",j===(i+1)%frames.length));}
+function syncSequences(){
+ const active=canAnimate();
+ if(active&&reelVisible&&$(".reel-frame").length>1){if(frameTimer===null)frameTimer=setInterval(()=>stepFrames(".reel-frame"),3200);}else{clearInterval(frameTimer);frameTimer=null;}
+ if(active&&heroVisible&&$("#hFr img").length>1){if(heroTimer===null)heroTimer=setInterval(()=>stepFrames("#hFr img"),4800);}else{clearInterval(heroTimer);heroTimer=null;}
+ document.documentElement.classList.toggle("sequences-paused",userPaused||motionQuery.matches||document.hidden);
+ const labels=seqLabels[lang]||seqLabels.es;
+ $(".sequence-toggle").forEach(b=>{b.hidden=motionQuery.matches;b.textContent=labels[userPaused?1:0];b.setAttribute("aria-pressed",String(userPaused));});
 }
-function stopReel(){ clearInterval(rTimer); rTimer=null; }
+$(".sequence-toggle").forEach(b=>b.addEventListener("click",()=>{userPaused=!userPaused;syncSequences();}));
+document.addEventListener("visibilitychange",syncSequences);
+motionQuery.addEventListener?.("change",syncSequences);
 
 /* ───────── apoyo ───────── */
 const fmtIban=s=>String(s||"").replace(/\s+/g,"").replace(/(.{4})/g,"$1 ").trim();
@@ -1375,14 +1391,15 @@ function applyText(){
   $$(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
   $("#badgeTx").textContent=t("hero.badge");
   const badge=document.querySelector(".badge"); if(badge) badge.setAttribute("aria-label", t("hero.badge"));
-  renderAll(); if(rTimer){ rI--; stopReel(); startReel(); }
+  renderAll(); galleryText(); syncSequences();
   window.ehcKinetic&&window.ehcKinetic();
 }
 $$(".lang button").forEach(b=>b.addEventListener("click",()=>{ lang=b.dataset.lang; try{localStorage.setItem("ehc-lang",lang)}catch(e){} applyText(); }));
 
 /* ───────── menú ───────── */
 const menu=$("#menu");
-function setMenu(o){ menu.classList.toggle("open",o); menu.setAttribute("aria-hidden",!o); $("#menuB").setAttribute("aria-expanded",o); document.body.style.overflow=o?"hidden":""; if(o) $("#menuX").focus(); else if(menu.contains(document.activeElement)) $("#menuB").focus(); }
+function setMenu(o){const was=menu.classList.contains("open");if(was===o)return;if(!o&&menu.contains(document.activeElement))$("#menuB").focus();menu.classList.toggle("open",o);menu.setAttribute("aria-hidden",String(!o));menu.inert=!o;$("#menuB").setAttribute("aria-expanded",String(o));document.body.style.overflow=o?"hidden":"";if(o)$("#menuX").focus();}
+menu.inert=true;
 $("#menuB").onclick=()=>setMenu(true); $("#menuX").onclick=()=>setMenu(false);
 (()=>{
   const b=$("#sonido"); if(!b) return;
@@ -1429,15 +1446,14 @@ function observe(){
   if(!io) io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }),{rootMargin:"0px 0px -8% 0px",threshold:.08});
   els.forEach(e=>io.observe(e));
 }
-const reelIO=("IntersectionObserver" in window)&&$(".phone")?new IntersectionObserver(es=>es.forEach(e=>{ e.isIntersecting?startReel():null; }),{threshold:.2}):null;
-if(reelIO) reelIO.observe($(".phone")); else if(!reduce) startReel();
+if("IntersectionObserver" in window){const seqIO=new IntersectionObserver(es=>{for(const e of es){if(e.target.classList.contains("hero"))heroVisible=e.isIntersecting;else reelVisible=e.isIntersecting;}syncSequences();},{threshold:0});if($(".hero"))seqIO.observe($(".hero"));if($(".phone"))seqIO.observe($(".phone"));}else{heroVisible=reelVisible=true;}syncSequences();
 
 /* ───────── portada ───────── */
-(()=>{ const ims=$$("#hFr img"); let i=0; if(reduce||ims.length<2) return; setInterval(()=>{ if(document.hidden) return; ims[i].classList.remove("on"); i=(i+1)%ims.length; ims[i].classList.add("on"); },4800); })();
+/* Hero slideshow is governed by syncSequences, including page visibility. */
 if(fine&&!reduce){ const h=$("#hPh"); addEventListener("pointermove",e=>{ if(scrollY>innerHeight) return; const x=e.clientX/innerWidth-.5, y=e.clientY/innerHeight-.5; h.style.setProperty("--mx",(x*-14).toFixed(1)+"px"); h.style.setProperty("--my",(y*-14).toFixed(1)+"px"); },{passive:true}); }
 
 /* cursor «ver» sobre la galería */
-if(fine&&!reduce){ const c=$("#cur"); document.addEventListener("pointermove",e=>{ c.style.setProperty("--cx",e.clientX+"px"); c.style.setProperty("--cy",e.clientY+"px"); c.classList.toggle("on",!!e.target.closest("#gal button")); },{passive:true}); $("#gal").style.cursor="none"; $$("#gal button").forEach(b=>b.style.cursor="none"); }
+/* The custom cursor is managed only by experiencia/escena.js. Native cursor remains available. */
 
 /* cabecera y barra de progreso */
 let lastY=scrollY;
@@ -1506,8 +1522,9 @@ function renderStudio(){
   on("eSave",()=>{ for(const id of ["eI","eL"]) if(v(id)&&!okUrl(v(id))) return msg("Los enlaces tienen que empezar por https://"); D.enlaces={whatsapp:v("eW").replace(/\D/g,""),instagram:v("eI"),linkedin:v("eL")}; refresh("Enlaces aplicados."); });
 }
 function refresh(m){ renderAll(); renderStudio(); msg(m+" Recuerda copiar el bloque para GitHub."); $("#stOut").hidden=true; }
-function openStudio(){ $("#studio").hidden=false; document.body.style.overflow="hidden"; msg(""); renderStudio(); }
-function closeStudio(){ $("#studio").hidden=true; document.body.style.overflow=""; if(location.hash==="#estudio") history.replaceState(null,"",location.pathname+location.search); }
+let studioReturn=null;
+function openStudio(){ if(!$("#studio").hidden)return; studioReturn=document.activeElement; $("#studio").hidden=false; document.body.style.overflow="hidden"; msg(""); renderStudio(); $("#stX").focus(); }
+function closeStudio(){ if($("#studio").hidden)return; $("#studio").hidden=true; if(studioReturn?.isConnected)studioReturn.focus({preventScroll:true});studioReturn=null; document.body.style.overflow=""; if(location.hash==="#estudio") history.replaceState(null,"",location.pathname+location.search); }
 $("#stX").onclick=closeStudio;
 $("#studio").addEventListener("click",e=>{ if(e.target.id==="studio") closeStudio(); });
 $$("#stTabs button").forEach(b=>b.onclick=()=>{ stTab=b.dataset.tab; editIdx=-1; msg(""); renderStudio(); });
