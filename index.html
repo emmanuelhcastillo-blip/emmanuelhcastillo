@@ -10,6 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://emmanuelhcastillo-blip.github.io/emmanuelhcastillo/abertura.jpg">
 <meta name="theme-color" content="#0f0d0b">
+<meta name="robots" content="noindex, follow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%230f0d0b'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-style='italic' font-size='28' text-anchor='middle' fill='%23e9c9a8'%3EE%3C/text%3E%3C/svg%3E">
 <link rel="preload" as="image" href="experiencia/hero-720.jpg" imagesrcset="experiencia/hero-480.jpg 480w, experiencia/hero-720.jpg 720w, experiencia/hero-960.jpg 960w" imagesizes="(max-width: 759px) 62vw, 31vw" fetchpriority="high">
 <link rel="stylesheet" href="experiencia/luz.css">
@@ -896,7 +897,7 @@ html.sequences-paused .marquee-track,html.sequences-paused .onda i{animation-pla
 <div id="lb" hidden role="dialog" aria-modal="true" tabindex="-1">
   <div class="bar"><span id="lbN" aria-live="polite"></span><button id="lbX" data-t="ui.cerrar"></button></div>
   <figure><img id="lbImg" alt=""></figure>
-  <div class="nav"><button id="lbP" aria-label="←">←</button><button id="lbNx" aria-label="→">→</button></div>
+  <div class="nav"><button id="lbP" aria-label="←">←</button><p id="lbCaption"></p><button id="lbNx" aria-label="→">→</button></div>
 </div>
 
 <script>
@@ -1207,7 +1208,7 @@ async function copyText(s){
 }
 
 /* ───────── fotografía ───────── */
-const SHOTS=[["abertura.jpg","L"],["pasta-b.jpg",""],["fotograma-12a.jpg",""],["olhar.jpg",""],["fotograma-13.jpg",""],["fotograma-15.jpg","P"],["moda.jpg",""],["editorial.jpg",""]];
+const SHOTS=[["abertura.jpg","L",{"es":"Retrato entre vegetación, blusa blanca","pt":"Retrato entre a vegetação, blusa branca","en":"Portrait among foliage, white blouse"}],["pasta-b.jpg","",{"es":"Retrato junto a una señal oxidada","pt":"Retrato junto a uma placa enferrujada","en":"Portrait beside a rusted sign"}],["fotograma-12a.jpg","",{"es":"Retrato en vestido azul, luz lateral","pt":"Retrato em vestido azul, luz lateral","en":"Portrait in a blue dress, side lighting"}],["olhar.jpg","",{"es":"Retrato en contrapicado contra cielo azul","pt":"Retrato de baixo para cima contra o céu azul","en":"Low-angle portrait against a blue sky"}],["fotograma-13.jpg","",{"es":"Dos personas sobre fondo claro","pt":"Duas pessoas sobre fundo claro","en":"Two people against a light background"}],["fotograma-15.jpg","P",{"es":"Retrato con camisa blanca y corbata azul","pt":"Retrato com camisa branca e gravata azul","en":"Portrait in white shirt and blue tie"}],["moda.jpg","",{"es":"Retrato de moda sentado sobre una caja","pt":"Retrato de moda sentado sobre uma caixa","en":"Seated fashion portrait on a box"}],["editorial.jpg","",{"es":"Retrato con chaqueta marrón y camisa blanca","pt":"Retrato com casaco marrom e camisa branca","en":"Portrait in a brown jacket and white shirt"}]];
 function renderGal(){
   if($("#gal").children.length) return;
   $("#gal").innerHTML=SHOTS.map((s,i)=>`<button class="${s[1]} rvi" data-i="${i}" aria-label="${i+1} / ${SHOTS.length}"><img data-src="${s[0]}" alt="" decoding="async"><span>${String(i+1).padStart(2,"0")}</span></button>`).join("");
@@ -1216,8 +1217,8 @@ function renderGal(){
 }
 let lb=-1, lbReturn=null;
 const galleryLabels={es:{name:"Visor fotográfico",prev:"Fotografía anterior",next:"Fotografía siguiente",view:"Ver fotografía"},pt:{name:"Visualizador de fotografias",prev:"Fotografia anterior",next:"Próxima fotografia",view:"Ver fotografia"},en:{name:"Photo viewer",prev:"Previous photograph",next:"Next photograph",view:"View photograph"}};
-function galleryText(){const L=galleryLabels[lang]||galleryLabels.es;$("#lb").setAttribute("aria-label",L.name);$("#lbP").setAttribute("aria-label",L.prev);$("#lbNx").setAttribute("aria-label",L.next);$$("#gal button").forEach((b,i)=>b.setAttribute("aria-label",`${L.view} ${i+1} / ${SHOTS.length}`));}
-function openLB(i){ const opening=lb<0; if(opening) lbReturn=document.activeElement; lb=(i+SHOTS.length)%SHOTS.length; const im=$("#lbImg"); im.style.animation="none"; im.src=SHOTS[lb][0]; void im.offsetWidth; im.style.animation=""; $("#lbN").textContent=`${String(lb+1).padStart(2,"0")} / ${SHOTS.length}`; $("#lb").hidden=false; document.body.style.overflow="hidden"; if(opening) $("#lbX").focus(); window.ehcFx&&window.ehcFx.shutter(); }
+function galleryText(){const L=galleryLabels[lang]||galleryLabels.es;$("#lb").setAttribute("aria-label",L.name);$("#lbP").setAttribute("aria-label",L.prev);$("#lbNx").setAttribute("aria-label",L.next);$$("#gal button").forEach((b,i)=>{const d=SHOTS[i][2]?.[lang]||"";b.setAttribute("aria-label",`${L.view} ${i+1} / ${SHOTS.length}: ${d}`);b.querySelector("img").alt=d;});}
+function openLB(i){ const opening=lb<0; if(opening) lbReturn=document.activeElement; lb=(i+SHOTS.length)%SHOTS.length; const im=$("#lbImg"); im.style.animation="none"; im.src=SHOTS[lb][0]; im.alt=SHOTS[lb][2]?.[lang]||""; const caption=$("#lbCaption");if(caption)caption.textContent=im.alt; void im.offsetWidth; im.style.animation=""; $("#lbN").textContent=`${String(lb+1).padStart(2,"0")} / ${SHOTS.length}`; $("#lb").hidden=false; document.body.style.overflow="hidden"; if(opening) $("#lbX").focus(); window.ehcFx&&window.ehcFx.shutter(); }
 function closeLB(){ if(lb<0)return; $("#lb").hidden=true; document.body.style.overflow=""; lb=-1; if(lbReturn?.isConnected) lbReturn.focus({preventScroll:true}); lbReturn=null; }
 $("#lbX").onclick=closeLB; $("#lbP").onclick=()=>openLB(lb-1); $("#lbNx").onclick=()=>openLB(lb+1);
 $("#lb").addEventListener("click",e=>{ if(e.target.tagName==="FIGURE") closeLB(); });

@@ -27,6 +27,7 @@ try{
   await page.locator('#gal button').first().click();
   assert.equal(await page.locator('#lb').isVisible(),true);
   await page.locator('#lbNx').click();
+  assert.ok((await page.locator('#lbCaption').textContent()).length>10);
   assert.equal(await page.locator('#lbN').textContent(),'02 / 8');
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('#lb').isVisible(),false);

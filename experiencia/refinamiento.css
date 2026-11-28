@@ -28,3 +28,5 @@ html.sequences-paused .marquee-track,html.sequences-paused .badge svg,html.seque
 @media(max-width:759px){.hero{padding-top:calc(96px + 62vw*1.333 - 20px)}.h-name{font-size:clamp(52px,16.5vw,124px)}.h-name .l2{padding-left:.35em}.badge{width:76px;height:76px;right:-6px;bottom:6px;background:#100d0bd9;border-radius:50%}.h-foot{margin-top:22px}.idx a>span:not(.chip){display:block;text-align:left;font-size:11px;grid-column:2/-1}.idx a{row-gap:6px}.chap{display:none}.lang button{min-height:44px;padding:5px 7px}.sonido,.menu-b{min-height:44px}.h-foot p{font-size:16px}}
 @media(min-width:760px){.h-name{font-size:clamp(90px,11.8vw,210px)}.h-foot{max-width:510px}.h-foot p{max-width:unset}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}#lb img{animation:none!important}}
+
+#lb .nav{align-items:center;gap:clamp(8px,2vw,24px)}#lbCaption{max-width:38ch;font-size:13px;line-height:1.4;color:var(--ivory);text-align:center;margin:0;min-width:0}#lb .nav button{flex:none}
