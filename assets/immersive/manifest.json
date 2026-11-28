@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "file": "paper.webp",
+      "kind": "generated editorial texture",
+      "job": "2d823f5f-880f-4f82-a944-14b0f22e8c78",
+      "credits": 0
+    },
+    {
+      "file": "grain.webp",
+      "kind": "generated editorial texture",
+      "job": "2f6f82d2-ffe3-46be-8d67-c724552b7494",
+      "credits": 0
+    },
+    {
+      "file": "rings.webp",
+      "kind": "user-provided personal archive; WebP non-generative resize"
+    },
+    {
+      "file": "camera.webp",
+      "kind": "user-provided personal archive; WebP non-generative resize"
+    },
+    {
+      "file": "street.webp",
+      "kind": "user-provided personal archive; WebP non-generative resize"
+    },
+    {
+      "file": "aperture.webm",
+      "kind": "generated abstract motion overlay; silent 480px 18fps",
+      "job": "4b51b880-5a0c-404e-9ba2-f304abc3b446",
+      "bytes": 60496,
+      "credits": 0,
+      "duration": 6.056
+    },
+    {
+      "file": "abstracciones.webp",
+      "kind": "user provided original; conservative non-generative web derivative",
+      "bytes": 10546,
+      "sha": "e521ab918e9021853aed9f8e9f19720260c7a63f"
+    },
+    {
+      "file": "beige.webp",
+      "kind": "user provided original; conservative non-generative web derivative",
+      "bytes": 9098,
+      "sha": "d64fb1da093143e6edb209d621c971332c0d14a6"
+    },
+    {
+      "file": "blue-flash.webp",
+      "kind": "user provided original; conservative non-generative web derivative",
+      "bytes": 17382,
+      "sha": "0daf230bd72506a79fea9b4cf35b42fe7936b7e0"
+    },
+    {
+      "file": "burocrata.webp",
+      "kind": "user provided original; conservative non-generative web derivative",
+      "bytes": 22918,
+      "sha": "2180df294e965ad5e0b058f14164be9e13bd9df8"
+    },
+    {
+      "file": "castle-logo.webp",
+      "kind": "user provided original; conservative non-generative web derivative",
+      "bytes": 14246,
+      "sha": "2efabe5bf9cff1e944d18df4f32188057c8bac1e"
+    },
+    {
+      "file": "contrast.webp",
+      "kind": "user provided original; conservative non-generative web derivative",
+      "bytes": 23194,
+      "sha": "56fea441b72d8bc2f712d698d5f0c17249c991e4"
+    },
+    {
+      "file": "dark-room.webp",
+      "kind": "user provided original; conservative non-generative web derivative",
+      "bytes": 9466,
+      "sha": "19bd5d086f2dc02ae1896f2f0ee95b033e955b3f"
+    },
+    {
+      "file": "deja-el-berro.webp",
+      "kind": "user provided original; conservative non-generative web derivative",
+      "bytes": 19964,
+      "sha": "c64a3849b4281ba60e4b6caba60eb6cbf4a26fdd"
+    },
+    {
+      "file": "hat.webp",
+      "kind": "user provided original; conservative non-generative web derivative",
+      "bytes": 21688,
+      "sha": "868ccbb8e8a57f25561230d4a5cf8f01faab8545"
+    },
+    {
+      "file": "libertad.webp",
+      "kind": "user provided original; conservative non-generative web derivative",
+      "bytes": 17904,
+      "sha": "1d4890cfe121ebd8776cd8d948807a355a0e549e"
+    },
+    {
+      "file": "monument.webp",
+      "kind": "user provided original; conservative non-generative web derivative",
+      "bytes": 18656,
+      "sha": "53cd7be6e01b8977df454a44785b60115a3ccbf3"
+    },
+    {
+      "file": "phone.webp",
+      "kind": "user provided original; conservative non-generative web derivative",
+      "bytes": 22790,
+      "sha": "0891bd5353b23116037e2c54addb8560fba539f8"
+    },
+    {
+      "file": "playful.webp",
+      "kind": "user provided original; conservative non-generative web derivative",
+      "bytes": 23506,
+      "sha": "a528cd316b382dc1d1bb80df6ae12f6cdc696b3d"
+    },
+    {
+      "file": "profile.webp",
+      "kind": "user provided original; conservative non-generative web derivative",
+      "bytes": 14472,
+      "sha": "cafe9edd1f9530211a3398e0105a1b09e7aa1bcd"
+    },
+    {
+      "file": "suspenders.webp",
+      "kind": "user provided original; conservative non-generative web derivative",
+      "bytes": 17710,
+      "sha": "91574e9103b558f57a10cf82c2c37315e405de4b"
+    },
+    {
+      "file": "bird.webp",
+      "kind": "user provided original; conservative non-generative web derivative",
+      "bytes": 33772,
+      "sha": "a507210280cbeb70a4db725d02f8b777f4c0763f"
+    },
+    {
+      "file": "triptych.webp",
+      "kind": "user provided original; conservative non-generative web derivative",
+      "bytes": 16228,
+      "sha": "31ad06bb6649a940d1308b62bd68a1ff874ddfc7"
+    },
+    {
+      "file": "rings-motion.webm",
+      "kind": "generated abstract/cinema prop media, optimized local derivative",
+      "bytes": 48403,
+      "sha": "6ede3ef2883e581bfaaa18ddfafd6f964314a077",
+      "credits": 0
+    },
+    {
+      "file": "camera-film.webm",
+      "kind": "generated abstract/cinema prop media, optimized local derivative",
+      "bytes": 99810,
+      "sha": "ddecf95ee3f6dc23ff79e29848db4fd5655b0718",
+      "credits": 0
+    },
+    {
+      "file": "tickets-film.webm",
+      "kind": "generated abstract/cinema prop media, optimized local derivative",
+      "bytes": 49562,
+      "sha": "ed6bf037ac99a9cb08947871df14221adbd3f08a",
+      "credits": 0
+    },
+    {
+      "file": "camera-poster.webp",
+      "kind": "generated abstract/cinema prop media, optimized local derivative",
+      "bytes": 8824,
+      "sha": "e54a87aaf840155dc6e63f00718ec23f5c3d263a",
+      "credits": 0
+    },
+    {
+      "file": "tickets-poster.webp",
+      "kind": "generated abstract/cinema prop media, optimized local derivative",
+      "bytes": 2836,
+      "sha": "2404538948c999ecc0e75a8eddb9241934d0dbb1",
+      "credits": 0
+    }
+  ],
+  "videoJobs": [
+    {
+      "id": "9e1702c5-f106-4624-8230-ff369abca762",
+      "status": "completed and integrated"
+    },
+    {
+      "id": "4b51b880-5a0c-404e-9ba2-f304abc3b446",
+      "status": "completed and integrated"
+    },
+    {
+      "id": "8a347583-9747-401d-b1c8-004f622e69a4",
+      "status": "completed and integrated",
+      "file": "camera-film.webm"
+    },
+    {
+      "id": "f08607be-66ec-4926-bcff-c9212dfbfe80",
+      "status": "completed and integrated",
+      "file": "tickets-film.webm"
+    }
+  ]
+}
