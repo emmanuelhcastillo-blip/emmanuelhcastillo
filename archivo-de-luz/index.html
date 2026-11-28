@@ -10,6 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://emmanuelhcastillo-blip.github.io/emmanuelhcastillo/abertura.jpg">
 <meta name="theme-color" content="#0f0d0b">
+<meta name="robots" content="noindex, follow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%230f0d0b'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-style='italic' font-size='28' text-anchor='middle' fill='%23e9c9a8'%3EE%3C/text%3E%3C/svg%3E">
 <link rel="preload" as="image" href="experiencia/hero-720.jpg" imagesrcset="experiencia/hero-480.jpg 480w, experiencia/hero-720.jpg 720w, experiencia/hero-960.jpg 960w" imagesizes="(max-width: 759px) 62vw, 31vw" fetchpriority="high">
 <link rel="stylesheet" href="experiencia/luz.css">
@@ -20,7 +21,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Instrument+Sans:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap"></noscript>
 
 <script src="contenido.js"></script>
-<!-- build:optimized-media -->
+<script src="experiencia/optimized-media.js"></script>
 <style>
 :root{
   --ink:#0f0d0b; --ink2:#181410; --night:#0d1726; --brown:#17100b;
@@ -562,6 +563,7 @@ html.sequences-paused .marquee-track,html.sequences-paused .onda i{animation-pla
 @media(prefers-reduced-motion:reduce){.kin-word .k{animation:none!important;transform:none!important;opacity:1!important}}
 @media(min-width:760px){.h-foot{flex-wrap:wrap}.h-foot .sequence-toggle{flex:none}}
 </style>
+<link rel="stylesheet" href="experiencia/refinamiento.css">
 </head>
 <body>
 <a class="skip" href="#indice" data-t="ui.skip"></a>
@@ -609,13 +611,13 @@ html.sequences-paused .marquee-track,html.sequences-paused .onda i{animation-pla
       </a>
     </div>
     <h1 class="h-name"><span>Emmanuel</span><span class="l2">H. Castillo</span></h1>
-    <div class="h-foot"><p data-t="hero.intro"></p><a class="easy" href="simple.html"><span data-t="ui.simple"></span> →</a><button type="button" class="sequence-toggle" aria-pressed="false" hidden></button></div>
+    <div class="h-foot"><p class="hero-role" data-refine="role"></p><p data-refine="intro"></p><div class="ctas"><a class="btn solid" href="#fotografia" data-refine="explore"></a><a class="btn ghost" href="#reels" data-refine="hire"></a></div><button type="button" class="sequence-toggle" aria-pressed="false" hidden></button></div>
   </section>
 
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
-      <span>Matanzas</span><span>Boa Vista</span><span>Retratos de cine</span><span>R$ 80</span><span>A la sombra de una tiñosa</span><span>Radio</span>
-      <span>Matanzas</span><span>Boa Vista</span><span>Retratos de cine</span><span>R$ 80</span><span>A la sombra de una tiñosa</span><span>Radio</span>
+      <span>Matanzas</span><span>Boa Vista</span><span>Retratos de cine</span><span>Imagen · palabra</span><span>A la sombra de una tiñosa</span><span>Radio</span>
+      <span>Matanzas</span><span>Boa Vista</span><span>Retratos de cine</span><span>Imagen · palabra</span><span>A la sombra de una tiñosa</span><span>Radio</span>
     </div>
   </div>
 
@@ -708,7 +710,7 @@ html.sequences-paused .marquee-track,html.sequences-paused .onda i{animation-pla
         </div>
 
         <div class="box rv">
-          <div class="seal" aria-hidden="true"><span data-t="pf.s1"></span><b>−10%</b><span data-t="pf.s2"></span></div>
+          <div class="seal"><span data-t="pf.s1"></span><b>−10%</b><span data-t="pf.s2"></span></div>
           <div>
             <p class="lbl" style="color:var(--stone)" data-t="pf.7"></p>
             <h3 style="margin:14px 0 26px"><span data-t="pf.7c"></span> <em data-t="pf.7ce"></em></h3>
@@ -772,21 +774,6 @@ html.sequences-paused .marquee-track,html.sequences-paused .onda i{animation-pla
           <div id="waEdit"></div>
         </div>
         <div class="svc-vis">
-          <div class="tl" id="tl" role="img" data-t-aria="sv.tl">
-            <div class="tl-top"><span data-t="sv.edit"></span><b id="tlTime">00:02</b></div>
-            <div class="tracks">
-              <div class="track"><i style="--a:6%;--w:28%"></i><i style="--a:38%;--w:22%"></i><i style="--a:66%;--w:24%"></i></div>
-              <div class="track"><i style="--a:14%;--w:18%"></i><i style="--a:40%;--w:34%"></i></div>
-              <div class="track au"><i style="--a:4%;--w:88%"></i></div>
-            </div>
-            <div class="playhead"></div>
-          </div>
-          <div class="grade">
-            <img data-src="sessao.jpg" alt="" width="1400" height="932" decoding="async">
-            <img class="graded" data-src="sessao.jpg" alt="" width="1400" height="932" decoding="async">
-            <input id="grade" type="range" min="0" max="100" value="46" data-t-aria="sv.grade">
-          </div>
-          <p class="grade-note" data-t="sv.grade"></p>
         </div>
       </article>
 
@@ -794,7 +781,7 @@ html.sequences-paused .marquee-track,html.sequences-paused .onda i{animation-pla
         <div class="svc-copy">
           <p class="lbl">02</p>
           <h3 data-t="sv.content"></h3>
-          <p data-t="sv.contentp"></p>
+          <p data-t="sv.contentp"></p><p class="service-detail" data-refine="phone"></p>
           <p class="precio" data-t="sv.price"></p>
           <div id="waContent"></div><button type="button" class="sequence-toggle" aria-pressed="false" hidden></button>
         </div>
@@ -804,7 +791,7 @@ html.sequences-paused .marquee-track,html.sequences-paused .onda i{animation-pla
             <img class="reel-frame" data-src="moda.jpg" alt="">
             <img class="reel-frame" data-src="editorial.jpg" alt="">
           </div>
-          <div class="who"><i>E</i>castleeee_ed</div>
+          <div class="who"><i>E</i><span id="phoneHandle"></span></div>
         </div>
       </article>
 
@@ -813,7 +800,7 @@ html.sequences-paused .marquee-track,html.sequences-paused .onda i{animation-pla
           <p class="lbl">03</p>
           <h3 data-t="sv.voz"></h3>
           <p data-t="sv.vozp"></p>
-          <div class="onda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <p class="service-detail" data-refine="voice"></p>
           <p class="precio" data-t="sv.price"></p>
           <div id="waVoz"></div>
         </div>
@@ -827,10 +814,7 @@ html.sequences-paused .marquee-track,html.sequences-paused .onda i{animation-pla
           <p class="lbl">04</p>
           <h3 data-t="sv.foto"></h3>
           <p data-t="sv.fotop"></p>
-          <ul class="mini-tix">
-            <li><b data-t="pf.t1"></b><span>R$ 80</span><small data-t="pf.t1d"></small></li>
-            <li><b data-t="pf.t2"></b><span>R$ 130</span><small data-t="pf.t2d"></small></li>
-          </ul>
+          <p class="service-detail" data-refine="photo"></p>
           <p><a href="#fotografia" data-t="nav.foto"></a></p>
           <div id="waFoto"></div>
         </div>
@@ -886,10 +870,8 @@ html.sequences-paused .marquee-track,html.sequences-paused .onda i{animation-pla
       <div class="rv">
         <p class="lbl" style="color:var(--stone)"><span class="num">06</span> &nbsp;<span data-t="nav.sobre"></span></p>
         <h2><span data-t="sobre.h1"></span> <em data-t="sobre.h2"></em></h2>
-        <p class="lede" data-t="hero.intro"></p>
-        <p data-t="pf.6q"></p>
-        <p class="pull" data-t="pf.6e"></p>
-        <p data-t="pf.6s"></p>
+        <p class="lede" data-refine="bio1"></p>
+        <p data-refine="bio2"></p>
         <p class="sig"><b>Emmanuel H. Castillo</b><span data-t="pf.6r"></span></p>
       </div>
     </div>
@@ -903,43 +885,19 @@ html.sequences-paused .marquee-track,html.sequences-paused .onda i{animation-pla
         <p class="rv" data-t="contacto.text"></p>
         <ul class="chan rv" id="chan"></ul>
       </div>
-      <div class="dial-box">
-        <button type="button" id="dial"><span class="sr">Dial de radio</span><span aria-hidden="true">MW</span></button>
-        <p id="dialFrase" aria-live="polite"></p>
-      </div>
+      <div class="dial-box"><button type="button" id="dial" data-refine-aria="dial"><span aria-hidden="true">MW</span></button><div><p class="lbl" data-refine="dial"></p><p id="dialFrase" aria-live="polite"></p></div></div>
       <div class="foot-cta rv" id="footCta"></div>
-      <footer><span>© <span id="yr"></span> Emmanuel H. Castillo</span><span><span data-t="pie"></span> · <a href="laboratorio/index.html">Tres direcciones</a> · <a href="simple.html" data-t="ui.simple"></a></span></footer>
+      <footer><span>© <span id="yr"></span> Emmanuel H. Castillo</span><span><span data-t="pie"></span> · <a href="simple.html" data-t="ui.simple"></a></span></footer>
     </div>
   </section>
 </main>
 
 <div class="cur" id="cur" aria-hidden="true" data-t="ui.ver"></div>
 
-<div id="lb" hidden role="dialog" aria-modal="true">
-  <div class="bar"><span id="lbN"></span><button id="lbX" data-t="ui.cerrar"></button></div>
+<div id="lb" hidden role="dialog" aria-modal="true" tabindex="-1">
+  <div class="bar"><span id="lbN" aria-live="polite"></span><button id="lbX" data-t="ui.cerrar"></button></div>
   <figure><img id="lbImg" alt=""></figure>
-  <div class="nav"><button id="lbP" aria-label="←">←</button><button id="lbNx" aria-label="→">→</button></div>
-</div>
-
-<div id="studio" hidden>
-  <div class="st-p" role="dialog" aria-modal="true" aria-label="Estudio">
-    <div class="st-h">
-      <div><h3 class="serif">Estudio</h3><p>Tu sala privada. Lo que cambies aquí se ve al momento, pero solo en tu pantalla. Para que lo vea todo el mundo, copia el bloque y pégalo en GitHub.</p></div>
-      <button id="stX">Cerrar</button>
-    </div>
-    <div class="st-tabs" role="tablist" id="stTabs">
-      <button data-tab="libros" aria-selected="true">Libros</button>
-      <button data-tab="tienda" aria-selected="false">Tienda</button>
-      <button data-tab="apoyo" aria-selected="false">Donaciones</button>
-      <button data-tab="enlaces" aria-selected="false">Enlaces</button>
-    </div>
-    <div class="st-b" id="stB"></div>
-    <div class="st-f">
-      <button class="btn dark" id="stCopy">Copiar bloque para GitHub</button>
-      <p class="tst" id="stMsg" role="status"></p>
-      <textarea id="stOut" readonly hidden aria-label="Bloque CONTENIDO"></textarea>
-    </div>
-  </div>
+  <div class="nav"><button id="lbP" aria-label="←">←</button><p id="lbCaption"></p><button id="lbNx" aria-label="→">→</button></div>
 </div>
 
 <script>
@@ -961,7 +919,7 @@ const T={
 es:{
 "ui.simple":"Versión sencilla","ui.skip":"Saltar al índice","ui.sonido":"Sonido","nav.sobre":"Sobre mí","idx.sobre":"Matanzas, radio, Boa Vista","sobre.h1":"Desde Matanzas","sobre.h2":"hasta Boa Vista",
 "idx.contacto":"WhatsApp · Instagram · LinkedIn",
-"idx.apoyo":"PIX · USD",
+"idx.apoyo":"Libro · contacto",
 "idx.reels":"Edición, contenido, voz",
 "idx.libros":"A la sombra de una tiñosa",
 "idx.foto":"Sesiones desde R$ 80",
@@ -1048,7 +1006,7 @@ es:{
 pt:{
 "ui.simple":"Versão simples","ui.skip":"Saltar para o índice","ui.sonido":"Som","nav.sobre":"Sobre mim","idx.sobre":"Matanzas, rádio, Boa Vista","sobre.h1":"De Matanzas","sobre.h2":"a Boa Vista",
 "idx.contacto":"WhatsApp · Instagram · LinkedIn",
-"idx.apoyo":"PIX · USD",
+"idx.apoyo":"Livro · contato",
 "idx.reels":"Edição, conteúdo, voz",
 "idx.libros":"A la sombra de una tiñosa",
 "idx.foto":"Ensaios a partir de R$ 80",
@@ -1135,7 +1093,7 @@ pt:{
 en:{
 "ui.simple":"Simple version","ui.skip":"Skip to contents","ui.sonido":"Sound","nav.sobre":"About","idx.sobre":"Matanzas, radio, Boa Vista","sobre.h1":"From Matanzas","sobre.h2":"to Boa Vista",
 "idx.contacto":"WhatsApp · Instagram · LinkedIn",
-"idx.apoyo":"PIX · USD",
+"idx.apoyo":"Book · contact",
 "idx.reels":"Editing, content, voice",
 "idx.libros":"A la sombra de una tiñosa",
 "idx.foto":"Sessions from R$ 80",
@@ -1250,7 +1208,7 @@ async function copyText(s){
 }
 
 /* ───────── fotografía ───────── */
-const SHOTS=[["abertura.jpg","L"],["pasta-b.jpg",""],["fotograma-12a.jpg",""],["olhar.jpg",""],["fotograma-13.jpg",""],["fotograma-15.jpg","P"],["moda.jpg",""],["editorial.jpg",""]];
+const SHOTS=[["abertura.jpg","L",{"es":"Retrato entre vegetación, blusa blanca","pt":"Retrato entre a vegetação, blusa branca","en":"Portrait among foliage, white blouse"}],["pasta-b.jpg","",{"es":"Retrato junto a una señal oxidada","pt":"Retrato junto a uma placa enferrujada","en":"Portrait beside a rusted sign"}],["fotograma-12a.jpg","",{"es":"Retrato en vestido azul, luz lateral","pt":"Retrato em vestido azul, luz lateral","en":"Portrait in a blue dress, side lighting"}],["olhar.jpg","",{"es":"Retrato en contrapicado contra cielo azul","pt":"Retrato de baixo para cima contra o céu azul","en":"Low-angle portrait against a blue sky"}],["fotograma-13.jpg","",{"es":"Dos personas sobre fondo claro","pt":"Duas pessoas sobre fundo claro","en":"Two people against a light background"}],["fotograma-15.jpg","P",{"es":"Retrato con camisa blanca y corbata azul","pt":"Retrato com camisa branca e gravata azul","en":"Portrait in white shirt and blue tie"}],["moda.jpg","",{"es":"Retrato de moda sentado sobre una caja","pt":"Retrato de moda sentado sobre uma caixa","en":"Seated fashion portrait on a box"}],["editorial.jpg","",{"es":"Retrato con chaqueta marrón y camisa blanca","pt":"Retrato com casaco marrom e camisa branca","en":"Portrait in a brown jacket and white shirt"}]];
 function renderGal(){
   if($("#gal").children.length) return;
   $("#gal").innerHTML=SHOTS.map((s,i)=>`<button class="${s[1]} rvi" data-i="${i}" aria-label="${i+1} / ${SHOTS.length}"><img data-src="${s[0]}" alt="" decoding="async"><span>${String(i+1).padStart(2,"0")}</span></button>`).join("");
@@ -1259,15 +1217,15 @@ function renderGal(){
 }
 let lb=-1, lbReturn=null;
 const galleryLabels={es:{name:"Visor fotográfico",prev:"Fotografía anterior",next:"Fotografía siguiente",view:"Ver fotografía"},pt:{name:"Visualizador de fotografias",prev:"Fotografia anterior",next:"Próxima fotografia",view:"Ver fotografia"},en:{name:"Photo viewer",prev:"Previous photograph",next:"Next photograph",view:"View photograph"}};
-function galleryText(){const L=galleryLabels[lang]||galleryLabels.es;$("#lb").setAttribute("aria-label",L.name);$("#lbP").setAttribute("aria-label",L.prev);$("#lbNx").setAttribute("aria-label",L.next);$$("#gal button").forEach((b,i)=>b.setAttribute("aria-label",`${L.view} ${i+1} / ${SHOTS.length}`));}
-function openLB(i){ const opening=lb<0; if(opening) lbReturn=document.activeElement; lb=(i+SHOTS.length)%SHOTS.length; const im=$("#lbImg"); im.style.animation="none"; im.src=SHOTS[lb][0]; void im.offsetWidth; im.style.animation=""; $("#lbN").textContent=`${String(lb+1).padStart(2,"0")} / ${SHOTS.length}`; $("#lb").hidden=false; document.body.style.overflow="hidden"; if(opening) $("#lbX").focus(); window.ehcFx&&window.ehcFx.shutter(); }
+function galleryText(){const L=galleryLabels[lang]||galleryLabels.es;$("#lb").setAttribute("aria-label",L.name);$("#lbP").setAttribute("aria-label",L.prev);$("#lbNx").setAttribute("aria-label",L.next);$$("#gal button").forEach((b,i)=>{const d=SHOTS[i][2]?.[lang]||"";b.setAttribute("aria-label",`${L.view} ${i+1} / ${SHOTS.length}: ${d}`);b.querySelector("img").alt=d;});}
+function openLB(i){ const opening=lb<0; if(opening) lbReturn=document.activeElement; lb=(i+SHOTS.length)%SHOTS.length; const im=$("#lbImg"); im.style.animation="none"; im.src=SHOTS[lb][0]; im.alt=SHOTS[lb][2]?.[lang]||""; const caption=$("#lbCaption");if(caption)caption.textContent=im.alt; void im.offsetWidth; im.style.animation=""; $("#lbN").textContent=`${String(lb+1).padStart(2,"0")} / ${SHOTS.length}`; $("#lb").hidden=false; document.body.style.overflow="hidden"; if(opening) $("#lbX").focus(); window.ehcFx&&window.ehcFx.shutter(); }
 function closeLB(){ if(lb<0)return; $("#lb").hidden=true; document.body.style.overflow=""; lb=-1; if(lbReturn?.isConnected) lbReturn.focus({preventScroll:true}); lbReturn=null; }
 $("#lbX").onclick=closeLB; $("#lbP").onclick=()=>openLB(lb-1); $("#lbNx").onclick=()=>openLB(lb+1);
 $("#lb").addEventListener("click",e=>{ if(e.target.tagName==="FIGURE") closeLB(); });
-(()=>{ let x0=null; const L=$("#lb"); L.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true}); L.addEventListener("touchend",e=>{ if(x0==null) return; const dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>50) openLB(lb+(dx<0?1:-1)); x0=null; }); })();
-addEventListener("keydown",e=>{ if(e.key==="Escape"){ if(lb>=0) closeLB(); else if(!$("#studio").hidden) closeStudio(); else if($("#menu").classList.contains("open")) setMenu(false); return; } if(lb<0) return; if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();openLB(lb+(e.key==="ArrowRight"?1:-1));} });
+(()=>{let start=null;const L=$("#lb");L.addEventListener("touchstart",e=>{start=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});L.addEventListener("touchcancel",()=>{start=null});L.addEventListener("touchend",e=>{if(!start||!e.changedTouches.length)return;const [x,y]=start;start=null;const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(lb>=0&&Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)openLB(lb+(dx<0?1:-1));},{passive:true});})();
+addEventListener("keydown",e=>{ if(e.key==="Escape"){ if(lb>=0) closeLB(); else if($("#menu").classList.contains("open")) setMenu(false); return; } if(lb<0) return; if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();openLB(lb+(e.key==="ArrowRight"?1:-1));} });
 function trapTab(e,root){if(e.key!=="Tab")return;const items=[...root.querySelectorAll("a[href],button:not([disabled]),input:not([disabled]),textarea:not([disabled]),[tabindex=\"0\"]")].filter(el=>el.getClientRects().length&&!el.closest("[hidden]"));if(!items.length)return;const first=items[0],last=items[items.length-1];if(!root.contains(document.activeElement)||(e.shiftKey&&document.activeElement===first)||(!e.shiftKey&&document.activeElement===last)){e.preventDefault();(e.shiftKey?last:first).focus();}}
-addEventListener("keydown",e=>{if(lb>=0)trapTab(e,$("#lb"));else if(!$("#studio").hidden)trapTab(e,$("#studio"));else if($("#menu").classList.contains("open"))trapTab(e,$("#menu"));});
+addEventListener("keydown",e=>{if(lb>=0)trapTab(e,$("#lb"));else if($("#menu").classList.contains("open"))trapTab(e,$("#menu"));});
 
 function renderBooking(){
   const ok=waNum().length>=10;
@@ -1280,10 +1238,10 @@ let sel=0;
 const lomo=b=>{ const l=b.lomo||{}; return {f:okCol(l.fondo)?l.fondo:"#2b2d31",t:okCol(l.texto)?l.texto:"#efe6d6",a:okCol(l.acento)?l.acento:"#c47a4c"}; };
 function renderBooks(){
   const B=D.libros; if(sel>=B.length) sel=0;
-  const row=$("#row");
+  const row=$("#row");row.closest(".shelf").hidden=B.length<2;
   row.innerHTML=B.map((b,i)=>{ const c=lomo(b); return `<button class="spine" style="--sf:${c.f};--st:${c.t};--sa:${c.a}" data-i="${i}" aria-pressed="${i===sel}" aria-label="${esc(b.titulo)}"><span class="ln"></span><span class="t">${esc(b.titulo)}</span><span class="a">E. H. Castillo</span></button>`; }).join("")
-    + `<span class="spine ghost" aria-hidden="true"><span class="t">${esc(t("lib.next"))}</span></span><span class="spine ghost" aria-hidden="true" style="height:180px;opacity:.5"></span>`;
-  $$("#row .spine[data-i]").forEach(s=>s.addEventListener("click",()=>{ sel=+s.dataset.i; renderBooks(); if(innerWidth<760) $("#feat").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"}); }));
+    ;
+  $$("#row .spine[data-i]").forEach(s=>s.addEventListener("click",()=>{ if(sel===+s.dataset.i)return;sel=+s.dataset.i; renderBooks(); if(innerWidth<760) $("#feat").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"}); }));
   const b=B[sel];
   if(!b){ $("#feat").innerHTML=""; return; }
   const c=lomo(b), syn=(b.sinopsis&&(b.sinopsis[lang]||b.sinopsis.es))||"";
@@ -1342,6 +1300,8 @@ const fmtIban=s=>String(s||"").replace(/\s+/g,"").replace(/(.{4})/g,"$1 ").trim(
 let showMu=false;
 function renderSupport(){
   const P=D.donacion.pix||{}, M=D.donacion.internacional||{};
+  if(!P.clave&&!M.iban&&!M.swift){$("#paneBr").innerHTML=`<p>${esc(R[lang].support)}</p>${waNum().length>=10?ext(waHref(R[lang].supportMessage),R[lang].contact,I.wa,"btn dark"):""}`;$("#paneMu").innerHTML="";document.querySelector(".tabs").hidden=true;$("#paneBr").hidden=false;$("#paneMu").hidden=true;const book=D.libros[0];$("#altBook").innerHTML=book&&okUrl(book.amazon)?ext(book.amazon,t("lib.amazon"),I.book,"btn dark"):"";return;}
+  document.querySelector(".tabs").hidden=false;
   const row=(k,v,cls="")=>v?`<div><dt>${esc(t(k))}</dt><dd class="${cls}">${esc(v)}</dd></div>`:"";
   $("#paneBr").innerHTML=`<h3><span>${esc(t("apoyo.brT"))}</span> <em>${esc(t("apoyo.brE"))}</em></h3><p class="sub">${esc(t("apoyo.brS"))}</p>
     <dl class="dl">${P.clave?`<div><dt>${esc(t("apoyo.clave"))}${P.tipo?` · ${esc(P.tipo)}`:""}</dt><dd class="key">${esc(P.clave)}</dd></div>`:""}${row("apoyo.titular",P.titular)}${row("apoyo.banco",P.banco)}</dl>
@@ -1370,13 +1330,18 @@ function renderShop(){
   const open=P.length>0;
   $("#tiendaTx").textContent=t(open?"tienda.textO":"tienda.textW");
   $("#disc").hidden=!open;
-  $("#cTiendaChip").hidden=open;
+  $("#cTiendaChip").hidden=open;$("#tienda").hidden=!open;document.querySelectorAll('a[href="#tienda"]').forEach(a=>{a.closest("li").hidden=!open;});
+  const chapters=CAPS.filter(id=>!document.getElementById(id)?.hidden);chapters.forEach((id,i)=>{const n=String(i+1).padStart(2,"0");const a=document.querySelector(`#indice a[href="#${id}"] > i`);if(a)a.textContent=n;const b=document.querySelector(`#${id} .num`);if(b)b.textContent=n;});
   $("#shop").innerHTML=open
     ? `<div class="prods">${P.map(p=>`<a class="prod" href="${esc(p.enlace)}" target="_blank" rel="noopener sponsored"><div class="im">${okImg(p.foto)?`<img src="${esc(p.foto)}" alt="" loading="lazy">`:""}</div><div class="tx"><b>${esc(p.nombre)}</b><span>${esc(p.tienda||t("tienda.ver"))} ↗</span></div></a>`).join("")}</div>`
     : `<div class="window" aria-hidden="true"><div class="sign"><b>${esc(t("tienda.espera"))}</b><span>${esc(t("tienda.sign"))}</span></div><div class="sh"><i></i><i></i><i></i></div></div>`;
 }
 
 /* ───────── contacto ───────── */
+const R={
+es:{role:"Fotógrafo · escritor · realizador audiovisual",intro:"Una mirada entre la imagen, la palabra y la voz. Desde Boa Vista, Brasil.",explore:"Explorar la obra",hire:"Trabajar conmigo",bio1:"La radio, la escritura y la cámara son distintas maneras de acercarme a una misma pregunta: cómo vemos el mundo y cómo lo contamos.",bio2:"Mi trabajo nace en Matanzas y continúa en Boa Vista. Combino retrato, realización audiovisual y escritura con una sensibilidad narrativa.",photo:"Consulta los paquetes y las condiciones en la sección de fotografía.",voice:"Muestras de voz disponibles bajo solicitud.",phone:"Secuencia fotográfica de presentación. No es una muestra de vídeo.",dial:"Dial de frases · pulsa para sintonizar",index:"Explorar el índice",contact:"Conversar por WhatsApp",message:"Hola, vi tu portafolio y me gustaría conversar sobre un proyecto.",support:"Si deseas apoyar mi trabajo, escríbeme para recibir un medio de pago seguro o adquiere mi libro.",supportMessage:"Hola, quiero apoyar tu trabajo. ¿Qué medio de pago recomiendas?"},
+pt:{role:"Fotógrafo · escritor · realizador audiovisual",intro:"Um olhar entre a imagem, a palavra e a voz. De Boa Vista, Brasil.",explore:"Explorar o trabalho",hire:"Trabalhar comigo",bio1:"O rádio, a escrita e a câmera são maneiras diferentes de me aproximar de uma mesma pergunta: como vemos o mundo e como o contamos.",bio2:"Meu trabalho nasce em Matanzas e continua em Boa Vista. Combino retrato, realização audiovisual e escrita com sensibilidade narrativa.",photo:"Confira os pacotes e as condições na seção de fotografia.",voice:"Amostras de voz disponíveis mediante solicitação.",phone:"Sequência fotográfica de apresentação. Não é uma amostra de vídeo.",dial:"Dial de frases · toque para sintonizar",index:"Explorar o índice",contact:"Conversar pelo WhatsApp",message:"Olá! Vi seu portfólio e gostaria de conversar sobre um projeto.",support:"Se quiser apoiar meu trabalho, fale comigo para receber uma forma de pagamento segura ou adquira meu livro.",supportMessage:"Olá! Quero apoiar seu trabalho. Qual forma de pagamento você recomenda?"},
+en:{role:"Photographer · writer · audiovisual creator",intro:"A perspective between image, word and voice. Based in Boa Vista, Brazil.",explore:"Explore the work",hire:"Work with me",bio1:"Radio, writing and the camera are different ways of approaching the same question: how we see the world and how we tell its stories.",bio2:"My work began in Matanzas and continues in Boa Vista. I combine portraiture, audiovisual production and writing with a narrative sensibility.",photo:"See packages and details in the photography section.",voice:"Voice samples available on request.",phone:"Photographic presentation sequence. Not a video sample.",dial:"Phrase dial · tap to tune",index:"Explore the index",contact:"Chat on WhatsApp",message:"Hi, I saw your portfolio and would like to discuss a project.",support:"If you would like to support my work, contact me for a secure payment method or buy my book.",supportMessage:"Hi, I would like to support your work. What payment method do you recommend?"}};
 function renderContact(){
   const E=D.enlaces, ig=okUrl(E.instagram)?E.instagram:"", li=okUrl(E.linkedin)?E.linkedin:"";
   const handle=ig?"@"+ig.replace(/\/+$/,"").split("/").pop():"";
@@ -1386,7 +1351,8 @@ function renderContact(){
   if(li) items.push([li,I.li,t("ch.li"),t("ch.liS")]);
   $("#chan").innerHTML=items.map(x=>`<li><a href="${esc(x[0])}" target="_blank" rel="noopener">${x[1]}<span><b>${esc(x[2])}</b><small>${esc(x[3])}</small></span><svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></li>`).join("");
   const fc=$("#footCta");
-  if(fc) fc.innerHTML=waNum().length>=10?ext(waHref(t("foto.wamsg")),t("foto.reservar"),I.wa,"btn solid"):"";
+  if(fc) fc.innerHTML=waNum().length>=10?ext(waHref(R[lang].message),R[lang].contact,I.wa,"btn solid"):"";
+  const ph=$("#phoneHandle");if(ph)ph.textContent=handle;
 }
 
 function renderAll(){ renderGal(); renderBooking(); renderBooks(); renderSvc(); renderSupport(); renderShop(); renderContact(); observe(); }
@@ -1395,8 +1361,9 @@ function applyText(){
   $$("[data-t]").forEach(el=>{ const v=t(el.dataset.t); if(typeof v==="string") el.textContent=v; });
   $$(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
   $("#badgeTx").textContent=t("hero.badge");
-  const badge=document.querySelector(".badge"); if(badge) badge.setAttribute("aria-label", t("hero.badge"));
-  renderAll(); galleryText(); syncSequences();
+  const badge=document.querySelector(".badge"); if(badge) badge.setAttribute("aria-label", R[lang].index);
+  $$("[data-refine]").forEach(e=>e.textContent=R[lang][e.dataset.refine]||"");$$("[data-refine-aria]").forEach(e=>e.setAttribute("aria-label",R[lang][e.dataset.refineAria]||""));
+  renderAll(); galleryText(); syncSequences();window.ehcDialRefresh?.();
   window.ehcKinetic&&window.ehcKinetic();
 }
 $$(".lang button").forEach(b=>b.addEventListener("click",()=>{ lang=b.dataset.lang; try{localStorage.setItem("ehc-lang",lang)}catch(e){} applyText(); }));
@@ -1470,92 +1437,18 @@ let lastY=scrollY;
 const CAPS=["fotografia","biblioteca","reels","apoyo","tienda","sobre","contacto"];
 function markSection(){
   let current=null; const line=innerHeight*0.36;
-  for(const id of CAPS){ const el=document.getElementById(id); if(el&&el.getBoundingClientRect().top<=line) current=id; }
+  const visible=CAPS.filter(id=>{const el=document.getElementById(id);return el&&!el.hidden;});
+  for(const id of visible){const el=document.getElementById(id);if(el.getBoundingClientRect().top<=line)current=id; }
   if(markSection.last===current)return;
   $$("#indice a, #menu a").forEach(a=>{ if(current&&a.getAttribute("href")==="#"+current) a.setAttribute("aria-current","location"); else a.removeAttribute("aria-current"); });
-  const chap=$("#chap");if(chap)chap.textContent=current?String(CAPS.indexOf(current)+1).padStart(2,"0")+" / "+String(CAPS.length).padStart(2,"0"):"";
+  const chap=$("#chap");if(chap)chap.textContent=current?String(visible.indexOf(current)+1).padStart(2,"0")+" / "+String(visible.length).padStart(2,"0"):"";
   if(current&&markSection.last&&!document.documentElement.classList.contains("sequences-paused")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){window.ehcCurtain&&window.ehcCurtain();}
   markSection.last=current;
 }
-const onScroll=()=>{ const y=scrollY, top=$("#top"); top.classList.toggle("solid",y>40); top.classList.toggle("hide",y>lastY&&y>500&&!menu.classList.contains("open")&&!top.contains(document.activeElement)); lastY=y; const max=document.documentElement.scrollHeight-innerHeight; $("#prog").style.setProperty("--p",max>0?(y/max).toFixed(4):0); markSection(); };
+const onScroll=()=>{ const y=scrollY, top=$("#top"); top.classList.toggle("solid",y>40); top.classList.remove("hide"); lastY=y; const max=document.documentElement.scrollHeight-innerHeight; $("#prog").style.setProperty("--p",max>0?(y/max).toFixed(4):0); markSection(); };
 let scrollFrame=0;
 function queueScroll(){if(!scrollFrame)scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;onScroll();});}
 addEventListener("scroll",queueScroll,{passive:true});addEventListener("resize",queueScroll,{passive:true});
-
-/* ───────── ESTUDIO (solo para Emmanuel) ───────── */
-let stTab="libros", editIdx=-1;
-const fl=(id,label,val="",type="text")=> type==="area"?`<div class="fl"><label for="${id}">${label}</label><textarea id="${id}">${esc(val)}</textarea></div>`:`<div class="fl"><label for="${id}">${label}</label><input id="${id}" type="${type}" value="${esc(val)}" autocomplete="off"></div>`;
-const v=id=>($("#"+id)?.value||"").trim();
-const msg=m=>{ $("#stMsg").textContent=m; };
-function renderStudio(){
-  $$("#stTabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===stTab));
-  let h="";
-  if(stTab==="libros"){
-    h+=D.libros.map((b,i)=>`<div class="it"><span>${esc(b.titulo)}</span><div><button data-ed="${i}">Editar</button><button data-rm="${i}">Quitar</button></div></div>`).join("");
-    const b=editIdx>=0?D.libros[editIdx]:{lomo:{}}, l=b.lomo||{}, s=b.sinopsis||{};
-    h+=`<div class="st-sep"></div><h4>${editIdx>=0?"Editar libro":"Nuevo libro"}</h4>
-      ${fl("bT","Título",b.titulo)}${fl("bS","Subtítulo",b.subtitulo)}${fl("bA","Enlace de Amazon (https://…)",b.amazon)}
-      ${fl("bP","Portada: nombre del archivo subido a GitHub (ej. mi-libro.jpg) o enlace https",b.portada)}
-      <p class="hint">Colores del lomo (sácalos de la portada):</p>
-      <div class="cols3">${fl("bLf","Fondo",okCol(l.fondo)?l.fondo:"#2b1c11","color")}${fl("bLt","Letras",okCol(l.texto)?l.texto:"#f1e3c6","color")}${fl("bLa","Detalle",okCol(l.acento)?l.acento:"#c9974f","color")}</div>
-      ${fl("bEs","Sinopsis en español",s.es,"area")}${fl("bPt","Sinopsis en portugués",s.pt,"area")}${fl("bEn","Sinopsis en inglés",s.en,"area")}
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn dark" id="bSave">${editIdx>=0?"Guardar cambios":"Añadir a la biblioteca"}</button>${editIdx>=0?`<button class="btn" id="bCancel">Cancelar</button>`:""}</div>`;
-  }
-  if(stTab==="tienda"){
-    h+=`<p class="hint">Mientras no haya artículos, la tienda sale «En espera». En cuanto añadas uno, se abre sola.</p>`;
-    h+=D.tienda.map((p,i)=>`<div class="it"><span>${esc(p.nombre)}</span><div><button data-prm="${i}">Quitar</button></div></div>`).join("");
-    h+=`<div class="st-sep"></div><h4>Nuevo artículo</h4>${fl("pN","Nombre")}${fl("pE","Enlace de afiliado (https://…)")}${fl("pF","Foto: archivo subido a GitHub o enlace https")}${fl("pT","Tienda (ej. Amazon, Shopee, Mercado Livre)")}<button class="btn dark" id="pSave" style="justify-self:start">Añadir a la tienda</button>`;
-  }
-  if(stTab==="apoyo"){
-    const P=D.donacion.pix, M=D.donacion.internacional;
-    h+=`<h4>PIX (Brasil)</h4>${fl("dT","Titular",P.titular)}${fl("dB","Banco",P.banco)}${fl("dTi","Tipo de clave (CPF, e-mail, aleatoria…)",P.tipo)}${fl("dC","Clave PIX",P.clave)}
-      <div class="st-sep"></div><h4>Internacional (USD)</h4>${fl("mB","Beneficiario",M.beneficiario)}${fl("mM","Moneda",M.moneda)}${fl("mBa","Banco",M.banco)}${fl("mS","SWIFT",M.swift)}${fl("mI","IBAN",M.iban)}${fl("mIn","Banco intermediario",M.intermediario)}${fl("mSI","SWIFT intermediario",M.swiftIntermediario)}
-      <button class="btn dark" id="dSave" style="justify-self:start">Aplicar</button>`;
-  }
-  if(stTab==="enlaces"){
-    const E=D.enlaces;
-    h+=`${fl("eW","WhatsApp (solo números, con 55 delante)",E.whatsapp)}${fl("eI","Instagram (https://…)",E.instagram)}${fl("eL","LinkedIn (https://…)",E.linkedin)}<button class="btn dark" id="eSave" style="justify-self:start">Aplicar</button>`;
-  }
-  $("#stB").innerHTML=h;
-  $$("[data-ed]").forEach(b=>b.onclick=()=>{ editIdx=+b.dataset.ed; renderStudio(); });
-  $$("[data-rm]").forEach(b=>b.onclick=()=>{ if(confirm("¿Quitar este libro?")){ D.libros.splice(+b.dataset.rm,1); editIdx=-1; refresh("Libro quitado."); } });
-  $$("[data-prm]").forEach(b=>b.onclick=()=>{ D.tienda.splice(+b.dataset.prm,1); refresh("Artículo quitado."); });
-  const on=(id,f)=>{ const e=$("#"+id); if(e) e.onclick=f; };
-  on("bCancel",()=>{ editIdx=-1; renderStudio(); });
-  on("bSave",()=>{
-    if(!v("bT")) return msg("Escribe al menos el título.");
-    if(v("bA")&&!okUrl(v("bA"))) return msg("El enlace de Amazon tiene que empezar por https://");
-    if(v("bP")&&!okImg(v("bP"))) return msg("La portada debe ser un archivo .jpg/.png o un enlace https.");
-    const b={titulo:v("bT"),subtitulo:v("bS"),amazon:v("bA"),portada:v("bP"),lomo:{fondo:v("bLf"),texto:v("bLt"),acento:v("bLa")},sinopsis:{es:v("bEs"),pt:v("bPt"),en:v("bEn")}};
-    if(editIdx>=0) D.libros[editIdx]=b; else D.libros.push(b);
-    sel=editIdx>=0?editIdx:D.libros.length-1; editIdx=-1; refresh("Listo. Ya se ve en la biblioteca.");
-  });
-  on("pSave",()=>{ if(!v("pN")) return msg("Ponle nombre al artículo."); if(!okUrl(v("pE"))) return msg("El enlace tiene que empezar por https://"); if(v("pF")&&!okImg(v("pF"))) return msg("La foto debe ser un archivo de imagen o un enlace https."); D.tienda.push({nombre:v("pN"),enlace:v("pE"),foto:v("pF"),tienda:v("pT")}); refresh("Artículo añadido. La tienda ya sale abierta."); });
-  on("dSave",()=>{ D.donacion.pix={titular:v("dT"),banco:v("dB"),tipo:v("dTi"),clave:v("dC")}; D.donacion.internacional={beneficiario:v("mB"),moneda:v("mM"),banco:v("mBa"),swift:v("mS"),iban:v("mI").replace(/\s/g,""),intermediario:v("mIn"),swiftIntermediario:v("mSI")}; refresh("Datos aplicados."); });
-  on("eSave",()=>{ for(const id of ["eI","eL"]) if(v(id)&&!okUrl(v(id))) return msg("Los enlaces tienen que empezar por https://"); D.enlaces={whatsapp:v("eW").replace(/\D/g,""),instagram:v("eI"),linkedin:v("eL")}; refresh("Enlaces aplicados."); });
-}
-function refresh(m){ renderAll(); renderStudio(); msg(m+" Recuerda copiar el bloque para GitHub."); $("#stOut").hidden=true; }
-let studioReturn=null;
-function openStudio(){ if(!$("#studio").hidden)return; studioReturn=document.activeElement; $("#studio").hidden=false; document.body.style.overflow="hidden"; msg(""); renderStudio(); $("#stX").focus(); }
-function closeStudio(){ if($("#studio").hidden)return; $("#studio").hidden=true; if(studioReturn?.isConnected)studioReturn.focus({preventScroll:true});studioReturn=null; document.body.style.overflow=""; if(location.hash==="#estudio") history.replaceState(null,"",location.pathname+location.search); }
-$("#stX").onclick=closeStudio;
-$("#studio").addEventListener("click",e=>{ if(e.target.id==="studio") closeStudio(); });
-$$("#stTabs button").forEach(b=>b.onclick=()=>{ stTab=b.dataset.tab; editIdx=-1; msg(""); renderStudio(); });
-$("#stCopy").onclick=async()=>{
-  const out="/* CONTENIDO DE LA WEB: generado desde el Estudio */\nconst CONTENIDO = "+JSON.stringify(D,null,2)+";\n";
-  const ok=await copyText(out);
-  if(ok) msg("Copiado. En GitHub abre contenido.js, pulsa el lápiz, borra todo, pega y guarda (Commit changes).");
-  else { const ta=$("#stOut"); ta.value=out; ta.hidden=false; ta.focus(); ta.select(); msg("Mantén pulsado el texto de abajo, «Seleccionar todo» y «Copiar»."); }
-};
-function checkHash(){ if(location.hash==="#estudio") openStudio(); }
-addEventListener("hashchange",checkHash);
-(()=>{ const m=$("#mark"); let tm=null, fired=false;
-  const start=()=>{ fired=false; m.classList.add("hold"); document.documentElement.classList.add("negativo"); tm=setTimeout(()=>{ fired=true; m.classList.remove("hold"); document.documentElement.classList.remove("negativo"); openStudio(); },1200); };
-  const end=()=>{ clearTimeout(tm); m.classList.remove("hold"); if(!fired) document.documentElement.classList.remove("negativo"); };
-  m.addEventListener("pointerdown",start); ["pointerup","pointerleave","pointercancel"].forEach(ev=>m.addEventListener(ev,end));
-  m.addEventListener("click",e=>{ if(fired){ e.preventDefault(); fired=false; } });
-  m.addEventListener("contextmenu",e=>e.preventDefault());
-})();
 
 function ehcKinetic(){
   if(reduce) return;
@@ -1592,13 +1485,13 @@ window.ehcKinetic=ehcKinetic;
   });
   const frases=["foto.tag","pf.6e","pf.1q","pf.2p","hero.intro"];
   let di=-1;
-  const dial=$("#dial");
-  if(dial) dial.addEventListener("click",()=>{ di=(di+1)%frases.length; $("#dialFrase").textContent=t(frases[di]); window.ehcFx&&window.ehcFx.tick(); });
+  const dial=$("#dial");di=0;const paint=()=>{$("#dialFrase").textContent=t(frases[di]);};paint();window.ehcDialRefresh=paint;
+  if(dial) dial.addEventListener("click",()=>{ di=(di+1)%frases.length; paint(); window.ehcFx&&window.ehcFx.tick(); });
 })();
 
 /* arranque */
 $("#yr").textContent=new Date().getFullYear();
-applyText(); onScroll(); checkHash(); armLazy(document);
+applyText(); onScroll(); armLazy(document);
 setTimeout(()=>$$(".rv,.rvi").forEach(e=>{ const r=e.getBoundingClientRect(); if(r.top<innerHeight) e.classList.add("in"); }),60);
 })();
 </script>
