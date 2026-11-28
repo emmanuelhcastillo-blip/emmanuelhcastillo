@@ -1256,7 +1256,7 @@ function renderGal(){
 }
 let lb=-1, lbReturn=null;
 const galleryLabels={es:{name:"Visor fotográfico",prev:"Fotografía anterior",next:"Fotografía siguiente",view:"Ver fotografía"},pt:{name:"Visualizador de fotografias",prev:"Fotografia anterior",next:"Próxima fotografia",view:"Ver fotografia"},en:{name:"Photo viewer",prev:"Previous photograph",next:"Next photograph",view:"View photograph"}};
-function galleryText(){const L=galleryLabels[lang]||galleryLabels.es;$("#lb").setAttribute("aria-label",L.name);$("#lbP").setAttribute("aria-label",L.prev);$("#lbNx").setAttribute("aria-label",L.next);$("#gal button").forEach((b,i)=>b.setAttribute("aria-label",`${L.view} ${i+1} / ${SHOTS.length}`));}
+function galleryText(){const L=galleryLabels[lang]||galleryLabels.es;$("#lb").setAttribute("aria-label",L.name);$("#lbP").setAttribute("aria-label",L.prev);$("#lbNx").setAttribute("aria-label",L.next);$$("#gal button").forEach((b,i)=>b.setAttribute("aria-label",`${L.view} ${i+1} / ${SHOTS.length}`));}
 function openLB(i){ const opening=lb<0; if(opening) lbReturn=document.activeElement; lb=(i+SHOTS.length)%SHOTS.length; const im=$("#lbImg"); im.style.animation="none"; im.src=SHOTS[lb][0]; void im.offsetWidth; im.style.animation=""; $("#lbN").textContent=`${String(lb+1).padStart(2,"0")} / ${SHOTS.length}`; $("#lb").hidden=false; document.body.style.overflow="hidden"; if(opening) $("#lbX").focus(); window.ehcFx&&window.ehcFx.shutter(); }
 function closeLB(){ if(lb<0)return; $("#lb").hidden=true; document.body.style.overflow=""; lb=-1; if(lbReturn?.isConnected) lbReturn.focus({preventScroll:true}); lbReturn=null; }
 $("#lbX").onclick=closeLB; $("#lbP").onclick=()=>openLB(lb-1); $("#lbNx").onclick=()=>openLB(lb+1);
@@ -1321,16 +1321,16 @@ const motionQuery=matchMedia("(prefers-reduced-motion: reduce)");
 let userPaused=false, heroVisible=false, reelVisible=false, frameTimer=null, heroTimer=null;
 const seqLabels={es:["Pausar secuencias","Reanudar secuencias"],pt:["Pausar sequências","Retomar sequências"],en:["Pause sequences","Resume sequences"]};
 function canAnimate(){return !motionQuery.matches&&!userPaused&&!document.hidden;}
-function stepFrames(selector){const frames=$(selector);if(frames.length<2)return;const i=frames.findIndex(el=>el.classList.contains("on"));frames.forEach((el,j)=>el.classList.toggle("on",j===(i+1)%frames.length));}
+function stepFrames(selector){const frames=$$(selector);if(frames.length<2)return;const i=frames.findIndex(el=>el.classList.contains("on"));frames.forEach((el,j)=>el.classList.toggle("on",j===(i+1)%frames.length));}
 function syncSequences(){
  const active=canAnimate();
- if(active&&reelVisible&&$(".reel-frame").length>1){if(frameTimer===null)frameTimer=setInterval(()=>stepFrames(".reel-frame"),3200);}else{clearInterval(frameTimer);frameTimer=null;}
- if(active&&heroVisible&&$("#hFr img").length>1){if(heroTimer===null)heroTimer=setInterval(()=>stepFrames("#hFr img"),4800);}else{clearInterval(heroTimer);heroTimer=null;}
+ if(active&&reelVisible&&$$(".reel-frame").length>1){if(frameTimer===null)frameTimer=setInterval(()=>stepFrames(".reel-frame"),3200);}else{clearInterval(frameTimer);frameTimer=null;}
+ if(active&&heroVisible&&$$("#hFr img").length>1){if(heroTimer===null)heroTimer=setInterval(()=>stepFrames("#hFr img"),4800);}else{clearInterval(heroTimer);heroTimer=null;}
  document.documentElement.classList.toggle("sequences-paused",userPaused||motionQuery.matches||document.hidden);
  const labels=seqLabels[lang]||seqLabels.es;
- $(".sequence-toggle").forEach(b=>{b.hidden=motionQuery.matches;b.textContent=labels[userPaused?1:0];b.setAttribute("aria-pressed",String(userPaused));});
+ $$(".sequence-toggle").forEach(b=>{b.hidden=motionQuery.matches;b.textContent=labels[userPaused?1:0];b.setAttribute("aria-pressed",String(userPaused));});
 }
-$(".sequence-toggle").forEach(b=>b.addEventListener("click",()=>{userPaused=!userPaused;syncSequences();}));
+$$(".sequence-toggle").forEach(b=>b.addEventListener("click",()=>{userPaused=!userPaused;syncSequences();}));
 document.addEventListener("visibilitychange",syncSequences);
 motionQuery.addEventListener?.("change",syncSequences);
 
