@@ -24,6 +24,14 @@
     {
       "file": "street.webp",
       "kind": "user-provided personal archive; WebP non-generative resize"
+    },
+    {
+      "file": "aperture.webm",
+      "kind": "generated abstract motion overlay; silent 480px 18fps",
+      "job": "4b51b880-5a0c-404e-9ba2-f304abc3b446",
+      "bytes": 60496,
+      "credits": 0,
+      "duration": 6.056
     }
   ],
   "videoJobs": [
@@ -33,7 +41,7 @@
     },
     {
       "id": "4b51b880-5a0c-404e-9ba2-f304abc3b446",
-      "status": "pending integration"
+      "status": "completed and integrated"
     }
   ]
 }
