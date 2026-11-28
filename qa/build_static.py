@@ -3,6 +3,7 @@
 import argparse, hashlib, json, pathlib, re, shutil, subprocess, zipfile
 from html.parser import HTMLParser
 from PIL import Image, ImageOps
+from render_stopmotion import render_film
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 PHOTOS=("abertura.jpg","pasta-a.jpg","pasta-b.jpg","fotograma-12a.jpg","olhar.jpg","fotograma-13.jpg","fotograma-15.jpg","moda.jpg","editorial.jpg","medo.jpg","sessao.jpg","poster.jpg")
 EXT={".html",".js",".mjs",".css",".jpg",".jpeg",".png",".webp",".avif",".gif",".svg",".mp3",".webm",".mp4",".woff2",".json",".ico",".txt",".pdf"}
@@ -58,9 +59,11 @@ def main():
         if rel.suffix.lower() not in EXT: continue
         if len(rel.parts)>1 and rel.parts[0] not in ("experiencia","laboratorio"): continue
         if rel.name.startswith(".") or rel.name.lower() in ("package.json","package-lock.json","tsconfig.json","vercel.json"):continue
+        if str(rel)=="experiencia/bio/sombrero.webp":continue
         dest=out/rel;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(ROOT/rel,dest)
     for required in ("index.html","simple.html","contenido.js","experiencia/escena.js","experiencia/archivo.js","experiencia/factory-motion.mjs"):
         if not (out/required).is_file():raise FileNotFoundError(required)
+    render_film(out/"experiencia"/"reel")
     media=optimize(out)
     index=out/"index.html";html=index.read_text(encoding="utf-8")
     marker="<!-- build:optimized-media -->"

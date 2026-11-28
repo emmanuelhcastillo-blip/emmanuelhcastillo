@@ -40,22 +40,6 @@ function mountReader(){
  });tx.append(b);
 }
 if(feat){mountReader();new MutationObserver(mountReader).observe(feat,{childList:true,subtree:true});}
-const svc=q("#svc-edit .svc-vis");
-let labRefresh=()=>{};
-if(svc){
- const frames=["fotograma-15.jpg","moda.jpg","editorial.jpg"],filters={natural:"none",amber:"sepia(.26) saturate(1.12) contrast(1.12)",mono:"grayscale(1) contrast(1.13)"};
- let selected=0,grade="natural";
- const box=node("section","archive-lab"), title=label(node("p","archive-lab-label"),"lab");
- const fig=node("figure","archive-lab-frame"),image=node("img");image.alt="";image.loading="lazy";image.decoding="async";const caption=node("figcaption");caption.setAttribute("aria-live","polite");fig.append(image,caption);
- const seek=node("input");seek.type="range";seek.min="0";seek.max="2";seek.step="1";seek.value="0";
- const row=node("div","archive-lab-row"), colors=node("div","archive-lab-row"), note=label(node("p","archive-lab-note"),"note");
- function draw(){if(image.getAttribute("src")!==frames[selected])image.src=frames[selected];image.style.filter=filters[grade];seek.value=String(selected);caption.textContent=String(selected+1).padStart(2,"0")+" / 03 · "+lang()[grade];seek.setAttribute("aria-label",lang().cut);seek.setAttribute("aria-valuetext",String(selected+1)+" / 3");all("button[data-grade]",colors).forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.grade===grade)));}
- function move(n){selected=(n+frames.length)%frames.length;draw();}
- row.append(button("","prev",()=>move(selected-1)),button("","next",()=>move(selected+1)));
- seek.addEventListener("input",()=>{selected=Number(seek.value);draw();});
- for(const key of Object.keys(filters)){const b=button("",key,()=>{grade=key;draw();});b.dataset.grade=key;colors.append(b);}
- box.append(title,fig,seek,row,colors,note);svc.append(box);labRefresh=draw;draw();
-}
 const bio=q("#sobre .sobre-grid > .rv");
 let bioRefresh=()=>{};
 if(bio){
@@ -64,5 +48,5 @@ if(bio){
  for(let i=0;i<3;i++){const a=node("article"),date=node("b"),body=node("div"),h=node("h3"),p=node("p");body.append(h,p);a.append(date,body);root.append(a);entries.push({date,h,p});}
  bio.append(root);bioRefresh=()=>{const d=lang();entries.forEach((e,i)=>{e.date.textContent=d.dates[i];e.h.textContent=d.places[i];e.p.textContent=d.stories[i];});};bioRefresh();
 }
-new MutationObserver(()=>{translate();labRefresh();bioRefresh();}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+new MutationObserver(()=>{translate();bioRefresh();}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 })();

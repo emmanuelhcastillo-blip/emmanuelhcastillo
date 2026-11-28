@@ -39,3 +39,18 @@ html.sequences-paused .marquee-track,html.sequences-paused .badge svg,html.seque
 .f-tx .sy{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .puente{min-height:0;height:clamp(260px,40vw,580px)}
 @media(max-width:759px){.project-brief{padding:20px}.booking-note{font-size:12px}.puente{height:clamp(230px,65vw,360px)}}
+
+/* VII: distinct media, no portrait masquerading as an author or reel. */
+#svc-edit .edit-slate{align-self:center;max-width:230px;width:100%;margin:auto;display:grid;gap:12px;padding:22px 0;color:var(--copper2);font:11px/1.4 monospace;letter-spacing:.17em}
+.edit-slate b{font:400 clamp(29px,4vw,53px)/.95 var(--serif);letter-spacing:.04em;color:var(--ivory)}.slate-line{height:1px;background:var(--line)}
+#svc-foto{grid-template-columns:minmax(0,1fr)!important}#svc-foto .svc-copy{max-width:65ch}
+.reel-demo{margin:0;min-width:0;display:grid;justify-items:center;gap:12px}.reel-demo .phone{width:min(232px,65vw);aspect-ratio:9/17.2;margin:12px auto;padding:8px;transform:perspective(900px) rotateY(-9deg) rotateX(3deg);border:1px solid #7a6654;animation:phoneOrbit 12s ease-in-out infinite;animation-play-state:paused}
+.reel-demo.is-playing .phone{animation-play-state:running}.reel-demo .scr{border-radius:21px}.reel-demo video{display:block;width:100%;height:100%;object-fit:cover;background:#14100d}
+.reel-demo figcaption{display:grid;justify-items:center;gap:10px;text-align:center;font-size:12px;color:#d5c3ae}.reel-demo figcaption button{min-height:44px}
+.reel-social{display:inline-block;margin-top:14px;text-underline-offset:4px}
+.bio-monogram{min-height:300px;display:grid;align-content:center;justify-items:center;gap:22px;border:1px solid var(--line);background:radial-gradient(ellipse at 30% 30%,#392417,#130f0d 74%);overflow:hidden;padding:24px}
+.bio-monogram b{font:400 clamp(72px,14vw,174px)/.9 var(--serif);letter-spacing:-.12em;color:var(--ivory);margin-right:.12em}.bio-monogram b span{font-style:italic;color:var(--copper2)}.bio-coords{font:10px/1.4 monospace;letter-spacing:.14em;text-align:center;color:#c6a98f}
+@keyframes phoneOrbit{0%,100%{transform:perspective(900px) rotateY(-9deg) rotateX(3deg)}50%{transform:perspective(900px) rotateY(9deg) rotateX(-2deg)}}
+html.sequences-paused .reel-demo .phone{animation-play-state:paused}
+@media(max-width:759px){#svc-edit .edit-slate{display:none}.reel-demo .phone{width:min(205px,62vw)}.bio-monogram{min-height:225px}.cur{display:none!important}}
+@media(prefers-reduced-motion:reduce){.reel-demo .phone{animation:none;transform:none}}

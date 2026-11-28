@@ -41,11 +41,12 @@ try{
   await page.locator('.archive-reader button').click();
   const packages=page.locator('.package-link a');assert.equal(await packages.count(),2);assert.notEqual(await packages.nth(0).getAttribute('href'),await packages.nth(1).getAttribute('href'));
   await page.locator('#briefKind').selectOption('voice');await page.locator('#briefText').fill('QA project & voice');assert.ok(decodeURIComponent(await page.locator('#footCta a').getAttribute('href')).includes('QA project & voice'));
-  await page.locator('.archive-lab [data-grade="mono"]').click();
-  assert.match(await page.locator('.archive-lab img').evaluate(e=>e.style.filter),/grayscale/);
-  await page.locator('.archive-lab input').fill('2');
-  assert.match(await page.locator('.archive-lab img').getAttribute('src'),/editorial/);
-  await page.screenshot({path:'qa-evidence/editor-'+width+'.png'});
+  assert.equal(await page.locator(".archive-lab,.reel-frame,#svc-foto img,#sobre img").count(),0);
+  const video=page.locator("#reelFilm");await video.scrollIntoViewIfNeeded();await page.locator("#reelPlay").click();
+  await page.waitForFunction(()=>{const v=document.querySelector("#reelFilm");return v.currentTime>.2&&!v.paused&&v.videoWidth===480;});
+  assert.equal(await video.evaluate(v=>v.videoHeight),854);
+  await page.screenshot({path:"qa-evidence/stop-motion-"+width+".png"});
+  await page.locator("#reelPlay").click();assert.equal(await video.evaluate(v=>v.paused),true);
   await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
   await page.waitForFunction(()=>!document.querySelector('#top').classList.contains('hide'));
   await page.locator('.lang button[data-lang="pt"]').click();
