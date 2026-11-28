@@ -1,5 +1,5 @@
 {
-  "source_commit": "0fd6eee172e4cc435659b0c8a0bf07eafacba14d",
+  "source_commit": "47b38263b63779698efd5305285bc0219e0bc33a",
   "files": [
     {
       "path": "a-la-sombra-de-una-tinosa.jpg",
@@ -28,8 +28,8 @@
     },
     {
       "path": "experiencia/archivo.js",
-      "bytes": 7789,
-      "sha256": "3d20fed709994b396178fa6c02bb7ace643f83a491c0aec13da7fd3d87800636"
+      "bytes": 7781,
+      "sha256": "bf4001ff252d51c24e6d8312c221175fa720bdf85eb5806b95b4f8f7fba82ff4"
     },
     {
       "path": "experiencia/audio/cuarto-oscuro-ambiente.mp3",
@@ -48,8 +48,8 @@
     },
     {
       "path": "experiencia/escena.js",
-      "bytes": 27453,
-      "sha256": "909d92ea166c75970445989c4f1c29b4ac1f943cf168295a63b82f1d2713f24c"
+      "bytes": 29424,
+      "sha256": "3c41631dd41d61e6b9dc5994b65c889681bab9a1cb3272e003873072ebf74ee2"
     },
     {
       "path": "experiencia/factory-motion.mjs",
@@ -428,8 +428,8 @@
     },
     {
       "path": "experiencia/refinamiento.css",
-      "bytes": 3035,
-      "sha256": "3666c26e95830e78da102e82fa5a1cc58b2d3dcffbe2c5938a3ba3a8a91639ea"
+      "bytes": 4493,
+      "sha256": "33a6de215fb8494f7112cd694d199f764e39b4753528af6510f495bb012fc4b3"
     },
     {
       "path": "experiencia/tokens.json",
@@ -458,8 +458,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 125914,
-      "sha256": "92130c351dcf21cb6970c9c510c4502099ca6cf74374bb7ad7b1c297bdfea1dc"
+      "bytes": 130647,
+      "sha256": "24d1c9aad00e96d77f26c907a723c72e81fa56139e744bca975bf828b0637ad6"
     },
     {
       "path": "laboratorio/fichas/ficha-a-luz-de-cuarto-oscuro.webp",
@@ -524,5 +524,5 @@
   ],
   "original_photo_bytes": 2161095,
   "optimized_photos": 12,
-  "total_bytes": 8088064
+  "total_bytes": 8096218
 }
