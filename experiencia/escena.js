@@ -180,7 +180,7 @@ function requestBook(){
 function mountBook() {
   bookDispose();
   bookDispose = () => {};
-  if (reduce || saveData) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || saveData) return;
   const stage = document.querySelector("#feat .stage");
   const coverEl = stage?.querySelector(".fc");
   if (!stage || !coverEl) return;
