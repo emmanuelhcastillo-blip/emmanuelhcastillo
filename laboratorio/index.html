@@ -21,7 +21,8 @@ p{max-width:42ch;font-size:18px;line-height:1.45}
 /* A */
 #a{background:radial-gradient(40% 50% at 72% 42%,rgba(226,162,114,.35),transparent 60%),#100e0c}
 #a .frame{float:right;width:min(34vw,420px);margin:0 0 24px 28px;rotate:2deg}
-#a img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;box-shadow:0 30px 80px -30px #000}
+#a img,#b img.ficha,#c img.ficha{width:100%;display:block;box-shadow:0 30px 80px -30px #000}
+#a img{aspect-ratio:16/10;object-fit:cover}
 #a h1 em{font-style:italic;color:var(--copper);display:block;padding-left:.4em}
 /* B */
 #b{background:#f4efe6;color:#1a120c}
@@ -52,7 +53,7 @@ p{max-width:42ch;font-size:18px;line-height:1.45}
 
 <section id="a">
   <p class="kicker">Dirección A · elegida · Matanzas → Boa Vista</p>
-  <div class="frame"><img src="../experiencia/hero-720.jpg" alt=""></div>
+  <div class="frame"><img class="ficha" src="fichas/ficha-a-luz-de-cuarto-oscuro.webp" width="1200" height="750" alt="Ficha de la dirección A, luz de cuarto oscuro"></div>
   <h1>Emmanuel <em>H. Castillo</em></h1>
   <p>La portada asimétrica se queda. Una luz de ámbar, hecha con un shader, cruza el fotograma real cuando la página se desplaza. El libro deja de ser solo una caja CSS: tiene tapa, lomo y pliegos que se abren.</p>
   <p>Se conserva el índice, los precios (R$ 80 y R$ 130), los tres idiomas y el contacto real.</p>
@@ -67,15 +68,16 @@ p{max-width:42ch;font-size:18px;line-height:1.45}
       <p>Papel, columna estrecha y un rojo de imprenta. Casi sin 3D. El libro se leería como un pliego, no como un objeto. Más cerca de una publicación que de un portafolio.</p>
       <p>Se guardó porque aplana la portada inclinada y apaga la biblioteca, que ya es parte de la voz del sitio.</p>
     </div>
-    <img src="../experiencia/portada-640.jpg" alt="">
+    <img class="ficha" src="fichas/ficha-b-revista-de-madrugada.webp" width="1024" height="640" alt="Ficha de la dirección B, revista de madrugada">
   </div>
 </section>
 
 <section id="c">
-  <p class="kicker">Dirección C · no implementada · sin audio</p>
+  <img class="ficha" src="fichas/ficha-c-radionovela.webp" width="1024" height="640" alt="Ficha de la dirección C, radionovela">
+  <p class="kicker">Dirección C · no implementada como sitio</p>
   <div class="dial" aria-hidden="true"><b>MW</b></div>
   <h1>Radionovela.</h1>
-  <p>El dial y la onda serían la navegación, apoyados en los años de radio. No hay grabación autorizada en el repositorio, así que esta dirección no suena: un botón de play vacío sería una promesa falsa.</p>
+  <p>El dial y la onda serían la navegación, apoyados en los años de radio. No hay una radionovela grabada. El ambiente del cuarto oscuro vive en la dirección A y solo suena si se enciende.</p>
   <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </section>
 </body>

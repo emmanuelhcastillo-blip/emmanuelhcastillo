@@ -82,6 +82,29 @@ Hallazgos aplicados en esta misma rama:
 - El índice marca la sección visible sin cambiar la itálica (eso movería el texto).
 - La cabecera no se esconde si el foco del teclado está en ella. El botón de abrir el libro mide al menos 48 px.
 
+## Atmósferas generadas con IA
+
+No son obras del portafolio y no sustituyen ninguna fotografía profesional. El modelo pedido fue Nano Banana Pro (Higgsfield). El registro de cada trabajo nombró el modelo `nano_banana_2`. Sin personas ni rostros. Créditos gastados con autorización: 10. Saldo restante: 0. No se publicaron en Higgsfield.
+
+| Pieza | Trabajo | Dónde está | Qué hace |
+|---|---|---|---|
+| Cuarto oscuro | `e479ea2c-f1f8-47a6-a678-71659916408b` | Fondo de la portada, detrás del fotograma real. El marco blanco se recortó. | Atmósfera. Entra después de la carga, para no ser el LCP. |
+| Bodegón (rollo, micrófono, pluma) | `9f1f240a-e49f-4f50-bfe3-834c9d20b966` | Capa de la sección de reels | Atmósfera, sin texto de encargo. |
+| Papel de cuarto oscuro | `03567124-72af-4092-ae46-d1060c9b95b3` | Velo fijo de toda la página, junto al grano | Textura, no una foto de obra. |
+| Sombra de tiñosa | `47ba531d-ff92-41b4-a7e7-715f5dc251ea` | Franja entre fotografía y biblioteca | Transición hacia el libro. El título del enlace es el del libro real. |
+
+Derivados en `experiencia/medios/`: AVIF, WebP y JPEG a 480, 960, 1600 y 2400 px. Fuera de la portada se cargan al acercarse.
+
+Lighthouse 12.2.1, móvil, servidor local, 2026-11-28T15:19:23Z, benchmarkIndex 3823: rendimiento 98, accesibilidad 100, LCP 2,3 s (2253 ms), CLS ≈ 0, TBT 63 ms, FCP 1,7 s. El fotograma del usuario sigue siendo la imagen de la portada; el cuarto oscuro entra después.
+
+## Audio, fichas y tokens
+
+- `experiencia/audio/cuarto-oscuro-ambiente.webm` y `.mp3`: ambiente sintetizado, 22 s, sin licencias de terceros. El botón «Sonido» nace apagado (`aria-pressed=false`). El archivo no se pide hasta activarlo. Con ahorro de datos el botón queda desactivado y no hay petición.
+- `laboratorio/fichas/`: imágenes de las tres direcciones. La ficha A incluye la foto de portada sin recorte de rostro.
+- `experiencia/tokens.json`: copia de documentación de los valores de `:root`. No los importa la página.
+- Sistema de diseño en Figma: https://www.figma.com/design/ByPtA220lmM1ot9LLHezSa
+- `experiencia/medios/manifest.json` y `experiencia/medios/entrantes/` quedan listos para piezas nuevas de Figma, Canva u otro audio. No se publican solas.
+
 ## Cómo verla
 
 ```bash

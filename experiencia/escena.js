@@ -406,8 +406,44 @@ function mountBook() {
 
 window.ehcRemountBook = mountBook;
 
+function plate(base, save) {
+  const pic = document.createElement("picture");
+  const img = document.createElement("img");
+  img.alt = "";
+  img.decoding = "async";
+  if (save) {
+    img.src = `${base}/w480.webp`;
+  } else {
+    const ws = [480, 960, 1600, 2400];
+    const src = document.createElement("source");
+    src.type = "image/avif";
+    src.sizes = "100vw";
+    src.srcset = ws.map((w) => `${base}/w${w}.avif ${w}w`).join(", ");
+    img.sizes = "100vw";
+    img.srcset = ws.map((w) => `${base}/w${w}.webp ${w}w`).join(", ");
+    img.src = `${base}/w960.webp`;
+    pic.appendChild(src);
+  }
+  pic.appendChild(img);
+  return pic;
+}
+function mountHeroPlate() {
+  const slot = document.getElementById("heroAtm");
+  if (!slot) return;
+  const save = !!(navigator.connection && navigator.connection.saveData);
+  slot.appendChild(plate("experiencia/medios/cuarto", save));
+}
+function mountDepth() {
+  if (reduce) return;
+  const hero = document.querySelector(".hero");
+  const puente = document.querySelector(".puente");
+  const still = document.querySelector(".atm-still");
+  if (hero) mountScene(hero, (p) => hero.style.setProperty("--atm", p.toFixed(4)));
+  if (puente) mountScene(puente, (p) => puente.style.setProperty("--p", p.toFixed(4)));
+  if (still) mountScene(still, (p) => still.style.setProperty("--p", p.toFixed(4)));
+}
 function boot() {
-  const go = () => { startLight(); mountBook(); };
+  const go = () => { startLight(); mountBook(); mountHeroPlate(); mountDepth(); };
   if (document.readyState === "complete") go();
   else addEventListener("load", go, { once: true });
 }

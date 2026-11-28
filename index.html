@@ -560,6 +560,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
     <div class="lang" role="group" aria-label="Idioma">
       <button data-lang="es">ES</button><button data-lang="pt">PT</button><button data-lang="en">EN</button>
     </div>
+    <button type="button" class="sonido" id="sonido" aria-pressed="false" data-t="ui.sonido"></button>
     <button class="menu-b" id="menuB" aria-expanded="false" aria-controls="menu"><i></i><span data-t="ui.menu"></span></button>
   </div>
 </header>
@@ -581,6 +582,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
 <main>
   <!-- PORTADA -->
   <section class="hero" id="inicio">
+    <div class="hero-atm" id="heroAtm" aria-hidden="true"></div>
     <p class="h-kick lbl"><span>Matanzas, Cuba</span><b>→ Boa Vista, Brasil</b></p>
     <div class="h-ph" id="hPh">
       <div class="fr"><img src="experiencia/hero-720.jpg" srcset="experiencia/hero-480.jpg 480w, experiencia/hero-720.jpg 720w, experiencia/hero-960.jpg 960w" sizes="(max-width: 759px) 62vw, 31vw" width="933" height="1400" alt="" class="on" fetchpriority="high" decoding="async"></div>
@@ -696,6 +698,14 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
     </div>
   </section>
 
+  <a class="puente" id="puente" href="#biblioteca">
+    <picture>
+      <source type="image/avif" sizes="100vw" data-srcset="experiencia/medios/tinosa/w480.avif 480w, experiencia/medios/tinosa/w960.avif 960w, experiencia/medios/tinosa/w1600.avif 1600w, experiencia/medios/tinosa/w2400.avif 2400w">
+      <img data-src="experiencia/medios/tinosa/w960.webp" data-srcset="experiencia/medios/tinosa/w480.webp 480w, experiencia/medios/tinosa/w960.webp 960w, experiencia/medios/tinosa/w1600.webp 1600w, experiencia/medios/tinosa/w2400.webp 2400w" sizes="100vw" alt="" width="2400" height="1340" decoding="async">
+    </picture>
+    <span class="puente-cap">A la sombra de una tiñosa</span>
+  </a>
+
   <!-- BIBLIOTECA -->
   <section class="sec lib" id="biblioteca">
     <div class="wrap">
@@ -714,6 +724,12 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
 
   <!-- REELS -->
   <section class="sec reels" id="reels">
+    <figure class="atm-still" aria-hidden="true">
+      <picture>
+        <source type="image/avif" sizes="(max-width:759px) 100vw, 42vw" data-srcset="experiencia/medios/bodegon/w480.avif 480w, experiencia/medios/bodegon/w960.avif 960w, experiencia/medios/bodegon/w1600.avif 1600w, experiencia/medios/bodegon/w2400.avif 2400w">
+        <img data-src="experiencia/medios/bodegon/w960.webp" data-srcset="experiencia/medios/bodegon/w480.webp 480w, experiencia/medios/bodegon/w960.webp 960w, experiencia/medios/bodegon/w1600.webp 1600w, experiencia/medios/bodegon/w2400.webp 2400w" sizes="(max-width:759px) 100vw, 42vw" alt="" width="2400" height="1340" decoding="async">
+      </picture>
+    </figure>
     <div class="wrap r-grid">
       <div>
         <div class="rv">
@@ -837,7 +853,7 @@ const fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
 /* ───────── textos ───────── */
 const T={
 es:{
-"ui.simple":"Versión sencilla","ui.skip":"Saltar al índice",
+"ui.simple":"Versión sencilla","ui.skip":"Saltar al índice","ui.sonido":"Sonido",
 "idx.contacto":"WhatsApp · Instagram · LinkedIn",
 "idx.apoyo":"PIX · USD",
 "idx.reels":"Edición por encargo",
@@ -912,7 +928,7 @@ es:{
 "pie":"Boa Vista, Roraima · Hecho a mano"
 },
 pt:{
-"ui.simple":"Versão simples","ui.skip":"Saltar para o índice",
+"ui.simple":"Versão simples","ui.skip":"Saltar para o índice","ui.sonido":"Som",
 "idx.contacto":"WhatsApp · Instagram · LinkedIn",
 "idx.apoyo":"PIX · USD",
 "idx.reels":"Edição sob encomenda",
@@ -987,7 +1003,7 @@ pt:{
 "pie":"Boa Vista, Roraima · Feito à mão"
 },
 en:{
-"ui.simple":"Simple version","ui.skip":"Skip to contents",
+"ui.simple":"Simple version","ui.skip":"Skip to contents","ui.sonido":"Sound",
 "idx.contacto":"WhatsApp · Instagram · LinkedIn",
 "idx.apoyo":"PIX · USD",
 "idx.reels":"Editing on commission",
@@ -1228,24 +1244,43 @@ $$(".lang button").forEach(b=>b.addEventListener("click",()=>{ lang=b.dataset.la
 const menu=$("#menu");
 function setMenu(o){ menu.classList.toggle("open",o); menu.setAttribute("aria-hidden",!o); $("#menuB").setAttribute("aria-expanded",o); document.body.style.overflow=o?"hidden":""; if(o) $("#menuX").focus(); else if(menu.contains(document.activeElement)) $("#menuB").focus(); }
 $("#menuB").onclick=()=>setMenu(true); $("#menuX").onclick=()=>setMenu(false);
+(()=>{
+  const b=$("#sonido"); if(!b) return;
+  const save=!!(navigator.connection&&navigator.connection.saveData);
+  let audio=null;
+  if(save){ b.setAttribute("aria-disabled","true"); b.disabled=true; return; }
+  b.addEventListener("click",async()=>{
+    const on=b.getAttribute("aria-pressed")==="true";
+    if(on){ audio&&audio.pause(); b.setAttribute("aria-pressed","false"); return; }
+    if(!audio){
+      audio=new Audio();
+      audio.preload="none"; audio.loop=true; audio.volume=0.32;
+      const webm=audio.canPlayType('audio/webm; codecs="opus"')||audio.canPlayType("audio/webm");
+      audio.src=webm?"experiencia/audio/cuarto-oscuro-ambiente.webm":"experiencia/audio/cuarto-oscuro-ambiente.mp3";
+    }
+    try{ await audio.play(); b.setAttribute("aria-pressed","true"); }
+    catch(e){ b.setAttribute("aria-pressed","false"); }
+  });
+})();
 $$("#menu a").forEach(a=>a.addEventListener("click",()=>setMenu(false)));
 
 /* ───────── apariciones ───────── */
 let io=null, lazyIO=null;
+function hydrateLazy(el){
+  if(el.dataset.srcset){ el.srcset=el.dataset.srcset; el.removeAttribute("data-srcset"); }
+  if(el.dataset.src){ el.src=el.dataset.src; el.removeAttribute("data-src"); }
+  if(el.dataset.cover){ el.style.backgroundImage=`url("${el.dataset.cover}")`; el.style.backgroundSize="cover"; el.style.backgroundPosition="center"; }
+  if(el.tagName==="IMG") el.closest("picture")?.querySelectorAll("source[data-srcset]").forEach(s=>{ s.srcset=s.dataset.srcset; s.removeAttribute("data-srcset"); });
+}
 function armLazy(root){
-  const els=[...(root||document).querySelectorAll("img[data-src], [data-cover]")];
+  const els=[...(root||document).querySelectorAll("img[data-src], img[data-srcset], [data-cover]")];
   if(!els.length) return;
-  if(!("IntersectionObserver" in window)){
-    els.forEach(el=>{ if(el.dataset.src){ el.src=el.dataset.src; el.removeAttribute("data-src"); } if(el.dataset.cover){ el.style.backgroundImage=`url('${el.dataset.cover}')`; el.style.backgroundSize="cover"; el.style.backgroundPosition="center"; } });
-    return;
-  }
+  if(!("IntersectionObserver" in window)){ els.forEach(hydrateLazy); return; }
   if(!lazyIO) lazyIO=new IntersectionObserver(es=>es.forEach(e=>{
     if(!e.isIntersecting) return;
-    const el=e.target;
-    if(el.dataset.src){ el.src=el.dataset.src; el.removeAttribute("data-src"); }
-    if(el.dataset.cover){ el.style.backgroundImage=`url("${el.dataset.cover}")`; el.style.backgroundSize="cover"; el.style.backgroundPosition="center"; }
-    lazyIO.unobserve(el);
-  }),{rootMargin:"280px"});
+    hydrateLazy(e.target);
+    lazyIO.unobserve(e.target);
+  }),{rootMargin:"360px"});
   els.forEach(el=>lazyIO.observe(el));
 }
 function observe(){

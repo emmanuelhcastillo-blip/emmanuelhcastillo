@@ -11,9 +11,10 @@
   line-gap-override:0%;
 }
 body::after{
-  background-image:url("grano.png");
-  background-size:160px 160px;
-  opacity:.05;
+  background-image:url("medios/papel/overlay.webp"),url("grano.png");
+  background-size:720px,160px;
+  opacity:.11;
+  mix-blend-mode:soft-light;
   filter:none;
 }
 
@@ -75,14 +76,34 @@ img[data-src]{opacity:0}
 }
 .lede,.h-foot p,.st p,.f-tx .sy{text-wrap:pretty}
 
+.hero-atm{position:absolute;inset:0;z-index:-3;overflow:hidden;pointer-events:none}
+.hero-atm img{position:absolute;left:0;top:-8%;width:100%;height:120%;object-fit:cover;opacity:.5;
+  transform:translate3d(0,calc(var(--atm,.15) * -7%),0);filter:saturate(.82)}
+.hero-atm::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(15,13,11,.78) 0%,rgba(15,13,11,.42) 38%,rgba(15,13,11,.2) 68%,rgba(15,13,11,.55)),
+  linear-gradient(180deg,rgba(15,13,11,.5),transparent 28%,rgba(15,13,11,.62))}
+.sonido{height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:rgba(15,13,11,.35);font-size:13px;font-weight:500}
+.sonido[aria-pressed="true"]{background:var(--copper);color:var(--ink);border-color:var(--copper)}
+.sonido:disabled{opacity:.4}
+.puente{position:relative;display:block;height:clamp(220px,42vw,480px);overflow:hidden;background:#120e0b;text-decoration:none;color:var(--ivory)}
+.puente img{width:100%;height:112%;object-fit:cover;object-position:center 100%;display:block;transform:translate3d(0,calc((var(--p,.45) - .5) * -6%),0)}
+.puente-cap{position:absolute;left:var(--g);bottom:22px;font-family:var(--serif);font-style:italic;font-size:clamp(28px,4vw,56px);line-height:1;text-shadow:0 8px 28px rgba(0,0,0,.65)}
+.reels{overflow:hidden}
+.atm-still{position:relative;height:clamp(150px,22vw,260px);margin:0 0 -36px;overflow:hidden;pointer-events:none}
+.atm-still img{width:100%;height:140%;object-fit:cover;object-position:center 42%;display:block;transform:translate3d(0,calc((var(--p,.4) - .5) * 8%),0)}
+.atm-still::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,23,38,.15),var(--night) 92%)}
+.r-grid{position:relative;z-index:1}
 @media (max-width:759px){
+  .atm-still{height:168px;margin:0 0 8px}
   .libro-ui{align-items:stretch}
   .libro-ui .btn{justify-content:center}
+  .sonido{padding:0 10px}
 }
 
 @media (prefers-reduced-motion:reduce){
   html.js .idx a>b{animation:none;clip-path:none}
   .btn:active{transform:none}
+  .hero-atm img,.puente img,.atm-still img{transform:none}
   .h-ph .fr canvas.luz{display:none}
   .h-ph .fr::before{
     content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
