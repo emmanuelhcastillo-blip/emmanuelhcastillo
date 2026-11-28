@@ -548,6 +548,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
   .menu-b{padding:0 12px}
 }
 </style>
+<link rel="stylesheet" href="immersive.css">
 </head>
 <body>
 <header class="top" id="top">
@@ -576,7 +577,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
 
 <main>
   <!-- PORTADA -->
-  <section class="hero" id="inicio">
+  <section class="hero" id="inicio"><div class="av-film-line" aria-hidden="true"></div><span class="av-hero-meta" aria-hidden="true">EHC / 01</span>
     <p class="h-kick lbl"><span>Matanzas, Cuba</span><b>→ Boa Vista, Brasil</b></p>
     <div class="h-ph" id="hPh">
       <div class="fr"><img src="fotograma-14a.jpg" alt="" class="on"></div>
@@ -604,6 +605,20 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
     </div>
   </nav>
 
+<section class="av-prologue" id="archivo-vivo" aria-labelledby="av-title">
+  <div class="av-stage">
+    <div class="av-topline"><span data-t="av.label">Archivo personal</span><a class="av-skip" href="#fotografia" data-t="av.skip">Ir a fotografía</a></div>
+    <div class="av-visual">
+      <div class="av-ring" aria-hidden="true"></div>
+      <figure class="av-a"><img src="assets/immersive/rings.webp" width="720" height="900" loading="lazy" alt=""><figcaption>01 / <span data-t="av.look">Mirar</span></figcaption></figure>
+      <figure class="av-b"><img src="assets/immersive/camera.webp" width="720" height="900" loading="lazy" alt=""><figcaption>02 / <span data-t="av.make">Crear</span></figcaption></figure>
+      <figure class="av-c"><img src="assets/immersive/street.webp" width="600" height="900" loading="lazy" alt=""><figcaption>03 / <span data-t="av.tell">Contar</span></figcaption></figure>
+    </div>
+    <h2 class="av-title" id="av-title"><span data-t="av.title">Un archivo</span> <em data-t="av.title2">vivo.</em></h2>
+    <div class="av-caption"><p data-t="av.text">Fotografías, libros y vídeo: distintos lenguajes de una misma mirada.</p><div class="av-links"><a href="#fotografia" data-t="nav.foto">Fotografía</a><a href="#biblioteca" data-t="nav.libros">Libros</a><a href="#reels" data-t="nav.reels">Reels y motion</a></div></div>
+    <div class="av-track" aria-hidden="true"><i></i></div>
+  </div>
+</section>
   <!-- FOTOGRAFÍA -->
   <section class="sec foto" id="fotografia">
     <div class="wrap">
@@ -720,14 +735,14 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
         <ul class="svc rv" id="svc"></ul>
         <div class="r-cta rv"><p data-t="reels.paq"></p><span id="waQuote"></span></div>
       </div>
-      <div class="phone rv" aria-hidden="true">
+      <div class="phone rv" aria-hidden="true" title="Motion graphics demonstration">
         <div class="scr" id="scr">
           <div class="mo" id="mo"><span class="sh1"></span><span class="sh2"></span><div class="cap" id="cap"></div></div>
           <div class="segs" id="segs"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
           <div class="who"><i>E</i>castleeee_ed</div>
-          <div class="side">
-            <span><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.5 3 5 6.4 5c2 0 3.3 1 4.1 2.3h1C12.3 6 13.6 5 15.6 5 19 5 21.1 8.5 19.6 11.8 17.5 16.4 12 21 12 21z"/></svg>2,4k</span>
-            <span><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/></svg>318</span>
+          <div class="side" hidden style="display:none">
+            <span><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.5 3 5 6.4 5c2 0 3.3 1 4.1 2.3h1C12.3 6 13.6 5 15.6 5 19 5 21.1 8.5 19.6 11.8 17.5 16.4 12 21 12 21z"/></svg></span>
+            <span><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/></svg></span>
             <span><svg viewBox="0 0 24 24"><path d="M3 11 21 3l-7 18-3-7z"/></svg></span>
           </div>
           
@@ -832,6 +847,15 @@ const fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
 /* ───────── textos ───────── */
 const T={
 es:{
+"av.label":"Archivo personal / 01",
+"av.skip":"Ir a fotografía",
+"av.look":"Mirar",
+"av.make":"Crear",
+"av.tell":"Contar",
+"av.title":"Un archivo",
+"av.title2":"vivo.",
+"av.text":"Fotografías, libros y vídeo: distintos lenguajes de una misma mirada.",
+"av.demo":"Demostración de motion graphics",
 "ui.simple":"Versión sencilla",
 "idx.contacto":"WhatsApp · Instagram · LinkedIn",
 "idx.apoyo":"PIX · USD",
@@ -905,6 +929,15 @@ es:{
 "pie":"Boa Vista, Roraima · Hecho a mano"
 },
 pt:{
+"av.label":"Arquivo pessoal / 01",
+"av.skip":"Ir à fotografia",
+"av.look":"Olhar",
+"av.make":"Criar",
+"av.tell":"Contar",
+"av.title":"Um arquivo",
+"av.title2":"vivo.",
+"av.text":"Fotografias, livros e vídeo: linguagens diferentes de um mesmo olhar.",
+"av.demo":"Demonstração de motion graphics",
 "ui.simple":"Versão simples",
 "idx.contacto":"WhatsApp · Instagram · LinkedIn",
 "idx.apoyo":"PIX · USD",
@@ -978,6 +1011,15 @@ pt:{
 "pie":"Boa Vista, Roraima · Feito à mão"
 },
 en:{
+"av.label":"Personal archive / 01",
+"av.skip":"Go to photography",
+"av.look":"Look",
+"av.make":"Create",
+"av.tell":"Tell",
+"av.title":"A living",
+"av.title2":"archive.",
+"av.text":"Photography, books and video: different languages of the same perspective.",
+"av.demo":"Motion graphics demonstration",
 "ui.simple":"Simple version",
 "idx.contacto":"WhatsApp · Instagram · LinkedIn",
 "idx.apoyo":"PIX · USD",
@@ -1318,5 +1360,6 @@ applyText(); onScroll(); checkHash();
 setTimeout(()=>$$(".rv,.rvi").forEach(e=>{ const r=e.getBoundingClientRect(); if(r.top<innerHeight) e.classList.add("in"); }),60);
 })();
 </script>
+<button class="av-motion" type="button" aria-pressed="false">Reducir movimiento</button><script src="immersive.js" defer></script>
 </body>
 </html>

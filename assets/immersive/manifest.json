@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "file": "paper.webp",
+      "kind": "generated editorial texture",
+      "job": "2d823f5f-880f-4f82-a944-14b0f22e8c78",
+      "credits": 0
+    },
+    {
+      "file": "grain.webp",
+      "kind": "generated editorial texture",
+      "job": "2f6f82d2-ffe3-46be-8d67-c724552b7494",
+      "credits": 0
+    },
+    {
+      "file": "rings.webp",
+      "kind": "user-provided personal archive; WebP non-generative resize"
+    },
+    {
+      "file": "camera.webp",
+      "kind": "user-provided personal archive; WebP non-generative resize"
+    },
+    {
+      "file": "street.webp",
+      "kind": "user-provided personal archive; WebP non-generative resize"
+    }
+  ],
+  "videoJobs": [
+    {
+      "id": "9e1702c5-f106-4624-8230-ff369abca762",
+      "status": "pending integration"
+    },
+    {
+      "id": "4b51b880-5a0c-404e-9ba2-f304abc3b446",
+      "status": "pending integration"
+    }
+  ]
+}
