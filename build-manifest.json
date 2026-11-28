@@ -1,0 +1,543 @@
+{
+  "source_commit": "700eba539800bbf961d0b8d0da0a2fad608316b3",
+  "files": [
+    {
+      "path": "a-la-sombra-de-una-tinosa.jpg",
+      "bytes": 178769,
+      "sha256": "75dc60f93d653fe7d63e04673b5efdd3e6e3ce3a4f28efa665ba23a9a3142528"
+    },
+    {
+      "path": "abertura.jpg",
+      "bytes": 153126,
+      "sha256": "7440fcdf1a793df5bd77b231ee23970beade3f4bcf31b79545bee7ab068377a4"
+    },
+    {
+      "path": "contenido.js",
+      "bytes": 1245,
+      "sha256": "8c24a2b299c3f1508d57ba2aece7456056926fd3974aeff79ca157cabd22b29a"
+    },
+    {
+      "path": "editorial.jpg",
+      "bytes": 106883,
+      "sha256": "689a10fed73019cf696ba75f1f88520b9cbf58923039936e665f12810fa3a32e"
+    },
+    {
+      "path": "experiencia/archivo.css",
+      "bytes": 4392,
+      "sha256": "2f9cedd5110ae814d9f07c2781ec324afe4fc96adfd26ceb1748856b652e11d9"
+    },
+    {
+      "path": "experiencia/archivo.js",
+      "bytes": 6054,
+      "sha256": "e09657aa3766b5edaeb41acedfd1a93eb8b5b39bfd65ce28a05e03f34a777e68"
+    },
+    {
+      "path": "experiencia/audio/cuarto-oscuro-ambiente.mp3",
+      "bytes": 264925,
+      "sha256": "2756dbebb808b74e3af83d1bbe87a54fa9c87133c0c297e763b4157756454c11"
+    },
+    {
+      "path": "experiencia/audio/cuarto-oscuro-ambiente.webm",
+      "bytes": 137046,
+      "sha256": "26f6c5b4ac71f698371f7c68d0e58cd2cc6cc6f329048e94c249171592c28697"
+    },
+    {
+      "path": "experiencia/escena.js",
+      "bytes": 29424,
+      "sha256": "3c41631dd41d61e6b9dc5994b65c889681bab9a1cb3272e003873072ebf74ee2"
+    },
+    {
+      "path": "experiencia/factory-motion.mjs",
+      "bytes": 1860,
+      "sha256": "e5cf7e88f827817ba65fdebe17454ea19921e57eac774a973ce662295021176f"
+    },
+    {
+      "path": "experiencia/grano.png",
+      "bytes": 12326,
+      "sha256": "d744744c2f2132513bfc64c547307b4799a512fa652d7283ad877f0a210ee20a"
+    },
+    {
+      "path": "experiencia/hero-480.jpg",
+      "bytes": 59850,
+      "sha256": "0ae734378d9cfa7ac85ee7f13aa00e23aebc8c0fae516a80768b6150739aa08f"
+    },
+    {
+      "path": "experiencia/hero-720.jpg",
+      "bytes": 104529,
+      "sha256": "8d4f164eb08af5ffe4bfd8ddb5ff820cad167780c0ae87994f11de9b7ff6ca88"
+    },
+    {
+      "path": "experiencia/hero-960.jpg",
+      "bytes": 197456,
+      "sha256": "f585d594f0801be29d4fd79a625f0c7a5c0bf275fd2d29d04957b83ccf3714ab"
+    },
+    {
+      "path": "experiencia/luz.css",
+      "bytes": 14012,
+      "sha256": "6a8bed4f3ab15cb20f62dff63c00ea5b906b4a7f211c348fc4a3d1a98ab2c669"
+    },
+    {
+      "path": "experiencia/medios/bodegon/w1600.avif",
+      "bytes": 21992,
+      "sha256": "d7d7ac2dc9e91323aa8eb8c655c2695cc32d38b9f6ace2d5a18ff0477ac49895"
+    },
+    {
+      "path": "experiencia/medios/bodegon/w1600.jpg",
+      "bytes": 100657,
+      "sha256": "1e604a6783a485ff3c5a800846308e174bec5b827f67fad3a0ab5c69d4aab83b"
+    },
+    {
+      "path": "experiencia/medios/bodegon/w1600.webp",
+      "bytes": 39650,
+      "sha256": "6b9f7f663c4acb9ef52496c276bcb5b5a5e0511d76710a5761f41d3146866533"
+    },
+    {
+      "path": "experiencia/medios/bodegon/w2400.avif",
+      "bytes": 41992,
+      "sha256": "251996fe3c7ec8c4aa40e7c07b1b8eba4d95328a1288830b7d31c4c7f8ea4531"
+    },
+    {
+      "path": "experiencia/medios/bodegon/w2400.jpg",
+      "bytes": 267780,
+      "sha256": "24248f0d019966623dbb5e0daa474064b67542c37cdd60cdfb2c5a4987b8fde5"
+    },
+    {
+      "path": "experiencia/medios/bodegon/w2400.webp",
+      "bytes": 74872,
+      "sha256": "c0a22faf31e114a8c26d3044f539d8fe1510f5cf436e1696cc19c907f65b33eb"
+    },
+    {
+      "path": "experiencia/medios/bodegon/w480.avif",
+      "bytes": 4215,
+      "sha256": "1edf42e92f539cea90de1c90a68771a2264e846bd03538e510067fa3496538be"
+    },
+    {
+      "path": "experiencia/medios/bodegon/w480.jpg",
+      "bytes": 13732,
+      "sha256": "4c96771d0a9ca119eab22df4e760b2addc3c96662d001ac0f3a6994467464ee9"
+    },
+    {
+      "path": "experiencia/medios/bodegon/w480.webp",
+      "bytes": 7308,
+      "sha256": "defc0a7aee7411558fcede340696245fb77220c8f2b6d53d02851425a84caa75"
+    },
+    {
+      "path": "experiencia/medios/bodegon/w960.avif",
+      "bytes": 10983,
+      "sha256": "8ee632e732d771f54f7c3211f7cbe6167d064d94d0d02742401edbea71cfb420"
+    },
+    {
+      "path": "experiencia/medios/bodegon/w960.jpg",
+      "bytes": 40265,
+      "sha256": "2999fc7dbe10e3cd47483e2f02b514ab59a7756b7fe1e989d089d322a140290a"
+    },
+    {
+      "path": "experiencia/medios/bodegon/w960.webp",
+      "bytes": 19654,
+      "sha256": "a8f19d1018ecf5a1ae07194bb2d9fde56ace40ccbeb2805f74479bb3c16e2199"
+    },
+    {
+      "path": "experiencia/medios/cuarto/w1600.avif",
+      "bytes": 23234,
+      "sha256": "566f42682f5c42130fb832f6217b25ab237fb797dc0f3ce5da893fc84bf003a0"
+    },
+    {
+      "path": "experiencia/medios/cuarto/w1600.jpg",
+      "bytes": 89901,
+      "sha256": "fbe0e8b0cc657c31424f62b1a8d163d853df95c6f34536fd1d6e9631b4125ca7"
+    },
+    {
+      "path": "experiencia/medios/cuarto/w1600.webp",
+      "bytes": 36800,
+      "sha256": "42f7005a0156ba2e24f1c763ce560381beedb05bf6c41c45c0c050e68b0a13d1"
+    },
+    {
+      "path": "experiencia/medios/cuarto/w2400.avif",
+      "bytes": 38748,
+      "sha256": "f26165f20c169f97e5ec28328e639b9375039a7bc7e7b62ee19a3d19c3250601"
+    },
+    {
+      "path": "experiencia/medios/cuarto/w2400.jpg",
+      "bytes": 162107,
+      "sha256": "c9e0d54702edd3d0c5b1f5acc8b662e24cde7406a2b49445154fb244073f777b"
+    },
+    {
+      "path": "experiencia/medios/cuarto/w2400.webp",
+      "bytes": 60128,
+      "sha256": "cc149c4c5d09c5a1363c0afaa9a096708c11535c60af4448d8ebac8a8aa46b11"
+    },
+    {
+      "path": "experiencia/medios/cuarto/w480.avif",
+      "bytes": 4938,
+      "sha256": "caf10b48d2373db846047b3ac0636ac8ff0fdced8137a708661dd214e2a36707"
+    },
+    {
+      "path": "experiencia/medios/cuarto/w480.jpg",
+      "bytes": 15205,
+      "sha256": "98d4be528dbda61bf203f4629d7fe59781df0ee0fb92aec8a69eb68348ba6e08"
+    },
+    {
+      "path": "experiencia/medios/cuarto/w480.webp",
+      "bytes": 7962,
+      "sha256": "b33f987466171771aa3b91bcf176c7e1fbdb95483edf4ccb5232556680e6ecd0"
+    },
+    {
+      "path": "experiencia/medios/cuarto/w960.avif",
+      "bytes": 12051,
+      "sha256": "6e76c7fd7c2c7b161b36d83b47f9fef93e4c6fff509fc9a546374724c22d8b0b"
+    },
+    {
+      "path": "experiencia/medios/cuarto/w960.jpg",
+      "bytes": 42625,
+      "sha256": "7d09a7c0d2f95eef6d4b6370054daab4946f9529da0ac90b432dcbdd9839ac55"
+    },
+    {
+      "path": "experiencia/medios/cuarto/w960.webp",
+      "bytes": 19546,
+      "sha256": "dc9610c52904b9171200d420fea61b0679786a00ece66416d565cf389e580ea9"
+    },
+    {
+      "path": "experiencia/medios/manifest.json",
+      "bytes": 1825,
+      "sha256": "8eff0d024a90ce5d44a4ffbb5a4c079de47ff829b0a2a5308c60c5d47f9cddc1"
+    },
+    {
+      "path": "experiencia/medios/papel/overlay.webp",
+      "bytes": 8024,
+      "sha256": "44361a8ec90b3a7cff6504092c831c94b9fb7efbf1738d363a9bf8e9ed803d35"
+    },
+    {
+      "path": "experiencia/medios/papel/w1600.avif",
+      "bytes": 30120,
+      "sha256": "851267c4c762a1db406a0f203f7520e9a750c235790136db2ae5669de3bd5a4e"
+    },
+    {
+      "path": "experiencia/medios/papel/w1600.jpg",
+      "bytes": 143472,
+      "sha256": "dfcc10e91f91c4e4ddffc346fe1888d006fef76660b33c33d933895f9039d85d"
+    },
+    {
+      "path": "experiencia/medios/papel/w1600.webp",
+      "bytes": 63198,
+      "sha256": "5917ee89d129a15943669360c987ee64238fe97c7163618f01eb2a10bfcbfc41"
+    },
+    {
+      "path": "experiencia/medios/papel/w2400.avif",
+      "bytes": 98453,
+      "sha256": "2a5b4219bd9fb5bc52cc41b8142149e17e3121765c78bc309723beb76e544777"
+    },
+    {
+      "path": "experiencia/medios/papel/w2400.jpg",
+      "bytes": 391952,
+      "sha256": "f30d58ca66bf555d7c6534aeed478b9b0068dae6d9206eda6068dde65085ecae"
+    },
+    {
+      "path": "experiencia/medios/papel/w2400.webp",
+      "bytes": 217688,
+      "sha256": "2bbfa6a9e5189fc119d94f28a7134be2496b983b22466b7389a4c05a620b7ebb"
+    },
+    {
+      "path": "experiencia/medios/papel/w480.avif",
+      "bytes": 1829,
+      "sha256": "b4e87329e9d05632e424b9b302c3dacf54c7c56f8feb73df6667d22ade53380b"
+    },
+    {
+      "path": "experiencia/medios/papel/w480.jpg",
+      "bytes": 8728,
+      "sha256": "585778276a26a96dccb05214bd1181bbafd9467be7da325e54c2db4d7aafe6d0"
+    },
+    {
+      "path": "experiencia/medios/papel/w480.webp",
+      "bytes": 1922,
+      "sha256": "9df0ec4edebb680e43fbdad5091b4a4a25769bdaef32d65043005405b3960d87"
+    },
+    {
+      "path": "experiencia/medios/papel/w960.avif",
+      "bytes": 8556,
+      "sha256": "1d23a327efa1542d77b194207f8e688c81357bca6416979adf73290d6055208d"
+    },
+    {
+      "path": "experiencia/medios/papel/w960.jpg",
+      "bytes": 41238,
+      "sha256": "329391453485218fadbc882dcf148726e40cb9380523ebff3ad56e71ec21b309"
+    },
+    {
+      "path": "experiencia/medios/papel/w960.webp",
+      "bytes": 12680,
+      "sha256": "f8a9315d4f0129bf7e8b996e828658e1e2c68e95089a55e6e0c1811ae84f9608"
+    },
+    {
+      "path": "experiencia/medios/tinosa/w1600.avif",
+      "bytes": 53286,
+      "sha256": "3d39a6e5650cf401e827fef8dc2cb8b116c32d43539302409d8b61922ce2c988"
+    },
+    {
+      "path": "experiencia/medios/tinosa/w1600.jpg",
+      "bytes": 209375,
+      "sha256": "c3e4a6ec17153d5b6929336c84daae1859794329f2d3ac691b94ac431d17b69b"
+    },
+    {
+      "path": "experiencia/medios/tinosa/w1600.webp",
+      "bytes": 108214,
+      "sha256": "b95312f3b88d7c136036ebda7ca55c6557d09fd8d31311f2f3e3a97cf2b32863"
+    },
+    {
+      "path": "experiencia/medios/tinosa/w2400.avif",
+      "bytes": 113188,
+      "sha256": "f4bb279baf364a4784138e60fbb6a9dd9aa340388db00c1ee5ee2c9450a03744"
+    },
+    {
+      "path": "experiencia/medios/tinosa/w2400.jpg",
+      "bytes": 478797,
+      "sha256": "d4970649d24643538e402008072217018700bc6866160cc93a268d26a3212551"
+    },
+    {
+      "path": "experiencia/medios/tinosa/w2400.webp",
+      "bytes": 270080,
+      "sha256": "53b83717d59444e7424223b1181b8e069aeb9ca8af238d441b3d33655bb8c8f0"
+    },
+    {
+      "path": "experiencia/medios/tinosa/w480.avif",
+      "bytes": 7271,
+      "sha256": "97504c6f2f63b94c668b3312aeaef84fec935eddbe31e2bf0b8c64caaa612229"
+    },
+    {
+      "path": "experiencia/medios/tinosa/w480.jpg",
+      "bytes": 24796,
+      "sha256": "19404d46f60c55098f334ee3b787c5041501af6b34688be6f2193a697c7b2940"
+    },
+    {
+      "path": "experiencia/medios/tinosa/w480.webp",
+      "bytes": 15192,
+      "sha256": "01d9f8057868711f53d2a01bf199305213ebcd89bd935c5e186359375a79beff"
+    },
+    {
+      "path": "experiencia/medios/tinosa/w960.avif",
+      "bytes": 22690,
+      "sha256": "6bb1a7b4a17f3910338c88a731d67bce58b8aea97554cd2d87f1a4707389f128"
+    },
+    {
+      "path": "experiencia/medios/tinosa/w960.jpg",
+      "bytes": 82550,
+      "sha256": "934a079cfc5f26ce9a84bc407eda9d465ae1656d080b6e8b216de7e40a0315a9"
+    },
+    {
+      "path": "experiencia/medios/tinosa/w960.webp",
+      "bytes": 46468,
+      "sha256": "05d31a3a63e63a3edfb8fb9886184691500c7841b2f94ad65ca3ff3b3a0ee822"
+    },
+    {
+      "path": "experiencia/opt/abertura-480.webp",
+      "bytes": 15738,
+      "sha256": "644cd7dc8c2bc58d98d400a1dd063fe0a64af2dea9215ff1a1603c8ff8c61d93"
+    },
+    {
+      "path": "experiencia/opt/abertura-960.webp",
+      "bytes": 38388,
+      "sha256": "7ae7703cf6ed1d29ede0f3b9f4b7cb8c03d6104e4d64e5653cd529e2c4b469cf"
+    },
+    {
+      "path": "experiencia/opt/editorial-480.webp",
+      "bytes": 16620,
+      "sha256": "d18e73e933a03e0c22f1da7c4bf58996ed9c2f538766bb094f2e95c6ccd74d08"
+    },
+    {
+      "path": "experiencia/opt/fotograma-12a-480.webp",
+      "bytes": 54338,
+      "sha256": "18cacd215a6ed6a7e8c6f2f1c0b5e94ab049cd62b260a2bce9d01a2988703920"
+    },
+    {
+      "path": "experiencia/opt/fotograma-13-480.webp",
+      "bytes": 21972,
+      "sha256": "8710a8d57a6ee80e9fa5ff4488304ede05531351b366700d22ab0d63a4abd87b"
+    },
+    {
+      "path": "experiencia/opt/fotograma-15-480.webp",
+      "bytes": 18734,
+      "sha256": "604bf59d66eb9d0c775b78e8b3542ef497b73a540a83200850fae7bdc160a3de"
+    },
+    {
+      "path": "experiencia/opt/medo-480.webp",
+      "bytes": 25108,
+      "sha256": "472caa8af05a1ed956b5a2f797daf888576d35b369c9f460a735ea8de78f3da5"
+    },
+    {
+      "path": "experiencia/opt/medo-960.webp",
+      "bytes": 82322,
+      "sha256": "2e6883e184b5cf891f04bc2dc493faacb796777d4e019c75ea0f5d91e5c569ad"
+    },
+    {
+      "path": "experiencia/opt/moda-480.webp",
+      "bytes": 18384,
+      "sha256": "a2a89062d69292e907e4ba047ae76cbeec79f3263671f73e96f1fe7e54a229bd"
+    },
+    {
+      "path": "experiencia/opt/olhar-480.webp",
+      "bytes": 39006,
+      "sha256": "7a72b470a12fe8275ea848bdfe2086ba453b1467b1abe9c121f2fff36fab301b"
+    },
+    {
+      "path": "experiencia/opt/pasta-a-480.webp",
+      "bytes": 30094,
+      "sha256": "abcba829c018f4a7064144cbfdff7eebcf41f34a836d8a0ef6472fc2fd222212"
+    },
+    {
+      "path": "experiencia/opt/pasta-a-960.webp",
+      "bytes": 79270,
+      "sha256": "90be394d0646f00eab45567236e83fb6126f064432098d3461b9593a040f8461"
+    },
+    {
+      "path": "experiencia/opt/pasta-b-480.webp",
+      "bytes": 47694,
+      "sha256": "63080a24bbba4403923ecd9614c233ddfa6d709b91bb6aa298270629642607d3"
+    },
+    {
+      "path": "experiencia/opt/poster-480.webp",
+      "bytes": 43468,
+      "sha256": "275ae8d913baa4b2ec20bd6ddc738adb457083cac1c1576e14ebc36b2da4913f"
+    },
+    {
+      "path": "experiencia/opt/poster-960.webp",
+      "bytes": 113970,
+      "sha256": "51d444cec079f9b601433f321e50b8b87e4f732ee0cdc6c28bfc6070b8445530"
+    },
+    {
+      "path": "experiencia/opt/sessao-480.webp",
+      "bytes": 15476,
+      "sha256": "68e27b5456b5d5d49ad9e6db9482780df9cf7c8cb19b226779974e9ecff448b9"
+    },
+    {
+      "path": "experiencia/opt/sessao-960.webp",
+      "bytes": 62664,
+      "sha256": "7a0dc8e72a5ffa933dbfce4d2d065e10fe9cadb0b1a94b798ad6be32e30e7fc6"
+    },
+    {
+      "path": "experiencia/optimized-media.js",
+      "bytes": 1889,
+      "sha256": "e381372530307c86e1b4408f35f2d8c8baf2f76762db60c8550ed8dfd99bafe7"
+    },
+    {
+      "path": "experiencia/portada-640.jpg",
+      "bytes": 98006,
+      "sha256": "c93e0dae10ed37c726a07505124844a7b222f01d997168276d2c16f5b2f07350"
+    },
+    {
+      "path": "experiencia/reel/poster.jpg",
+      "bytes": 77925,
+      "sha256": "648c76d5093f678a810da8d0c1313ff212d2d6e755f95b5b2a081c4c6acc3c8f"
+    },
+    {
+      "path": "experiencia/reel/um-segundo-de-luz.mp4",
+      "bytes": 1057269,
+      "sha256": "596d003c0ecae70946b9ccdb23a023130f0ea9eb300cd00eaf5be5357fab1e6d"
+    },
+    {
+      "path": "experiencia/reel/um-segundo-de-luz.webm",
+      "bytes": 537911,
+      "sha256": "e7dc861c1b9b575e69364826abfcb40d8d21ace3453d3346d348336aea76f73d"
+    },
+    {
+      "path": "experiencia/reel.js",
+      "bytes": 2020,
+      "sha256": "5e3735981b0d50d425862b9fcbda5c1a258d52f8783dc6ec60f06a5ea224d2c9"
+    },
+    {
+      "path": "experiencia/refinamiento.css",
+      "bytes": 6825,
+      "sha256": "64aac1b1b57bde5a2fc26aeb05aa39af3ef4eeedf4853e4cf02bc329e9df90e3"
+    },
+    {
+      "path": "experiencia/tokens.json",
+      "bytes": 923,
+      "sha256": "d117e469adbb9863415838c246133f49320fe585d17fd10f31514ec155ffda3c"
+    },
+    {
+      "path": "fotograma-12a.jpg",
+      "bytes": 164872,
+      "sha256": "461586da4bc3fbef4889a53d179218749bb085def3f70b641974717881f766d6"
+    },
+    {
+      "path": "fotograma-13.jpg",
+      "bytes": 139322,
+      "sha256": "4a116166938d50fcd1e8917db98433ed89947e6347768882e4d0a4789a7ca68c"
+    },
+    {
+      "path": "fotograma-14a.jpg",
+      "bytes": 211617,
+      "sha256": "0aaf86c5fa82caaf23bcdadad863f98a6c30ea0998c364994a2e367e72317ebb"
+    },
+    {
+      "path": "fotograma-15.jpg",
+      "bytes": 111395,
+      "sha256": "30bfd52c5e988b466d5c36b9ab7c7b5a96a301876239c2e30fecb2680f496c63"
+    },
+    {
+      "path": "index.html",
+      "bytes": 130532,
+      "sha256": "748fb22f1acb2701d5ddab6a2dd1365e32e3243eb14400584a9e12defeea9117"
+    },
+    {
+      "path": "laboratorio/fichas/ficha-a-luz-de-cuarto-oscuro.webp",
+      "bytes": 55436,
+      "sha256": "abce049f9e14c63cf1f1b1409188f8c2a4c4f775158f091bdeefb24f92b09fa2"
+    },
+    {
+      "path": "laboratorio/fichas/ficha-b-revista-de-madrugada.webp",
+      "bytes": 15018,
+      "sha256": "a833aed19ee3f6f1a554308c87b23e59a6c44d097eb3cdf910c4a49a4a0725ef"
+    },
+    {
+      "path": "laboratorio/fichas/ficha-c-radionovela.webp",
+      "bytes": 15426,
+      "sha256": "bce75e437a2773ebc574464ee5a96fc273e258f646eedd48a51d26fda25a66bd"
+    },
+    {
+      "path": "laboratorio/index.html",
+      "bytes": 5186,
+      "sha256": "3e687134c47797bd79125a5a87e08967cede04e76b91f322f9901c33d91bea55"
+    },
+    {
+      "path": "medo.jpg",
+      "bytes": 248740,
+      "sha256": "cb6ceb2d6499b9dc74d6e399cc575b4a2108099e6f884d7253a203f3d05762be"
+    },
+    {
+      "path": "moda.jpg",
+      "bytes": 81548,
+      "sha256": "0e668a145ee497a16a50c0b436dd95301e48352958caaf4d9e888e150d6c8684"
+    },
+    {
+      "path": "olhar.jpg",
+      "bytes": 221679,
+      "sha256": "f62cd2ed390ed9c9d1cbbb377528755fd3771a1f33718a92a009927b0dce8289"
+    },
+    {
+      "path": "pasta-a.jpg",
+      "bytes": 226972,
+      "sha256": "a995005d18354f54c174c53e6c9d15c41e60572b9db97ca196aabe2599530af0"
+    },
+    {
+      "path": "pasta-b.jpg",
+      "bytes": 211340,
+      "sha256": "455a4c7400b0f00c18347987b6e0efe380710dae76385289f5de01ea2b1e6de4"
+    },
+    {
+      "path": "poster.jpg",
+      "bytes": 285577,
+      "sha256": "04f8483c49e954ac0f5d5c91adff3646524796ccf020a38ea142aab2b88f9867"
+    },
+    {
+      "path": "sessao.jpg",
+      "bytes": 209641,
+      "sha256": "9d5cf9d207fc730d119799755e21360a818df2d03539ba60ad228ab5a9f2c7fd"
+    },
+    {
+      "path": "simple.html",
+      "bytes": 19996,
+      "sha256": "a5e412a7826ef2c73bda9d7112dbb7ed73ff8516dba187cd58750a35f823460c"
+    }
+  ],
+  "original_photo_bytes": 2161095,
+  "optimized_photos": 12,
+  "total_bytes": 9750145
+}
