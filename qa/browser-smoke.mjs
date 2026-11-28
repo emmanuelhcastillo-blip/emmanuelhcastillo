@@ -43,7 +43,7 @@ try{
   await page.locator('#briefKind').selectOption('voice');await page.locator('#briefText').fill('QA project & voice');assert.ok(decodeURIComponent(await page.locator('#footCta a').getAttribute('href')).includes('QA project & voice'));
   assert.equal(await page.locator(".archive-lab,.reel-frame,#svc-foto img,#sobre img").count(),0);
   const video=page.locator("#reelFilm");await video.scrollIntoViewIfNeeded();await page.locator("#reelPlay").click();
-  await page.waitForFunction(()=>{const v=document.querySelector("#reelFilm");return v.currentTime>.2&&!v.paused&&v.videoWidth===480;});
+  try{await page.waitForFunction(()=>{const v=document.querySelector("#reelFilm");return v.currentTime>.2&&!v.paused&&v.videoWidth===480;},null,{timeout:12000});}catch(e){console.log('VIDEO DIAGNOSTIC',await video.evaluate(v=>({src:v.currentSrc,error:v.error?.message,ready:v.readyState,network:v.networkState,time:v.currentTime,paused:v.paused,rect:v.getBoundingClientRect().toJSON(),webm:v.canPlayType('video/webm'),mp4:v.canPlayType('video/mp4')})));throw e;}
   assert.equal(await video.evaluate(v=>v.videoHeight),854);
   await page.screenshot({path:"qa-evidence/stop-motion-"+width+".png"});
   await page.locator("#reelPlay").click();assert.equal(await video.evaluate(v=>v.paused),true);
