@@ -1,3 +1,4 @@
+import { mountScene as factoryMountScene } from "./factory-motion.mjs";
 /* Escena original de Emmanuel H. Castillo.
    Luz: shader sobre la fotografía real (los píxeles de la foto no se reescriben).
    Libro: geometría WebGL (tapas, lomo, pliegos), no un vídeo ni CSS 3D.
@@ -12,30 +13,7 @@ const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const sceneProgress = (top, height, viewport) => clamp(-top / Math.max(1, height - viewport));
 
-function mountScene(el, onProgress) {
-  let id = 0, active = true, visible = true;
-  const draw = () => {
-    id = 0;
-    if (!active || !visible) return;
-    const r = el.getBoundingClientRect();
-    onProgress(reduce ? 0.45 : sceneProgress(r.top, r.height, innerHeight));
-  };
-  const schedule = () => { if (active && visible && !id) id = requestAnimationFrame(draw); };
-  const observer = "IntersectionObserver" in window
-    ? new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) schedule(); }, { rootMargin: "120px" })
-    : null;
-  observer?.observe(el);
-  addEventListener("scroll", schedule, { passive: true });
-  addEventListener("resize", schedule, { passive: true });
-  draw();
-  return () => {
-    active = false;
-    if (id) cancelAnimationFrame(id);
-    observer?.disconnect();
-    removeEventListener("scroll", schedule);
-    removeEventListener("resize", schedule);
-  };
-}
+function mountScene(el, onProgress) { return factoryMountScene(el,{onProgress,staticProgress:0.45}); }
 
 /* ───────── luz sobre el fotograma real ───────── */
 function startLight() {
@@ -55,8 +33,8 @@ function startLight() {
     void main(){
       vec2 q=v-uPos;
       float d=length(q*vec2(0.7,1.2));
-      float halo=smoothstep(0.58,0.05,d);
-      float core=smoothstep(0.18,0.0,d);
+      float halo=1.0-smoothstep(0.05,0.58,d);
+      float core=1.0-smoothstep(0.0,0.18,d);
       float beam=halo*0.62+core*0.38;
       float grain=h(gl_FragCoord.xy)*0.06;
       float a=beam*uAmt*(0.94+grain);
@@ -70,7 +48,9 @@ function startLight() {
   const prog = gl.createProgram();
   gl.attachShader(prog, shader(gl.VERTEX_SHADER, vs));
   gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, fs));
-  gl.linkProgram(prog); gl.useProgram(prog);
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { canvas.remove(); return; }
+  gl.useProgram(prog);
   const buf = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, buf);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
@@ -85,7 +65,7 @@ function startLight() {
   let aim = { x: 0.4, y: 0.64 };
   let cur = { x: 0.4, y: 0.64 };
   let scrollP = 0.15;
-  let id = 0;
+  let id = 0, alive = true;
   const resize = () => {
     const r = frame.getBoundingClientRect();
     const dpr = Math.min(1.15, devicePixelRatio || 1);
@@ -111,23 +91,27 @@ function startLight() {
   };
   const tick = () => {
     id = 0;
+    if (!alive || gl.isContextLost()) return;
     paint();
     if (Math.hypot(aim.x - cur.x, aim.y - cur.y) > 0.004) id = requestAnimationFrame(tick);
   };
   const kick = (p) => {
+    if (!alive) return;
     scrollP = p;
     place();
     if (!id) id = requestAnimationFrame(tick);
   };
-  if (fine) {
-    frame.addEventListener("pointermove", (e) => {
+  const onMove = (e) => {
+      if (!alive) return;
       const r = frame.getBoundingClientRect();
+      if (!r.width || !r.height) return;
       pointer = { x: (e.clientX - r.left) / r.width, y: 1 - (e.clientY - r.top) / r.height };
       place();
       if (!id) id = requestAnimationFrame(tick);
-    }, { passive: true });
-  }
-  mountScene(hero, kick);
+  };
+  if (fine) frame.addEventListener("pointermove", onMove, { passive: true });
+  const stop = mountScene(hero, kick);
+  canvas.addEventListener("webglcontextlost", () => { alive=false; if(id)cancelAnimationFrame(id);stop();frame.removeEventListener("pointermove",onMove);canvas.remove(); }, {once:true});
 }
 
 /* ───────── libro: geometría real ───────── */
@@ -184,12 +168,19 @@ function quad(w, h) {
   };
 }
 
-let bookDispose = () => {};
-
+let bookDispose = () => {}, bookObserver=null;
+function requestBook(){
+  bookObserver?.disconnect();bookObserver=null;bookDispose();bookDispose=()=>{};
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches||saveData)return;
+  const stage=document.querySelector("#feat .stage");if(!stage)return;
+  if(!("IntersectionObserver" in window)){mountBook();return;}
+  bookObserver=new IntersectionObserver(([entry])=>{if(!entry.isIntersecting||!stage.isConnected)return;bookObserver?.disconnect();bookObserver=null;mountBook();},{rootMargin:"240px"});
+  bookObserver.observe(stage);
+}
 function mountBook() {
   bookDispose();
   bookDispose = () => {};
-  if (reduce || saveData) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || saveData) return;
   const stage = document.querySelector("#feat .stage");
   const coverEl = stage?.querySelector(".fc");
   if (!stage || !coverEl) return;
@@ -221,7 +212,14 @@ function mountBook() {
   const uColor = gl.getUniformLocation(prog, "uColor");
   const uShade = gl.getUniformLocation(prog, "uShade");
   const uHas = gl.getUniformLocation(prog, "uHas");
-  const pbuf = gl.createBuffer(), ubuf = gl.createBuffer(), ibuf = gl.createBuffer();
+  const meshes=new Map();
+  const ap=gl.getAttribLocation(prog,"aPos"),au=gl.getAttribLocation(prog,"aUv");
+  function gpuMesh(geo){let m=meshes.get(geo);if(m)return m;
+    m={p:gl.createBuffer(),u:gl.createBuffer(),i:gl.createBuffer()};
+    gl.bindBuffer(gl.ARRAY_BUFFER,m.p);gl.bufferData(gl.ARRAY_BUFFER,geo.pos,gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER,m.u);gl.bufferData(gl.ARRAY_BUFFER,geo.uv,gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.i);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,geo.idx,gl.STATIC_DRAW);meshes.set(geo,m);return m;
+  }
 
   const W = 1.42, H = 2.12, D = 0.16;
   const face = quad(W, H);
@@ -231,12 +229,23 @@ function mountBook() {
   const block = quad(W * 0.94, H * 0.94);
     let yaw = -0.42, pitch = 0.06, open = 0, target = 0, raf = 0;
     let vx = 0, vy = 0, grabbed = false, dragging = false, lx = 0, ly = 0;
-  let alive = true, texReady = false, texture = null;
+  let alive = true, texReady = false, texture = null, leafTexture=null, lastFrame=0;
+  const sheet=document.createElement("canvas");sheet.width=512;sheet.height=768;
+  const ink=sheet.getContext("2d");
+  if(ink){
+    ink.fillStyle="#eee4cf";ink.fillRect(0,0,512,768);ink.strokeStyle="#b49c76";ink.strokeRect(25,25,462,718);
+    ink.fillStyle="#734b32";ink.font="16px Georgia";ink.fillText("E. H. CASTILLO",48,70);
+    const tx=document.querySelector("#feat .f-tx");const title=tx?.querySelector("h3")?.textContent||"";const synopsis=tx?.querySelector(".sy")?.textContent||"";
+    const wrap=(value,size,y,leading)=>{ink.font=size+"px Georgia";let line="";for(const word of value.split(/\s+/)){const next=line?line+" "+word:word;if(ink.measureText(next).width>416&&line){if(y>690)return y;ink.fillText(line,48,y);y+=leading;line=word;}else line=next;}if(line&&y<=690){ink.fillText(line,48,y);y+=leading;}return y;};
+    ink.fillStyle="#38291d";const y=wrap(title,34,140,42);ink.fillStyle="#7e4a2e";ink.font="14px Georgia";ink.fillText(({es:"SINOPSIS EDITORIAL",pt:"SINOPSE EDITORIAL",en:"EDITORIAL SYNOPSIS"})[langOf()]||"SINOPSIS",48,y+30);ink.fillStyle="#38291d";wrap(synopsis,20,y+68,30);ink.fillText("01",48,715);
+    leafTexture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,leafTexture);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,sheet);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  }
 
   const img = new Image();
   img.decoding = "async";
   img.onload = () => {
     if (!alive) return;
+    try {
     texture = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, texture);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 1);
@@ -245,11 +254,14 @@ function mountBook() {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    if(gl.isContextLost() || gl.getError() !== gl.NO_ERROR) throw new Error("WebGL texture unavailable");
     texReady = true;
     stage.classList.add("live");
     schedule();
+    } catch (_) { if(alive)bookDispose(); }
   };
-  img.onerror = () => { if (alive) { canvas.remove(); } };
+  img.onerror = () => { if(alive)bookDispose(); };
+  if(/^https?:\/\//i.test(src))img.crossOrigin="anonymous";
   img.src = src;
 
   function lit(model) {
@@ -258,24 +270,16 @@ function mountBook() {
     const lx = 0.28, ly = 0.74, lz = 0.6, ln = Math.hypot(lx, ly, lz);
     return clamp((x * lx + y * ly + z * lz) / (l * ln), 0, 1);
   }
-  function drawMesh(geo, model, color, useTex) {
+  function drawMesh(geo, model, color, useTex, customTexture=null) {
     const mvp = mul(vp, model);
     gl.uniformMatrix4fv(uMvp, false, mvp);
     gl.uniform3f(uColor, color[0], color[1], color[2]);
     gl.uniform1f(uShade, lit(model));
-    gl.uniform1f(uHas, useTex && texReady ? 1 : 0);
-    gl.bindBuffer(gl.ARRAY_BUFFER, pbuf);
-    gl.bufferData(gl.ARRAY_BUFFER, geo.pos, gl.DYNAMIC_DRAW);
-    const ap = gl.getAttribLocation(prog, "aPos");
-    gl.enableVertexAttribArray(ap);
-    gl.vertexAttribPointer(ap, 3, gl.FLOAT, false, 0, 0);
-    gl.bindBuffer(gl.ARRAY_BUFFER, ubuf);
-    gl.bufferData(gl.ARRAY_BUFFER, geo.uv, gl.DYNAMIC_DRAW);
-    const au = gl.getAttribLocation(prog, "aUv");
-    gl.enableVertexAttribArray(au);
-    gl.vertexAttribPointer(au, 2, gl.FLOAT, false, 0, 0);
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibuf);
-    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, geo.idx, gl.DYNAMIC_DRAW);
+    const map=customTexture||(useTex&&texReady?texture:null);gl.uniform1f(uHas,map?1:0);if(map)gl.bindTexture(gl.TEXTURE_2D,map);
+    const m=gpuMesh(geo);
+    gl.bindBuffer(gl.ARRAY_BUFFER,m.p);gl.enableVertexAttribArray(ap);gl.vertexAttribPointer(ap,3,gl.FLOAT,false,0,0);
+    gl.bindBuffer(gl.ARRAY_BUFFER,m.u);gl.enableVertexAttribArray(au);gl.vertexAttribPointer(au,2,gl.FLOAT,false,0,0);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.i);
     gl.drawElements(gl.TRIANGLES, geo.idx.length, gl.UNSIGNED_SHORT, 0);
   }
 
@@ -287,9 +291,9 @@ function mountBook() {
     return mul(mul(trans(-meshW / 2, 0, z), rotY(angle)), trans(meshW / 2, 0, 0));
   }
 
-  function frame() {
+  function frame(now) {
     raf = 0;
-    if (!alive) return;
+    if (!alive || gl.isContextLost() || document.hidden) return;
     const rect = stage.getBoundingClientRect();
     if (rect.width < 2 || rect.height < 2) return;
     const dpr = Math.min(1.5, devicePixelRatio || 1);
@@ -299,18 +303,17 @@ function mountBook() {
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     const proj = perspective(0.62, canvas.width / canvas.height, 0.1, 20);
-    const view = look([0.05, 0.12, 4.15], [0, 0, 0]);
-    const spin = mul(rotY(yaw), rotX(pitch));
-    vp = mul(proj, view);
-    const model = (m) => mul(spin, m);
+    const dt=lastFrame?Math.min(2.5,Math.max(.25,(now-lastFrame)/16.667)):1;lastFrame=now;
+    const view = look([0.05,0.12,4.15+open*.85],[0,0,0]);
     if (!dragging) {
-      yaw += vx;
-      pitch = clamp(pitch + vy, -0.42, 0.48);
-      vx *= 0.9;
-      vy *= 0.9;
+      yaw += vx*dt;
+      pitch = clamp(pitch + vy*dt, -0.42, 0.48);
+      vx *= Math.pow(.9,dt);
+      vy *= Math.pow(.9,dt);
       if (Math.hypot(vx, vy) < 0.0007) { vx = 0; vy = 0; }
     }
-    open += (target - open) * 0.1;
+    const spin=mul(trans(open*.35,0,0),mul(rotY(yaw),rotX(pitch)));vp=mul(proj,view);const model=m=>mul(spin,m);
+    open += (target - open) * (1-Math.pow(.9,dt));
     if (Math.abs(target - open) < 0.003) open = target;
 
     drawMesh(block, model(trans(0.03, 0, -0.01)), paper, false);
@@ -322,15 +325,15 @@ function mountBook() {
     for (let i = 0; i < 4; i++) {
       const ang = -open * (0.08 + i * 0.07);
       const z = -0.02 + i * 0.01;
-      drawMesh(page, model(hinge(ang, z, W * 0.96)), paper, false);
+      drawMesh(page, model(hinge(ang, z, W * 0.96)), paper, false,i===3?leafTexture:null);
     }
-    const coverM = model(hinge(-open * 0.62, D * 0.55, W));
+    const coverM = model(hinge(-open * 1.95, D * 0.55, W));
     drawMesh(face, coverM, board, true);
 
     if (Math.abs(target - open) >= 0.003 || Math.hypot(vx, vy) > 0) schedule();
   }
   function schedule() {
-    if (!raf) raf = requestAnimationFrame(frame);
+    if (alive && !raf && !document.hidden) raf = requestAnimationFrame(frame);
   }
 
   const ui = document.createElement("div");
@@ -378,9 +381,11 @@ function mountBook() {
   const release = () => { dragging = false; if (Math.hypot(vx, vy) > 0.002) schedule(); };
   canvas.addEventListener("pointerup", release);
   canvas.addEventListener("pointercancel", release);
+  canvas.addEventListener("lostpointercapture", release);
 
   const onResize = () => schedule();
   addEventListener("resize", onResize);
+  document.addEventListener("visibilitychange",onResize);
   const section = document.getElementById("biblioteca");
   const stopScene = section ? mountScene(section, (p) => {
     if (grabbed || dragging) return;
@@ -394,17 +399,24 @@ function mountBook() {
     alive = false;
     if (raf) cancelAnimationFrame(raf);
     removeEventListener("resize", onResize);
+    document.removeEventListener("visibilitychange",onResize);
     stopScene();
     ui.remove();
-    const lose = gl.getExtension("WEBGL_lose_context");
-    lose?.loseContext();
+    if(!gl.isContextLost()){
+      if(texture)gl.deleteTexture(texture);if(leafTexture)gl.deleteTexture(leafTexture);
+      for(const m of meshes.values())[m.p,m.u,m.i].forEach(b=>gl.deleteBuffer(b));meshes.clear();
+      gl.deleteProgram(prog);
+      gl.getExtension("WEBGL_lose_context")?.loseContext();
+    }
     canvas.remove();
     stage.classList.remove("live");
   };
+  canvas.addEventListener("webglcontextlost",()=>{if(alive)bookDispose();},{once:true});
   schedule();
 }
 
-window.ehcRemountBook = mountBook;
+window.ehcRemountBook = requestBook;
+matchMedia("(prefers-reduced-motion: reduce)").addEventListener?.("change",requestBook);
 
 function plate(base, save) {
   const pic = document.createElement("picture");
@@ -427,13 +439,13 @@ function plate(base, save) {
   pic.appendChild(img);
   return pic;
 }
-const soundOn = () => document.getElementById("sonido")?.getAttribute("aria-pressed") === "true";
+const soundOn = () => !document.hidden&&document.getElementById("sonido")?.getAttribute("aria-pressed") === "true";
 let audioCtx = null;
 function audio() {
   if (!soundOn()) return null;
-  if (!audioCtx) audioCtx = new AudioContext();
-  if (audioCtx.state === "suspended") audioCtx.resume();
-  return audioCtx;
+  const AudioEngine=window.AudioContext||window.webkitAudioContext;
+  if(!AudioEngine)return null;
+  try{if(!audioCtx)audioCtx=new AudioEngine();if(audioCtx.state==="suspended")audioCtx.resume().catch(()=>{});return audioCtx;}catch(_){return null;}
 }
 function noise(seconds, colorFreq, gain) {
   const c = audio();
@@ -529,7 +541,9 @@ function mountCurtain() {
     gl.viewport(0, 0, canvas.width, canvas.height);
   };
   const frame = (t) => {
+    if(gl.isContextLost()||document.hidden){playing=false;canvas.classList.remove("on");return;}
     const p = Math.min(1, (t - t0) / 820);
+    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform1f(uP, p);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     if (p < 1) raf = requestAnimationFrame(frame);
@@ -537,7 +551,7 @@ function mountCurtain() {
   };
   window.ehcCurtain = () => {
     const now = performance.now();
-    if (playing || now - last < 900) return;
+    if (gl.isContextLost() || document.hidden || matchMedia("(prefers-reduced-motion: reduce)").matches || playing || now - last < 900) return;
     last = now;
     resize();
     canvas.classList.add("on");
@@ -545,6 +559,7 @@ function mountCurtain() {
     t0 = performance.now();
     raf = requestAnimationFrame(frame);
   };
+  canvas.addEventListener("webglcontextlost",()=>{cancelAnimationFrame(raf);playing=false;canvas.remove();window.ehcCurtain=()=>{};},{once:true});
 }
 function mountLightFollow() {
   if (!fine || reduce) return;
@@ -637,8 +652,8 @@ function mountStudioTilt() {
   });
 }
 function boot() {
-  const go = () => { startLight(); mountBook(); mountHeroPlate(); mountDepth(); mountCursor(); mountMagnet(); mountCurtain(); mountLightFollow(); mountStudioTilt(); };
-  if (document.readyState === "complete") go();
-  else addEventListener("load", go, { once: true });
+  const go = () => { startLight(); requestBook(); mountHeroPlate(); mountDepth(); mountCursor(); mountMagnet(); mountCurtain(); mountLightFollow(); mountStudioTilt(); };
+  if (document.readyState === "loading") addEventListener("DOMContentLoaded",go,{once:true});
+  else go();
 }
 boot();

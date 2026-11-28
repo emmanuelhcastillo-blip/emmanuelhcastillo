@@ -1,0 +1,102 @@
+name: Archivo de Luz - build and browser QA
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compile:
+    if: github.head_ref == 'experiment/darkroom-audit-20261128' || github.ref == 'refs/heads/experiment/darkroom-audit-20261128'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Source regression
+        run: |
+          node qa/darkroom-regression.cjs
+          node qa/editorial-regression.cjs
+      - name: Compile optimized static release
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          python3 -m pip install --disable-pip-version-check Pillow==11.3.0
+          python3 qa/build_static.py
+      - name: Archive compiled website
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: archivo-de-luz-static
+          path: archivo-de-luz.zip
+          if-no-files-found: error
+          retention-days: 14
+      - name: Install browser test runtime
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Browser smoke and screenshots
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory dist > /tmp/ehc-server.log 2>&1 &
+          for i in {1..30}; do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          node qa/browser-smoke.mjs
+      - name: Upload browser evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: archivo-de-luz-qa
+          path: qa-evidence/
+          if-no-files-found: warn
+          retention-days: 14
+
+  snapshot:
+    needs: compile
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'experiment/darkroom-audit-20261128'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Store one verified static release in Git
+        shell: bash
+        run: |
+          set -euo pipefail
+          marker=$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$SOURCE_SHA" --jq '.message' | head -1)
+          if [[ "$marker" != "Release VII: snapshot exact verified compilation" ]]; then
+            echo "Not the one-time release commit"
+            exit 0
+          fi
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/release/archivo-de-luz-v7" >/dev/null 2>&1; then
+            echo "Release branch already exists; no overwrite"
+            exit 0
+          fi
+          mkdir -p "$RUNNER_TEMP/compiled" "$RUNNER_TEMP/snapshot"
+          gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -n archivo-de-luz-static -D "$RUNNER_TEMP/compiled"
+          python3 - "$RUNNER_TEMP/compiled/archivo-de-luz.zip" "$RUNNER_TEMP/snapshot" "$SOURCE_SHA" <<'PY'
+          import hashlib,json,sys,zipfile,pathlib
+          src,dest,sha=sys.argv[1:]
+          with zipfile.ZipFile(src) as z:
+              m=json.loads(z.read("build-manifest.json"))
+              assert m["source_commit"]==sha
+              expected={f["path"] for f in m["files"]}|{"build-manifest.json"}
+              assert set(z.namelist())==expected
+              assert all(hashlib.sha256(z.read(f["path"])).hexdigest()==f["sha256"] for f in m["files"])
+              assert all(not pathlib.PurePosixPath(p).is_absolute() and ".." not in pathlib.PurePosixPath(p).parts for p in expected)
+              z.extractall(dest)
+          PY
+          cd "$RUNNER_TEMP/snapshot"
+          git init -q -b release
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -qm "Archivo de Luz VII compiled from $SOURCE_SHA"
+          gh auth setup-git
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git push origin HEAD:refs/heads/release/archivo-de-luz-v7
