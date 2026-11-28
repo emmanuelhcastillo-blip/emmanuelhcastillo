@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tres direcciones · Emmanuel H. Castillo</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--ink:#0f0d0b;--paper:#f3eadc;--copper:#e2a272;--night:#101826}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,"Times New Roman",serif;background:var(--ink);color:var(--paper)}
+a{color:inherit}
+nav{display:flex;gap:18px;flex-wrap:wrap;padding:22px 6vw;font-family:system-ui,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+nav a{text-decoration:none;border-bottom:1px solid transparent}
+nav a[aria-current="true"],nav a:hover{border-color:var(--copper);color:var(--copper)}
+.note{padding:0 6vw 28px;max-width:68ch;font-family:system-ui,sans-serif;line-height:1.5;color:#cfc4b4}
+section{min-height:100vh;padding:8vh 6vw 10vh;position:relative;overflow:hidden}
+.kicker{font-family:system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;font-size:12px}
+h1{font-weight:400;font-size:clamp(48px,8vw,110px);line-height:.9;margin:.2em 0}
+p{max-width:42ch;font-size:18px;line-height:1.45}
+/* A */
+#a{background:radial-gradient(40% 50% at 72% 42%,rgba(226,162,114,.35),transparent 60%),#100e0c}
+#a .frame{float:right;width:min(34vw,420px);margin:0 0 24px 28px;rotate:2deg}
+#a img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;box-shadow:0 30px 80px -30px #000}
+#a h1 em{font-style:italic;color:var(--copper);display:block;padding-left:.4em}
+/* B */
+#b{background:#f4efe6;color:#1a120c}
+#b h1{font-size:clamp(64px,11vw,150px);letter-spacing:-.04em}
+#b .rule{height:14px;background:#8e2a1b;width:38%;margin:18px 0}
+#b .cols{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end}
+#b img{width:100%;display:block;filter:sepia(.25)}
+@media(max-width:700px){#b .cols{grid-template-columns:1fr}#a .frame{float:none;width:70%;margin:0 0 20px}}
+/* C */
+#c{background:#071018;color:#d7e4ea}
+#c .dial{width:min(46vw,280px);aspect-ratio:1;border:1px solid rgba(215,228,234,.4);border-radius:50%;margin-left:auto;display:grid;place-items:center;position:relative}
+#c .dial::before{content:"";position:absolute;inset:14%;border-radius:50%;border:1px dashed rgba(215,228,234,.35)}
+#c .dial b{font-size:42px;font-weight:400}
+#c h1{font-family:system-ui,sans-serif;font-weight:560;letter-spacing:-.04em}
+#c .wave{display:flex;align-items:end;gap:4px;height:70px;margin-top:28px}
+#c .wave i{display:block;width:4px;background:#d7e4ea;height:30%}
+#c .wave i:nth-child(3n){height:80%}#c .wave i:nth-child(4n){height:50%}#c .wave i:nth-child(5n){height:100%}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../index.html">Volver a la web</a>
+  <a href="#a" aria-current="true">A · Luz de cuarto oscuro</a>
+  <a href="#b">B · Revista de madrugada</a>
+  <a href="#c">C · Radionovela</a>
+</nav>
+<p class="note">Tres direcciones privadas de esta rama. No sustituyen la web. La dirección A es la que está construida en la portada, el índice y la biblioteca. Ninguna ficha usa datos bancarios. Las fotos son las de la web original, sin recorte de rostros.</p>
+
+<section id="a">
+  <p class="kicker">Dirección A · elegida · Matanzas → Boa Vista</p>
+  <div class="frame"><img src="../experiencia/hero-720.jpg" alt=""></div>
+  <h1>Emmanuel <em>H. Castillo</em></h1>
+  <p>La portada asimétrica se queda. Una luz de ámbar, hecha con un shader, cruza el fotograma real cuando la página se desplaza. El libro deja de ser solo una caja CSS: tiene tapa, lomo y pliegos que se abren.</p>
+  <p>Se conserva el índice, los precios (R$ 80 y R$ 130), los tres idiomas y el contacto real.</p>
+</section>
+
+<section id="b">
+  <div class="cols">
+    <div>
+      <p class="kicker">Dirección B · no implementada como sitio</p>
+      <h1>Revista de madrugada</h1>
+      <div class="rule"></div>
+      <p>Papel, columna estrecha y un rojo de imprenta. Casi sin 3D. El libro se leería como un pliego, no como un objeto. Más cerca de una publicación que de un portafolio.</p>
+      <p>Se guardó porque aplana la portada inclinada y apaga la biblioteca, que ya es parte de la voz del sitio.</p>
+    </div>
+    <img src="../experiencia/portada-640.jpg" alt="">
+  </div>
+</section>
+
+<section id="c">
+  <p class="kicker">Dirección C · no implementada · sin audio</p>
+  <div class="dial" aria-hidden="true"><b>MW</b></div>
+  <h1>Radionovela.</h1>
+  <p>El dial y la onda serían la navegación, apoyados en los años de radio. No hay grabación autorizada en el repositorio, así que esta dirección no suena: un botón de play vacío sería una promesa falsa.</p>
+  <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</section>
+</body>
+</html>

@@ -11,6 +11,8 @@
 <meta property="og:image" content="abertura.jpg">
 <meta name="theme-color" content="#0f0d0b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%230f0d0b'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-style='italic' font-size='28' text-anchor='middle' fill='%23e9c9a8'%3EE%3C/text%3E%3C/svg%3E">
+<link rel="preload" as="image" href="experiencia/hero-480.jpg" media="(max-width: 759px)" fetchpriority="high">
+<link rel="stylesheet" href="experiencia/luz.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Instrument+Sans:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap">
@@ -550,6 +552,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
 </style>
 </head>
 <body>
+<a class="skip" href="#indice" data-t="ui.skip"></a>
 <header class="top" id="top">
   <a class="mark" href="#inicio" id="mark" aria-label="Emmanuel H. Castillo">E</a>
   <div class="top-r">
@@ -579,7 +582,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
   <section class="hero" id="inicio">
     <p class="h-kick lbl"><span>Matanzas, Cuba</span><b>→ Boa Vista, Brasil</b></p>
     <div class="h-ph" id="hPh">
-      <div class="fr"><img src="fotograma-14a.jpg" alt="" class="on"></div>
+      <div class="fr"><img src="experiencia/hero-720.jpg" srcset="experiencia/hero-480.jpg 480w, experiencia/hero-720.jpg 720w, experiencia/hero-960.jpg 960w" sizes="(max-width: 759px) 62vw, 31vw" width="933" height="1400" alt="" class="on" fetchpriority="high" decoding="async"></div>
       <a class="badge" href="#indice" aria-label="Índice">
         <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text font-size="11.5" letter-spacing="3.4" font-family="Instrument Sans, sans-serif" font-weight="500"><textPath href="#circ" id="badgeTx">FOTOS · LIBROS · REELS · </textPath></text></svg>
         <span><svg viewBox="0 0 16 16" stroke-width="1.6"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg></span>
@@ -625,11 +628,11 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
             <p class="big" data-t="pf.1p"></p><p data-t="pf.1s"></p>
             <p class="pull" data-t="pf.1q"></p>
           </div>
-          <figure class="ph one rvi"><img src="pasta-a.jpg" alt="" loading="lazy"></figure>
+          <figure class="ph one rvi"><img data-src="pasta-a.jpg" alt="" width="1400" height="933" decoding="async"></figure>
         </div>
 
         <div class="st st2">
-          <figure class="ph rvi"><img src="medo.jpg" alt="" loading="lazy" style="object-position:62% 50%"></figure>
+          <figure class="ph rvi"><img data-src="medo.jpg" alt="" width="1400" height="933" decoding="async" style="object-position:62% 50%"></figure>
           <div class="tx rv">
             <p class="lbl" style="color:var(--stone)" data-t="pf.2"></p>
             <h3 data-t="pf.2h"></h3>
@@ -649,12 +652,12 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
             </ol>
             <p class="note"><span data-t="pf.3n"></span> <em data-t="pf.3ne"></em></p>
           </div>
-          <figure class="ph rvi"><img src="sessao.jpg" alt="" loading="lazy" style="object-position:58% 50%"><figcaption data-t="pf.3c"></figcaption></figure>
+          <figure class="ph rvi"><img data-src="sessao.jpg" alt="" width="1400" height="932" decoding="async" style="object-position:58% 50%"><figcaption data-t="pf.3c"></figcaption></figure>
         </div>
 
         <div class="st st4">
           <div class="vis">
-            <figure class="ph poster rvi"><img src="poster.jpg" alt="" loading="lazy"><figcaption data-t="pf.5c"></figcaption></figure>
+            <figure class="ph poster rvi"><img data-src="poster.jpg" alt="" width="1400" height="895" decoding="async"><figcaption data-t="pf.5c"></figcaption></figure>
           </div>
           <div class="tx rv">
             <p class="lbl" style="color:var(--stone)" data-t="pf.5"></p>
@@ -716,6 +719,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
           <p class="lbl" style="color:var(--stone)"><span class="num">03</span> &nbsp;<span data-t="nav.reels"></span></p>
           <h2><span data-t="reels.h1"></span> <em data-t="reels.h2"></em></h2>
           <p class="lede" data-t="reels.text"></p>
+          <p class="colab" data-t="reels.colab"></p>
         </div>
         <ul class="svc rv" id="svc"></ul>
         <div class="r-cta rv"><p data-t="reels.paq"></p><span id="waQuote"></span></div>
@@ -726,8 +730,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
           <div class="segs" id="segs"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
           <div class="who"><i>E</i>castleeee_ed</div>
           <div class="side">
-            <span><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.5 3 5 6.4 5c2 0 3.3 1 4.1 2.3h1C12.3 6 13.6 5 15.6 5 19 5 21.1 8.5 19.6 11.8 17.5 16.4 12 21 12 21z"/></svg>2,4k</span>
-            <span><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/></svg>318</span>
+            <span><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.5 3 5 6.4 5c2 0 3.3 1 4.1 2.3h1C12.3 6 13.6 5 15.6 5 19 5 21.1 8.5 19.6 11.8 17.5 16.4 12 21 12 21z"/></svg></span>
+            <span><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/></svg></span>
             <span><svg viewBox="0 0 24 24"><path d="M3 11 21 3l-7 18-3-7z"/></svg></span>
           </div>
           
@@ -781,7 +785,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
         <p class="rv" data-t="contacto.text"></p>
         <ul class="chan rv" id="chan"></ul>
       </div>
-      <footer><span>© <span id="yr"></span> Emmanuel H. Castillo</span><span data-t="pie"></span></footer>
+      <footer><span>© <span id="yr"></span> Emmanuel H. Castillo</span><span><span data-t="pie"></span> · <a href="laboratorio/index.html">Tres direcciones</a></span></footer>
     </div>
   </section>
 </main>
@@ -832,7 +836,7 @@ const fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
 /* ───────── textos ───────── */
 const T={
 es:{
-"ui.simple":"Versión sencilla",
+"ui.simple":"Versión sencilla","ui.skip":"Saltar al índice",
 "idx.contacto":"WhatsApp · Instagram · LinkedIn",
 "idx.apoyo":"PIX · USD",
 "idx.reels":"Edición por encargo",
@@ -876,6 +880,7 @@ es:{
 "lib.hint":"Toca un lomo para sacar el libro.","lib.amazon":"Comprar en Amazon","lib.next":"Próximo","lib.por":"Emmanuel H. Castillo","lib.vol":"Volumen",
 "reels.h1":"Reels","reels.h2":"y motion",
 "reels.text":"Antes de editar vídeo trabajé en la radio cubana: locutor, actor de radionovela, realizador de sonido en programas en vivo. Ahí aprendí que el ritmo se oye antes de verse. Edito igual: el corte justo antes de que te aburras y el silencio donde hace falta.",
+"reels.colab":"También locución, campañas y colaboraciones. No hay paquete cerrado: el precio sale de lo que me cuentes.",
 "reels.paq":"Todavía no tengo paquetes cerrados. Cuéntame qué necesitas y te paso precio.","reels.wa":"Pedir presupuesto","reels.wamsg":"¡Hola, Emmanuel! Vi tu web y quiero un presupuesto de edición.",
 "s1":"Edición de reels y vídeo corto","d1":"Ritmo, cortes y un buen gancho para Reels, TikTok y Shorts.",
 "s2":"Subtítulos animados","d2":"Texto que se lee de un vistazo y va al compás de la voz.",
@@ -883,6 +888,7 @@ es:{
 "s4":"Efectos y transiciones","d4":"Pasos entre planos que suman a la historia en vez de distraer.",
 "s5":"Sonido","d5":"Música, efectos y mezcla que caen justo en cada corte.",
 "s6":"Lo que no está en la lista","d6":"Si tienes una idea rara, mejor. La pensamos juntos.",
+"s7":"Locución","d7":"Voz para piezas, reels y campañas, con el oído de quien pasó años en la radio. El precio, por WhatsApp.",
 "cap":["Tienes *tres* segundos.","Si no atrapas ahí,","nadie ve el *resto*.","Yo edito para *eso*."],
 "apoyo.h1":"Apoya","apoyo.h2":"lo que hago",
 "apoyo.text":"Todo lo que ves aquí lo hago por mi cuenta, en las horas que me deja el trabajo. Si algo te sirvió, puedes darle un empujón a lo que viene.",
@@ -905,7 +911,7 @@ es:{
 "pie":"Boa Vista, Roraima · Hecho a mano"
 },
 pt:{
-"ui.simple":"Versão simples",
+"ui.simple":"Versão simples","ui.skip":"Saltar para o índice",
 "idx.contacto":"WhatsApp · Instagram · LinkedIn",
 "idx.apoyo":"PIX · USD",
 "idx.reels":"Edição sob encomenda",
@@ -949,6 +955,7 @@ pt:{
 "lib.hint":"Toque numa lombada para tirar o livro.","lib.amazon":"Comprar na Amazon","lib.next":"Próximo","lib.por":"Emmanuel H. Castillo","lib.vol":"Volume",
 "reels.h1":"Reels","reels.h2":"e motion",
 "reels.text":"Antes de editar vídeo, trabalhei no rádio cubano: locutor, ator de radionovela, técnico de som em programas ao vivo. Foi lá que aprendi que o ritmo se ouve antes de se ver. Edito do mesmo jeito: o corte logo antes de você cansar e o silêncio onde ele faz falta.",
+"reels.colab":"Também locução, campanhas e parcerias. Sem pacote fechado: o preço sai do que você me contar.",
 "reels.paq":"Ainda não tenho pacotes fechados. Me conte o que você precisa e eu passo o preço.","reels.wa":"Pedir orçamento","reels.wamsg":"Oi, Emmanuel! Vi seu site e quero um orçamento de edição.",
 "s1":"Edição de reels e vídeo curto","d1":"Ritmo, cortes e um bom gancho para Reels, TikTok e Shorts.",
 "s2":"Legendas animadas","d2":"Texto que se lê de relance e acompanha a voz.",
@@ -956,6 +963,7 @@ pt:{
 "s4":"Efeitos e transições","d4":"Passagens entre planos que somam à história em vez de distrair.",
 "s5":"Som","d5":"Música, efeitos e mixagem caindo certinho em cada corte.",
 "s6":"O que não está na lista","d6":"Se a ideia for diferente, melhor ainda. A gente pensa junto.",
+"s7":"Locução","d7":"Voz para peças, reels e campanhas, com o ouvido de quem passou anos no rádio. O preço, pelo WhatsApp.",
 "cap":["Você tem *três* segundos.","Se não prender ali,","ninguém vê o *resto*.","Eu edito pra *isso*."],
 "apoyo.h1":"Apoie","apoyo.h2":"o meu trabalho",
 "apoyo.text":"Tudo o que você vê aqui eu faço por conta própria, nas horas que o trabalho deixa livres. Se algo te serviu, você pode dar um empurrão no que vem.",
@@ -978,7 +986,7 @@ pt:{
 "pie":"Boa Vista, Roraima · Feito à mão"
 },
 en:{
-"ui.simple":"Simple version",
+"ui.simple":"Simple version","ui.skip":"Skip to contents",
 "idx.contacto":"WhatsApp · Instagram · LinkedIn",
 "idx.apoyo":"PIX · USD",
 "idx.reels":"Editing on commission",
@@ -1022,6 +1030,7 @@ en:{
 "lib.hint":"Tap a spine to pull the book out.","lib.amazon":"Buy on Amazon","lib.next":"Next","lib.por":"Emmanuel H. Castillo","lib.vol":"Volume",
 "reels.h1":"Reels","reels.h2":"& motion",
 "reels.text":"Before editing video I worked in Cuban radio: announcer, radio-drama actor, sound tech on live shows. That's where I learned you hear rhythm before you see it. I edit the same way: the cut just before you get bored, the silence where it's needed.",
+"reels.colab":"Voice-over, campaigns and collaborations too. No fixed package: the price comes from what you tell me.",
 "reels.paq":"No fixed packages yet. Tell me what you need and I'll give you a price.","reels.wa":"Ask for a quote","reels.wamsg":"Hi Emmanuel! I saw your website and I'd like a quote for video editing.",
 "s1":"Reels and short-form editing","d1":"Pacing, cuts and a strong hook for Reels, TikTok and Shorts.",
 "s2":"Animated captions","d2":"Text you read at a glance that moves with the voice.",
@@ -1029,6 +1038,7 @@ en:{
 "s4":"Effects and transitions","d4":"Shot changes that add to the story instead of distracting from it.",
 "s5":"Sound","d5":"Music, effects and mix landing right on every cut.",
 "s6":"Whatever's not on the list","d6":"Got a strange idea? Even better. We'll figure it out together.",
+"s7":"Voice-over","d7":"A voice for films, reels and campaigns, from someone who spent years in radio. The price, on WhatsApp.",
 "cap":["You get *three* seconds.","Miss them,","and nobody sees the *rest*.","I edit for *that*."],
 "apoyo.h1":"Support","apoyo.h2":"my work",
 "apoyo.text":"Everything here I make on my own, in the hours work leaves me. If something helped you, you can give the next thing a push.",
@@ -1084,11 +1094,12 @@ async function copyText(s){
 const SHOTS=[["abertura.jpg","L"],["pasta-b.jpg",""],["fotograma-12a.jpg",""],["olhar.jpg",""],["fotograma-13.jpg",""],["fotograma-15.jpg","P"],["moda.jpg",""],["editorial.jpg",""]];
 function renderGal(){
   if($("#gal").children.length) return;
-  $("#gal").innerHTML=SHOTS.map((s,i)=>`<button class="${s[1]} rvi" data-i="${i}" aria-label="${i+1} / ${SHOTS.length}"><img src="${s[0]}" alt="" loading="lazy"><span>${String(i+1).padStart(2,"0")}</span></button>`).join("");
+  $("#gal").innerHTML=SHOTS.map((s,i)=>`<button class="${s[1]} rvi" data-i="${i}" aria-label="${i+1} / ${SHOTS.length}"><img data-src="${s[0]}" alt="" decoding="async"><span>${String(i+1).padStart(2,"0")}</span></button>`).join("");
   $$("#gal button").forEach(b=>b.addEventListener("click",()=>openLB(+b.dataset.i)));
+  armLazy($("#gal"));
 }
 let lb=-1;
-function openLB(i){ lb=(i+SHOTS.length)%SHOTS.length; const im=$("#lbImg"); im.style.animation="none"; im.src=SHOTS[lb][0]; void im.offsetWidth; im.style.animation=""; $("#lbN").textContent=`${String(lb+1).padStart(2,"0")} / ${SHOTS.length}`; $("#lb").hidden=false; document.body.style.overflow="hidden"; }
+function openLB(i){ lb=(i+SHOTS.length)%SHOTS.length; const im=$("#lbImg"); im.style.animation="none"; im.src=SHOTS[lb][0]; void im.offsetWidth; im.style.animation=""; $("#lbN").textContent=`${String(lb+1).padStart(2,"0")} / ${SHOTS.length}`; $("#lb").hidden=false; document.body.style.overflow="hidden"; $("#lbX").focus(); }
 function closeLB(){ $("#lb").hidden=true; document.body.style.overflow=""; lb=-1; }
 $("#lbX").onclick=closeLB; $("#lbP").onclick=()=>openLB(lb-1); $("#lbNx").onclick=()=>openLB(lb+1);
 $("#lb").addEventListener("click",e=>{ if(e.target.tagName==="FIGURE") closeLB(); });
@@ -1113,9 +1124,10 @@ function renderBooks(){
   const b=B[sel];
   if(!b){ $("#feat").innerHTML=""; return; }
   const c=lomo(b), syn=(b.sinopsis&&(b.sinopsis[lang]||b.sinopsis.es))||"";
-  const cover=okImg(b.portada)?`background-image:url('${esc(b.portada)}')`:`background:${c.f}`;
+  const shown=b.portada==="a-la-sombra-de-una-tinosa.jpg"?"experiencia/portada-640.jpg":b.portada;
+  const cover=okImg(b.portada)?"":`background:${c.f}`;
   $("#feat").innerHTML=`<div class="stage"><div class="b3" id="b3" style="--sf:${c.f};--st:${c.t}">
-      <div class="fc" style="${cover}">${okImg(b.portada)?"":`<div style="padding:26px;color:${c.t};font-family:var(--book);font-size:30px;line-height:1.05">${esc(b.titulo)}</div>`}</div>
+      <div class="fc" style="${cover}" ${okImg(b.portada)?`data-cover="${esc(shown)}"`:""}>${okImg(b.portada)?"":`<div style="padding:26px;color:${c.t};font-family:var(--book);font-size:30px;line-height:1.05">${esc(b.titulo)}</div>`}</div>
       <div class="bk"></div><div class="sp"><span>${esc(b.titulo)}</span></div><div class="pg"></div><div class="tp"></div>
     </div><div class="shadow"></div></div>
     <div class="f-tx rv in"><p class="lbl">${esc(t("lib.vol"))} ${String(sel+1).padStart(2,"0")}</p>
@@ -1125,13 +1137,14 @@ function renderBooks(){
       ${okUrl(b.amazon)?ext(b.amazon,t("lib.amazon"),I.book,"btn solid"):""}</div>`;
   const st=$("#feat .stage"), b3=$("#b3");
   if(fine&&!reduce){ st.addEventListener("pointermove",e=>{ const r=st.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; b3.style.setProperty("--ry",(-24+x*34).toFixed(1)+"deg"); b3.style.setProperty("--rx",(4-y*12).toFixed(1)+"deg"); }); st.addEventListener("pointerleave",()=>{ b3.style.removeProperty("--ry"); b3.style.removeProperty("--rx"); }); }
-  // tarjeta de acceso
+  armLazy(st);
+  if(window.ehcRemountBook) window.ehcRemountBook();
 }
 
 /* ───────── reels ───────── */
 let openSvc=1;
 function renderSvc(){
-  $("#svc").innerHTML=[1,2,3,4,5,6].map(k=>`<li><button aria-expanded="${k===openSvc}" data-k="${k}"><b>${esc(t("s"+k))}</b><i></i></button><div class="d"><p>${esc(t("d"+k))}</p></div></li>`).join("");
+  $("#svc").innerHTML=[1,2,3,4,5,6,7].map(k=>`<li><button aria-expanded="${k===openSvc}" data-k="${k}"><b>${esc(t("s"+k))}</b><i></i></button><div class="d"><p>${esc(t("d"+k))}</p></div></li>`).join("");
   $$("#svc button").forEach(b=>b.addEventListener("click",()=>{ const k=+b.dataset.k; openSvc=openSvc===k?0:k; $$("#svc button").forEach(x=>x.setAttribute("aria-expanded",+x.dataset.k===openSvc)); }));
   $("#waQuote").innerHTML=waNum().length>=10?ext(waHref(t("reels.wamsg")),t("reels.wa"),I.wa,"btn solid"):"";
 }
@@ -1205,18 +1218,35 @@ function applyText(){
   $$("[data-t]").forEach(el=>{ const v=t(el.dataset.t); if(typeof v==="string") el.textContent=v; });
   $$(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
   $("#badgeTx").textContent=t("hero.badge");
+  const badge=document.querySelector(".badge"); if(badge) badge.setAttribute("aria-label", t("hero.badge"));
   renderAll(); if(rTimer){ rI--; stopReel(); startReel(); }
 }
 $$(".lang button").forEach(b=>b.addEventListener("click",()=>{ lang=b.dataset.lang; try{localStorage.setItem("ehc-lang",lang)}catch(e){} applyText(); }));
 
 /* ───────── menú ───────── */
 const menu=$("#menu");
-function setMenu(o){ menu.classList.toggle("open",o); menu.setAttribute("aria-hidden",!o); $("#menuB").setAttribute("aria-expanded",o); document.body.style.overflow=o?"hidden":""; }
+function setMenu(o){ menu.classList.toggle("open",o); menu.setAttribute("aria-hidden",!o); $("#menuB").setAttribute("aria-expanded",o); document.body.style.overflow=o?"hidden":""; if(o) $("#menuX").focus(); else if(menu.contains(document.activeElement)) $("#menuB").focus(); }
 $("#menuB").onclick=()=>setMenu(true); $("#menuX").onclick=()=>setMenu(false);
 $$("#menu a").forEach(a=>a.addEventListener("click",()=>setMenu(false)));
 
 /* ───────── apariciones ───────── */
-let io=null;
+let io=null, lazyIO=null;
+function armLazy(root){
+  const els=[...(root||document).querySelectorAll("img[data-src], [data-cover]")];
+  if(!els.length) return;
+  if(!("IntersectionObserver" in window)){
+    els.forEach(el=>{ if(el.dataset.src){ el.src=el.dataset.src; el.removeAttribute("data-src"); } if(el.dataset.cover){ el.style.backgroundImage=`url('${el.dataset.cover}')`; el.style.backgroundSize="cover"; el.style.backgroundPosition="center"; } });
+    return;
+  }
+  if(!lazyIO) lazyIO=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting) return;
+    const el=e.target;
+    if(el.dataset.src){ el.src=el.dataset.src; el.removeAttribute("data-src"); }
+    if(el.dataset.cover){ el.style.backgroundImage=`url("${el.dataset.cover}")`; el.style.backgroundSize="cover"; el.style.backgroundPosition="center"; }
+    lazyIO.unobserve(el);
+  }),{rootMargin:"280px"});
+  els.forEach(el=>lazyIO.observe(el));
+}
 function observe(){
   const els=$$(".rv:not(.in),.rvi:not(.in)");
   if(!("IntersectionObserver" in window)||reduce){ els.forEach(e=>e.classList.add("in")); return; }
@@ -1314,9 +1344,10 @@ addEventListener("hashchange",checkHash);
 
 /* arranque */
 $("#yr").textContent=new Date().getFullYear();
-applyText(); onScroll(); checkHash();
+applyText(); onScroll(); checkHash(); armLazy(document);
 setTimeout(()=>$$(".rv,.rvi").forEach(e=>{ const r=e.getBoundingClientRect(); if(r.top<innerHeight) e.classList.add("in"); }),60);
 })();
 </script>
+<script type="module" src="experiencia/escena.js"></script>
 </body>
 </html>

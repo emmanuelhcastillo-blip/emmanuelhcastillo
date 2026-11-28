@@ -101,6 +101,7 @@ es:{sub:"Escritor, fotógrafo y editor de vídeo. Vivo en Boa Vista, Brasil.",
  fotoT:"Sesión de fotos",fotoP:"Retratos al aire libre en Boa Vista, con luz natural. Desde R$ 80. La primera sesión tiene 10 % de descuento.",fotoB:"Reservar por WhatsApp",fotoM:"¡Hola, Emmanuel! Quiero reservar una sesión de fotos.",
  libroT:"Mi libro",libroB:"Comprar en Amazon",libroBy:"por Emmanuel H. Castillo",
  reelsT:"Edición de vídeo",reelsP:"Edito reels y vídeos cortos: cortes, subtítulos, música y animaciones.",reelsB:"Pedir precio por WhatsApp",reelsM:"¡Hola, Emmanuel! Quiero un presupuesto de edición de vídeo.",
+ vozT:"Locución",vozP:"Voz para piezas, reels y campañas. Años de radio en Cuba. Sin paquete cerrado: el precio sale de lo que me cuentes.",vozB:"Pedir locución por WhatsApp",vozM:"¡Hola, Emmanuel! Quiero hablar de una locución.",
  pixT:"Apoyar con PIX (Brasil)",pixP:"Si quieres ayudarme, copia la clave y pégala en la app de tu banco.",pixK:"Clave PIX",pixB:"Copiar clave PIX",
  usdT:"Apoyar desde otro país (dólares)",usdP:"Transferencia internacional en dólares, directa a mi cuenta.",usdV:"Ver los datos",usdH:"Ocultar los datos",usdC:"Copiar todos los datos",usdTip:"En tu banco elige «transferencia internacional (SWIFT)» en dólares y escribe estos datos tal cual.",
  benef:"Beneficiario",moneda:"Moneda",banco:"Banco",swift:"SWIFT",iban:"IBAN",inter:"Banco intermediario",swiftI:"SWIFT intermediario",titular:"Titular",
@@ -112,6 +113,7 @@ pt:{sub:"Escritor, fotógrafo e editor de vídeo. Moro em Boa Vista, Roraima.",
  fotoT:"Ensaio fotográfico",fotoP:"Retratos ao ar livre em Boa Vista, com luz natural. A partir de R$ 80. O primeiro ensaio tem 10% de desconto.",fotoB:"Reservar pelo WhatsApp",fotoM:"Oi, Emmanuel! Quero reservar um ensaio.",
  libroT:"Meu livro",libroB:"Comprar na Amazon",libroBy:"por Emmanuel H. Castillo (em espanhol)",
  reelsT:"Edição de vídeo",reelsP:"Edito reels e vídeos curtos: cortes, legendas, música e animações.",reelsB:"Pedir preço pelo WhatsApp",reelsM:"Oi, Emmanuel! Quero um orçamento de edição de vídeo.",
+ vozT:"Locução",vozP:"Voz para peças, reels e campanhas. Anos de rádio em Cuba. Sem pacote fechado: o preço sai do que você me contar.",vozB:"Pedir locução pelo WhatsApp",vozM:"Oi, Emmanuel! Quero falar de uma locução.",
  pixT:"Apoiar com PIX",pixP:"Se quiser me ajudar, copie a chave e cole no app do seu banco.",pixK:"Chave PIX",pixB:"Copiar chave PIX",
  usdT:"Apoiar de outro país (dólares)",usdP:"Transferência internacional em dólares, direto na minha conta.",usdV:"Ver os dados",usdH:"Ocultar os dados",usdC:"Copiar todos os dados",usdTip:"No seu banco, escolha «transferência internacional (SWIFT)» em dólares e digite estes dados exatamente assim.",
  benef:"Beneficiário",moneda:"Moeda",banco:"Banco",swift:"SWIFT",iban:"IBAN",inter:"Banco intermediário",swiftI:"SWIFT intermediário",titular:"Titular",
@@ -123,6 +125,7 @@ en:{sub:"Writer, photographer and video editor. I live in Boa Vista, Brazil.",
  fotoT:"Photo session",fotoP:"Outdoor portraits in Boa Vista, in natural light. From R$ 80. Your first session is 10% off.",fotoB:"Book on WhatsApp",fotoM:"Hi Emmanuel! I'd like to book a photo session.",
  libroT:"My book",libroB:"Buy on Amazon",libroBy:"by Emmanuel H. Castillo (in Spanish)",
  reelsT:"Video editing",reelsP:"I edit reels and short videos: cuts, captions, music and animation.",reelsB:"Ask for a price on WhatsApp",reelsM:"Hi Emmanuel! I'd like a quote for video editing.",
+ vozT:"Voice-over",vozP:"A voice for films, reels and campaigns. Years of Cuban radio. No fixed package: the price comes from what you tell me.",vozB:"Ask about voice-over on WhatsApp",vozM:"Hi Emmanuel! I'd like to talk about a voice-over.",
  pixT:"Support with PIX (Brazil)",pixP:"If you'd like to help, copy the key and paste it into your banking app.",pixK:"PIX key",pixB:"Copy PIX key",
  usdT:"Support from abroad (US dollars)",usdP:"International transfer in US dollars, straight to my account.",usdV:"Show the details",usdH:"Hide the details",usdC:"Copy all details",usdTip:"In your bank, choose “international wire (SWIFT)” in US dollars and enter these details exactly as shown.",
  benef:"Beneficiary",moneda:"Currency",banco:"Bank",swift:"SWIFT",iban:"IBAN",inter:"Intermediary bank",swiftI:"Intermediary SWIFT",titular:"Account holder",
@@ -168,8 +171,10 @@ function render(){
   const hasWa=wa.length>=10;
   if(hasWa) h+=`<section class="card">${head(ic.cam,"#b4643a",t("fotoT"))}<p>${esc(t("fotoP"))}</p>${a(waHref(t("fotoM")),t("fotoB"),ic.wa,"wa")}</section>`;
   const b=B[0];
-  if(b) h+=`<section class="card">${head(ic.book,"#5a3b24",t("libroT"))}<div class="book">${okImg(b.portada)?`<img src="${esc(b.portada)}" alt="">`:""}<div><b>${esc(b.titulo)}</b><span>${esc(t("libroBy"))}</span></div></div>${okUrl(b.amazon)?a(b.amazon,t("libroB"),ic.book,"dark"):""}</section>`;
+  const portada=b&&b.portada==="a-la-sombra-de-una-tinosa.jpg"?"experiencia/portada-640.jpg":(b&&b.portada);
+  if(b) h+=`<section class="card">${head(ic.book,"#5a3b24",t("libroT"))}<div class="book">${okImg(b.portada)?`<img src="${esc(portada)}" alt="" width="640" height="960">`:""}<div><b>${esc(b.titulo)}</b><span>${esc(t("libroBy"))}</span></div></div>${okUrl(b.amazon)?a(b.amazon,t("libroB"),ic.book,"dark"):""}</section>`;
   if(hasWa) h+=`<section class="card">${head(ic.vid,"#13213a",t("reelsT"))}<p>${esc(t("reelsP"))}</p>${a(waHref(t("reelsM")),t("reelsB"),ic.wa,"wa")}</section>`;
+  if(hasWa) h+=`<section class="card">${head(ic.chat,"#1f5a7a",t("vozT"))}<p>${esc(t("vozP"))}</p>${a(waHref(t("vozM")),t("vozB"),ic.wa,"wa")}</section>`;
   if(P.clave) h+=`<section class="card">${head(ic.heart,"#8f4a2b",t("pixT"))}<p>${esc(t("pixP"))}</p>
     <div class="key"><small>${esc(t("pixK"))}${P.tipo?` (${esc(P.tipo)})`:""}</small><b>${esc(P.clave)}</b>${P.titular?`<span>${esc(P.titular)}${P.banco?` · ${esc(P.banco)}`:""}</span>`:""}</div>
     <button class="btn" id="cpPix">${ic.copy}<span>${esc(t("pixB"))}</span></button><span class="ok" id="okPix" role="status"></span></section>`;

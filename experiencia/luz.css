@@ -1,0 +1,50 @@
+/* Luz de cuarto oscuro — capa sobre la web original.
+   Grano estático (el filtro SVG de turbulencia era caro) y utilidades
+   de la escena. No sustituye la paleta ni la composición. */
+
+body::after{
+  background-image:url("grano.png");
+  background-size:160px 160px;
+  opacity:.05;
+  filter:none;
+}
+
+img[data-src]{opacity:0}
+.ph img,.gal img{background:#181410}
+
+.skip{
+  position:absolute;left:12px;top:0;transform:translateY(-120%);
+  z-index:80;background:var(--ivory);color:var(--ink);
+  padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:600;
+}
+.skip:focus{transform:none;top:12px}
+
+.h-ph .fr canvas.luz{
+  position:absolute;inset:0;width:100%;height:100%;z-index:1;
+  pointer-events:none;mix-blend-mode:screen;
+}
+.h-ph .fr::after{z-index:2}
+.h-ph .fr img{z-index:0}
+
+.stage{position:relative}
+.stage canvas.libro{position:absolute;inset:0;width:100%;height:100%;z-index:2;touch-action:none;cursor:grab}
+.stage canvas.libro:active{cursor:grabbing}
+.stage.live{min-height:clamp(380px,52vw,520px)}
+.stage.live .b3,.stage.live .shadow{visibility:hidden}
+.libro-ui{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:8px}
+.libro-ui .hint{margin:0;color:#d9cbb8}
+
+.colab{
+  margin:16px 0 0;max-width:480px;
+  font-family:var(--serif);font-style:italic;font-weight:380;
+  font-size:clamp(18px,2vw,22px);line-height:1.35;color:var(--copper2);
+}
+
+@media (prefers-reduced-motion:reduce){
+  html.js .idx a>b{animation:none;clip-path:none}
+  .h-ph .fr canvas.luz{display:none}
+  .h-ph .fr::before{
+    content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(42% 36% at 36% 30%,rgba(226,162,114,.22),transparent 70%);
+  }
+}

@@ -1,0 +1,368 @@
+/* Escena original de Emmanuel H. Castillo.
+   Luz: shader sobre la fotografía real (los píxeles de la foto no se reescriben).
+   Libro: geometría WebGL (tapas, lomo, pliegos), no un vídeo ni CSS 3D.
+   El progreso de scroll sigue la idea de factory/motion.mjs (rama production-engine-v1):
+   scroll nativo, sin secuestrar el desplazamiento, un frame solo cuando hace falta.
+   Three.js es MIT; aquí no se redistribuye: el motor es propio y pequeño. */
+
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const saveData = !!(navigator.connection && navigator.connection.saveData);
+const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const sceneProgress = (top, height, viewport) => clamp(-top / Math.max(1, height - viewport));
+
+function mountScene(el, onProgress) {
+  let id = 0, active = true, visible = true;
+  const draw = () => {
+    id = 0;
+    if (!active || !visible) return;
+    const r = el.getBoundingClientRect();
+    onProgress(reduce ? 0.45 : sceneProgress(r.top, r.height, innerHeight));
+  };
+  const schedule = () => { if (active && visible && !id) id = requestAnimationFrame(draw); };
+  const observer = "IntersectionObserver" in window
+    ? new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) schedule(); }, { rootMargin: "120px" })
+    : null;
+  observer?.observe(el);
+  addEventListener("scroll", schedule, { passive: true });
+  addEventListener("resize", schedule, { passive: true });
+  draw();
+  return () => {
+    active = false;
+    if (id) cancelAnimationFrame(id);
+    observer?.disconnect();
+    removeEventListener("scroll", schedule);
+    removeEventListener("resize", schedule);
+  };
+}
+
+/* ───────── luz sobre el fotograma real ───────── */
+function startLight() {
+  if (reduce || saveData) return;
+  const frame = document.querySelector("#hPh .fr");
+  const hero = document.querySelector(".hero");
+  if (!frame || !hero) return;
+  const canvas = document.createElement("canvas");
+  canvas.className = "luz";
+  canvas.setAttribute("aria-hidden", "true");
+  frame.appendChild(canvas);
+  const gl = canvas.getContext("webgl", { alpha: true, antialias: false, premultipliedAlpha: true });
+  if (!gl) { canvas.remove(); return; }
+  const vs = `attribute vec2 a;varying vec2 v;void main(){v=a*0.5+0.5;gl_Position=vec4(a,0.0,1.0);}`;
+  const fs = `precision mediump float;varying vec2 v;uniform vec2 uPos;uniform float uAmt;
+    float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+    void main(){
+      vec2 q=v-uPos; float d=length(q*vec2(0.85,1.25));
+      float beam=smoothstep(0.78,0.02,d);
+      float grain=h(gl_FragCoord.xy+uPos*40.0);
+      float a=beam*uAmt*(0.75+0.25*grain);
+      vec3 col=vec3(1.0,0.72,0.42)*beam;
+      gl_FragColor=vec4(col*a,a);
+    }`;
+  function shader(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src); gl.compileShader(s); return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, shader(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog); gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, "a");
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const uPos = gl.getUniformLocation(prog, "uPos");
+  const uAmt = gl.getUniformLocation(prog, "uAmt");
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  let pointer = { x: 0.38, y: 0.62 };
+  let id = 0;
+  const resize = () => {
+    const r = frame.getBoundingClientRect();
+    const dpr = Math.min(1.25, devicePixelRatio || 1);
+    const w = Math.max(2, Math.round(r.width * dpr));
+    const h = Math.max(2, Math.round(r.height * dpr));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  };
+  const paint = (p) => {
+    id = 0;
+    resize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    const x = clamp(0.28 + p * 0.42 + (pointer.x - 0.5) * 0.12);
+    const y = clamp(0.72 - p * 0.38 + (pointer.y - 0.5) * 0.1);
+    gl.uniform2f(uPos, x, y);
+    gl.uniform1f(uAmt, 0.55 + 0.4 * (1 - Math.abs(p - 0.35)));
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  };
+  const kick = (p) => { if (!id) id = requestAnimationFrame(() => paint(p)); };
+  if (fine) {
+    frame.addEventListener("pointermove", (e) => {
+      const r = frame.getBoundingClientRect();
+      pointer = { x: (e.clientX - r.left) / r.width, y: 1 - (e.clientY - r.top) / r.height };
+    }, { passive: true });
+  }
+  mountScene(hero, kick);
+}
+
+/* ───────── libro: geometría real ───────── */
+const LABELS = {
+  es: { open: "Abrir el libro", close: "Cerrar el libro", drag: "Arrastra para girarlo" },
+  pt: { open: "Abrir o livro", close: "Fechar o livro", drag: "Arraste para girar" },
+  en: { open: "Open the book", close: "Close the book", drag: "Drag to turn it" }
+};
+const langOf = () => (document.documentElement.lang || "es").slice(0, 2);
+
+function mul(a, b) {
+  const o = new Float32Array(16);
+  for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) {
+    o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
+  }
+  return o;
+}
+function perspective(fov, aspect, near, far) {
+  const f = 1 / Math.tan(fov / 2), nf = 1 / (near - far);
+  return new Float32Array([f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) * nf, -1, 0, 0, 2 * far * near * nf, 0]);
+}
+function rotY(a) {
+  const c = Math.cos(a), s = Math.sin(a);
+  return new Float32Array([c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, 0, 0, 0, 1]);
+}
+function rotX(a) {
+  const c = Math.cos(a), s = Math.sin(a);
+  return new Float32Array([1, 0, 0, 0, 0, c, s, 0, 0, -s, c, 0, 0, 0, 0, 1]);
+}
+function trans(x, y, z) {
+  return new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1]);
+}
+function look(eye, target) {
+  const z = [eye[0] - target[0], eye[1] - target[1], eye[2] - target[2]];
+  let l = Math.hypot(...z) || 1; z[0] /= l; z[1] /= l; z[2] /= l;
+  const x = [z[2], 0, -z[0]];
+  l = Math.hypot(...x) || 1; x[0] /= l; x[2] /= l;
+  const y = [z[1] * x[2] - z[2] * 0, z[2] * x[0] - z[0] * x[2], z[0] * 0 - z[1] * x[0]];
+  const dot = (a) => -(a[0] * eye[0] + a[1] * eye[1] + a[2] * eye[2]);
+  return new Float32Array([
+    x[0], y[0], z[0], 0,
+    x[1], y[1], z[1], 0,
+    x[2], y[2], z[2], 0,
+    dot(x), dot(y), dot(z), 1
+  ]);
+}
+
+function quad(w, h) {
+  const x = w / 2, y = h / 2;
+  return {
+    pos: new Float32Array([-x,-y,0, x,-y,0, x,y,0, -x,y,0]),
+    uv: new Float32Array([0,0, 1,0, 1,1, 0,1]),
+    idx: new Uint16Array([0,1,2, 0,2,3])
+  };
+}
+
+let bookDispose = () => {};
+
+function mountBook() {
+  bookDispose();
+  bookDispose = () => {};
+  if (reduce || saveData) return;
+  const stage = document.querySelector("#feat .stage");
+  const coverEl = stage?.querySelector(".fc");
+  if (!stage || !coverEl) return;
+  const src = coverEl.dataset.cover;
+  if (!src) return;
+  const canvas = document.createElement("canvas");
+  canvas.className = "libro";
+  canvas.setAttribute("aria-hidden", "true");
+  const gl = canvas.getContext("webgl", { alpha: true, antialias: true, premultipliedAlpha: true });
+  if (!gl) return;
+  stage.appendChild(canvas);
+
+  const vs = `attribute vec3 aPos;attribute vec2 aUv;uniform mat4 uMvp;varying vec2 vUv;
+    void main(){vUv=aUv;gl_Position=uMvp*vec4(aPos,1.0);}`;
+  const fs = `precision mediump float;varying vec2 vUv;uniform vec3 uColor;uniform float uShade;uniform sampler2D uMap;uniform float uHas;
+    void main(){vec3 base=uHas>0.5?texture2D(uMap,vUv).rgb:uColor;gl_FragColor=vec4(base*(0.42+0.58*uShade),1.0);}`;
+  function sh(type, srcCode) { const s = gl.createShader(type); gl.shaderSource(s, srcCode); gl.compileShader(s); return s; }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { canvas.remove(); return; }
+  gl.useProgram(prog);
+  gl.enable(gl.DEPTH_TEST);
+  gl.disable(gl.CULL_FACE);
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  const uMvp = gl.getUniformLocation(prog, "uMvp");
+  const uColor = gl.getUniformLocation(prog, "uColor");
+  const uShade = gl.getUniformLocation(prog, "uShade");
+  const uHas = gl.getUniformLocation(prog, "uHas");
+  const pbuf = gl.createBuffer(), ubuf = gl.createBuffer(), ibuf = gl.createBuffer();
+
+  const W = 1.42, H = 2.12, D = 0.16;
+  const face = quad(W, H);
+  const spine = quad(D, H);
+  const edge = quad(W, D);
+  const page = quad(W * 0.96, H * 0.96);
+  const block = quad(W * 0.94, H * 0.94);
+  let yaw = -0.42, pitch = 0.06, open = 0, target = 0, running = false, raf = 0;
+  let alive = true, texReady = false, texture = null;
+
+  const img = new Image();
+  img.decoding = "async";
+  img.onload = () => {
+    if (!alive) return;
+    texture = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 1);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    texReady = true;
+    stage.classList.add("live");
+    schedule();
+  };
+  img.onerror = () => { if (alive) { canvas.remove(); } };
+  img.src = src;
+
+  function drawMesh(geo, model, color, shade, useTex) {
+    const mvp = mul(vp, model);
+    gl.uniformMatrix4fv(uMvp, false, mvp);
+    gl.uniform3f(uColor, color[0], color[1], color[2]);
+    gl.uniform1f(uShade, shade);
+    gl.uniform1f(uHas, useTex && texReady ? 1 : 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, pbuf);
+    gl.bufferData(gl.ARRAY_BUFFER, geo.pos, gl.DYNAMIC_DRAW);
+    const ap = gl.getAttribLocation(prog, "aPos");
+    gl.enableVertexAttribArray(ap);
+    gl.vertexAttribPointer(ap, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, ubuf);
+    gl.bufferData(gl.ARRAY_BUFFER, geo.uv, gl.DYNAMIC_DRAW);
+    const au = gl.getAttribLocation(prog, "aUv");
+    gl.enableVertexAttribArray(au);
+    gl.vertexAttribPointer(au, 2, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibuf);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, geo.idx, gl.DYNAMIC_DRAW);
+    gl.drawElements(gl.TRIANGLES, geo.idx.length, gl.UNSIGNED_SHORT, 0);
+  }
+
+  let vp = new Float32Array(16);
+  const paper = [0.93, 0.88, 0.76];
+  const board = [0.17, 0.11, 0.07];
+
+  function hinge(angle, z, meshW) {
+    return mul(mul(trans(-meshW / 2, 0, z), rotY(angle)), trans(meshW / 2, 0, 0));
+  }
+
+  function frame() {
+    raf = 0;
+    if (!alive) return;
+    const rect = stage.getBoundingClientRect();
+    if (rect.width < 2 || rect.height < 2) return;
+    const dpr = Math.min(1.5, devicePixelRatio || 1);
+    const w = Math.round(rect.width * dpr), h = Math.round(rect.height * dpr);
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    const proj = perspective(0.62, canvas.width / canvas.height, 0.1, 20);
+    const view = look([0.05, 0.12, 4.15], [0, 0, 0]);
+    const spin = mul(rotY(yaw), rotX(pitch));
+    vp = mul(proj, view);
+    const model = (m) => mul(spin, m);
+    open += (target - open) * 0.14;
+    if (Math.abs(target - open) < 0.004) open = target;
+
+    drawMesh(block, model(trans(0.03, 0, -0.01)), paper, 0.62, false);
+    drawMesh(spine, model(mul(trans(-W / 2, 0, 0), rotY(-Math.PI / 2))), board, 0.5, false);
+    drawMesh(edge, model(mul(trans(0, H / 2, 0), rotX(Math.PI / 2))), board, 0.55, false);
+    drawMesh(edge, model(mul(trans(0, -H / 2, 0), rotX(-Math.PI / 2))), board, 0.35, false);
+    const back = model(trans(0, 0, -D * 0.55));
+    drawMesh(face, mul(back, rotY(Math.PI)), board, 0.4, false);
+    for (let i = 0; i < 4; i++) {
+      const ang = -open * (0.08 + i * 0.07);
+      const z = -0.02 + i * 0.01;
+      drawMesh(page, model(hinge(ang, z, W * 0.96)), paper, 0.9 - i * 0.06, false);
+    }
+    const coverM = model(hinge(-open * 0.62, D * 0.55, W));
+    drawMesh(face, coverM, board, 1, true);
+
+    if (Math.abs(target - open) >= 0.004) schedule();
+    else running = false;
+  }
+  function schedule() {
+    if (!raf) { running = true; raf = requestAnimationFrame(frame); }
+  }
+
+  const ui = document.createElement("div");
+  ui.className = "libro-ui";
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "btn ghost";
+  const hint = document.createElement("p");
+  hint.className = "hint";
+  const tx = document.querySelector("#feat .f-tx");
+  function label() {
+    const L = LABELS[langOf()] || LABELS.es;
+    btn.textContent = target > 0.5 ? L.close : L.open;
+    btn.setAttribute("aria-pressed", target > 0.5 ? "true" : "false");
+    hint.textContent = L.drag;
+  }
+  btn.addEventListener("click", () => { target = target > 0.5 ? 0 : 1; label(); schedule(); });
+  label();
+  ui.append(btn, hint);
+  tx?.appendChild(ui);
+
+  let dragging = false, lx = 0, ly = 0;
+  canvas.addEventListener("pointerdown", (e) => {
+    dragging = true; lx = e.clientX; ly = e.clientY;
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    yaw += (e.clientX - lx) * 0.008;
+    pitch = clamp(pitch + (e.clientY - ly) * 0.005, -0.35, 0.45);
+    lx = e.clientX; ly = e.clientY;
+    schedule();
+  });
+  canvas.addEventListener("pointerup", () => { dragging = false; });
+  canvas.addEventListener("pointercancel", () => { dragging = false; });
+
+  const onResize = () => schedule();
+  addEventListener("resize", onResize);
+  const section = document.getElementById("biblioteca");
+  const stopScene = section ? mountScene(section, (p) => {
+    if (dragging) return;
+    if (target < 0.5 && !running) {
+      const next = -0.42 - p * 0.18;
+      if (Math.abs(next - yaw) > 0.01) { yaw = next; schedule(); }
+    }
+  }) : () => {};
+
+  bookDispose = () => {
+    alive = false;
+    if (raf) cancelAnimationFrame(raf);
+    removeEventListener("resize", onResize);
+    stopScene();
+    ui.remove();
+    const lose = gl.getExtension("WEBGL_lose_context");
+    lose?.loseContext();
+    canvas.remove();
+    stage.classList.remove("live");
+  };
+  schedule();
+}
+
+window.ehcRemountBook = mountBook;
+
+function boot() {
+  const go = () => { startLight(); mountBook(); };
+  if (document.readyState === "complete") go();
+  else addEventListener("load", go, { once: true });
+}
+boot();
