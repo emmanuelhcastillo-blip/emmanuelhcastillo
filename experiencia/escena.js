@@ -348,7 +348,7 @@ function mountBook() {
     hint.textContent = L.drag;
   }
   btn.setAttribute("aria-keyshortcuts", "ArrowLeft ArrowRight");
-  btn.addEventListener("click", () => { target = target > 0.5 ? 0 : 1; label(); schedule(); });
+  btn.addEventListener("click", () => { target = target > 0.5 ? 0 : 1; label(); schedule(); window.ehcFx&&window.ehcFx.paper(); });
   btn.addEventListener("keydown", (e) => {
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
     e.preventDefault();
@@ -427,6 +427,135 @@ function plate(base, save) {
   pic.appendChild(img);
   return pic;
 }
+const soundOn = () => document.getElementById("sonido")?.getAttribute("aria-pressed") === "true";
+let audioCtx = null;
+function audio() {
+  if (!soundOn()) return null;
+  if (!audioCtx) audioCtx = new AudioContext();
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  return audioCtx;
+}
+function noise(seconds, colorFreq, gain) {
+  const c = audio();
+  if (!c) return;
+  const len = Math.floor(c.sampleRate * seconds);
+  const buf = c.createBuffer(1, len, c.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+  const src = c.createBufferSource();
+  src.buffer = buf;
+  const filter = c.createBiquadFilter();
+  filter.type = "bandpass";
+  filter.frequency.value = colorFreq;
+  filter.Q.value = 0.7;
+  const g = c.createGain();
+  g.gain.setValueAtTime(gain, c.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + seconds);
+  src.connect(filter); filter.connect(g); g.connect(c.destination);
+  src.start();
+}
+window.ehcFx = {
+  shutter() {
+    noise(0.07, 2200, 0.12);
+    const c = audio();
+    if (!c) return;
+    const o = c.createOscillator();
+    const g = c.createGain();
+    o.type = "square";
+    o.frequency.value = 140;
+    o.connect(g); g.connect(c.destination);
+    g.gain.setValueAtTime(0.04, c.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.045);
+    o.start(); o.stop(c.currentTime + 0.05);
+  },
+  paper() { noise(0.18, 640, 0.07); },
+  tick() {
+    const c = audio();
+    if (!c) return;
+    const o = c.createOscillator();
+    const g = c.createGain();
+    o.type = "sine";
+    o.frequency.setValueAtTime(740, c.currentTime);
+    o.frequency.exponentialRampToValueAtTime(420, c.currentTime + 0.06);
+    o.connect(g); g.connect(c.destination);
+    g.gain.setValueAtTime(0.035, c.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.07);
+    o.start(); o.stop(c.currentTime + 0.08);
+  },
+  whoosh() { noise(0.12, 480, 0.04); }
+};
+function mountCurtain() {
+  if (reduce || saveData) return;
+  const canvas = document.createElement("canvas");
+  canvas.className = "cortina";
+  canvas.setAttribute("aria-hidden", "true");
+  document.body.appendChild(canvas);
+  const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false });
+  if (!gl) { canvas.remove(); return; }
+  const vs = "attribute vec2 a;varying vec2 v;void main(){v=a*0.5+0.5;gl_Position=vec4(a,0.0,1.0);}";
+  const fs = `precision mediump float;varying vec2 v;uniform float uP;
+    float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+    void main(){
+      float wave=v.y+(h(vec2(v.x*6.0,1.0))-0.5)*0.045;
+      float edge=uP*1.2;
+      float sheet=1.0-smoothstep(edge-0.03,edge+0.02,wave);
+      float fade=smoothstep(0.0,0.08,uP)* (1.0-smoothstep(0.78,1.0,uP));
+      float a=sheet*fade*0.78;
+      vec3 col=mix(vec3(0.12,0.07,0.04),vec3(0.92,0.58,0.30),sheet);
+      gl_FragColor=vec4(col*a,a);
+    }`;
+  function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { canvas.remove(); return; }
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, "a");
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const uP = gl.getUniformLocation(prog, "uP");
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  let playing = false, raf = 0, t0 = 0, last = 0;
+  const resize = () => {
+    const dpr = Math.min(1.15, devicePixelRatio || 1);
+    const w = Math.max(2, Math.round(innerWidth * dpr));
+    const h = Math.max(2, Math.round(innerHeight * dpr));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  };
+  const frame = (t) => {
+    const p = Math.min(1, (t - t0) / 820);
+    gl.uniform1f(uP, p);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    if (p < 1) raf = requestAnimationFrame(frame);
+    else { playing = false; canvas.classList.remove("on"); }
+  };
+  window.ehcCurtain = () => {
+    const now = performance.now();
+    if (playing || now - last < 900) return;
+    last = now;
+    resize();
+    canvas.classList.add("on");
+    playing = true;
+    t0 = performance.now();
+    raf = requestAnimationFrame(frame);
+  };
+}
+function mountLightFollow() {
+  if (!fine || reduce) return;
+  addEventListener("pointermove", (e) => {
+    const el = e.target.closest(".sobre-ph, .gal button, .h-ph .fr, .stage");
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--lx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
+    el.style.setProperty("--ly", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
+  }, { passive: true });
+}
 function mountHeroPlate() {
   const slot = document.getElementById("heroAtm");
   if (!slot) return;
@@ -437,10 +566,21 @@ function mountDepth() {
   if (reduce) return;
   const hero = document.querySelector(".hero");
   const puente = document.querySelector(".puente");
+  const tl = document.getElementById("tl");
   const still = document.querySelector(".atm-still");
   if (hero) mountScene(hero, (p) => hero.style.setProperty("--atm", p.toFixed(4)));
   if (puente) mountScene(puente, (p) => puente.style.setProperty("--p", p.toFixed(4)));
   if (still) mountScene(still, (p) => still.style.setProperty("--p", p.toFixed(4)));
+  if (tl) mountScene(tl, () => {
+    const r = tl.getBoundingClientRect();
+    const p = clamp((innerHeight - r.top) / Math.max(1, innerHeight + r.height));
+    tl.style.setProperty("--p", p.toFixed(4));
+    const clock = document.getElementById("tlTime");
+    if (clock) {
+      const sec = Math.min(12, Math.round(p * 12));
+      clock.textContent = "00:" + String(sec).padStart(2, "0");
+    }
+  });
 }
 function mountCursor() {
   if (!fine || reduce) return;
@@ -478,8 +618,26 @@ function mountMagnet() {
     if (b && !b.contains(e.relatedTarget)) b.style.transform = "";
   });
 }
+function mountStudioTilt() {
+  if (!fine || reduce) return;
+  document.querySelectorAll(".svc-panel").forEach((el) => {
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      el.style.setProperty("--ry", (x * 3.4).toFixed(2) + "deg");
+      el.style.setProperty("--rx", (-y * 2.4).toFixed(2) + "deg");
+      el.style.setProperty("--lx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
+      el.style.setProperty("--ly", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
+    });
+    el.addEventListener("pointerleave", () => {
+      el.style.removeProperty("--ry");
+      el.style.removeProperty("--rx");
+    });
+  });
+}
 function boot() {
-  const go = () => { startLight(); mountBook(); mountHeroPlate(); mountDepth(); mountCursor(); mountMagnet(); };
+  const go = () => { startLight(); mountBook(); mountHeroPlate(); mountDepth(); mountCursor(); mountMagnet(); mountCurtain(); mountLightFollow(); mountStudioTilt(); };
   if (document.readyState === "complete") go();
   else addEventListener("load", go, { once: true });
 }

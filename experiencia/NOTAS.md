@@ -97,9 +97,36 @@ Derivados en `experiencia/medios/`: AVIF, WebP y JPEG a 480, 960, 1600 y 2400 px
 
 Lighthouse 12.2.1, móvil, servidor local, 2026-11-28T15:19:23Z, benchmarkIndex 3823: rendimiento 98, accesibilidad 100, LCP 2,3 s (2253 ms), CLS ≈ 0, TBT 63 ms, FCP 1,7 s. El fotograma del usuario sigue siendo la imagen de la portada; el cuarto oscuro entra después.
 
+## Servicios
+
+La sección `#reels` es ahora el estudio: edición, creación de contenido, locución y fotografía. No hay estática de radio al entrar ni al recorrer las tarjetas. El tono de venta no usa la radio; la radio sigue en «Sobre mí» como origen. No hay demo de voz en el repositorio: la onda es visual (sin audio) y el botón pide una demo por WhatsApp. El teléfono es un mockup en perspectiva con fotogramas de sesión, sin cifras de alcance. Donde no hay tarifa publicada, el texto es «A consultar». Los precios de foto siguen siendo R$ 80 y R$ 130. Cada tarjeta inclina un poco con el cursor fino y lleva un halo; con movimiento reducido queda plana y la onda no se anima.
+
+Lighthouse 12.2.1, móvil, servidor local, 2026-11-28T15:41:02Z, benchmarkIndex 3758: rendimiento 95, accesibilidad 100, LCP 2,4 s, CLS 0, TBT 140 ms, FCP 1,8 s.
+
 ## Huecos y bio
 
-El bloque negro y la franja azul marino de la captura de reels eran reales: la sección tenía 176 px de relleno vacío del color `#0d1726` antes del bodegón, y la cabecera fija quedaba encima de ese vacío. El relleno superior de reels ahora es cero y el bodegón funde en ámbar hacia la noche, no en una barra plana. El puente de la tiñosa pasa a ocupar unos tres cuartos de la pantalla, con parallax, y el relleno de fotografía y biblioteca que lo rodeaba baja a unos 50 y 72 px.
+El bloque negro y la franja azul de aquella captura eran relleno vacío de 176 px. Ese hueco ya no está: la sección de servicios abre con el proceso de trabajo, y el bodegón del micrófono vive dentro de la tarjeta de locución. El puente de la tiñosa es alto, con parallax.
+
+## Referentes (URLs comprobadas el 28 nov 2026, HTTP 200)
+
+No se copió código ni recursos.
+
+- [Awwwards](https://www.awwwards.com/): un solo gesto memorable y el resto legible. De ahí la cortina de papel entre secciones, no un efecto en cada párrafo.
+- [FWA](https://thefwa.com/): la interacción como descubrimiento. De ahí el Konami, escribir «tiñosa» y el negativo al mantener la E.
+- [CSS Design Awards](https://www.cssdesignawards.com/): tipografía que entra con el scroll. Los títulos de sección y la bio se parten en letras, con peso variable de Fraunces, una sola vez.
+- [Bruno Simon](https://bruno-simon.com/): el secreto está en el uso, no en un botón que lo anuncie.
+- [Obys](https://obys.agency/): el índice es la navegación grande. El menú a pantalla completa sigue ese ritmo.
+- [Lusion](https://lusion.co/): el 3D explica una frase. La cortina es una hoja de papel en la cubeta, no un mundo.
+- [Arnaud Rocca](https://arnaudrocca.fr/): movimiento y lectura juntos. Con movimiento reducido no hay cortina, ni cinta, ni onda.
+- [Magnum Photos](https://www.magnumphotos.com/): la fotografía manda y el texto no compite. Las sesiones siguen siendo las fotos reales.
+- [Resn](https://www.resn.co.nz/) y [Active Theory](https://activetheory.net/): luz que responde al cursor. En tarjetas, galería y portada hay un halación suave; no se reescriben los píxeles.
+
+## Cómo encontrar lo escondido
+
+- Mantén pulsada la E: las fotos pasan a negativo y, al completar la pulsación, se abre el Estudio como antes. Con el teclado, enfoca la E y pulsa N.
+- Escribe `tinosa` o `tiñosa`, o el código Konami (arriba, arriba, abajo, abajo, izquierda, derecha, izquierda, derecha, b, a): modo cuarto oscuro rojo y la sombra del ave cruza la página. Otra vez lo apaga.
+- En el contacto, el dial MW cambia de frase. Son frases que ya están en el sitio.
+- El sonido (obturador al abrir una foto, papel al abrir el libro, un tick en el dial) solo existe si «Sonido» está encendido. Entrar en servicios no dispara audio.
 
 La foto de bio es `experiencia/bio/sombrero.webp`, sacada del archivo personal del commit `a905d2b` (pieza «Sombrero», marcada como retrato de autor, 480×720). Es la misma persona que «Perfil», «Retrato editorial» y «Retrato cálido». Se eligió por la luz, el color y la nitidez. No se recortó ni se alteró el rostro. Las fotos de sesión del sitio público son de otras personas y no se usaron como bio.
 
