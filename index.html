@@ -548,6 +548,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
   .menu-b{padding:0 12px}
 }
 </style>
+<link rel="stylesheet" href="archive.css">
 </head>
 <body>
 <header class="top" id="top">
@@ -579,7 +580,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
   <section class="hero" id="inicio">
     <p class="h-kick lbl"><span>Matanzas, Cuba</span><b>→ Boa Vista, Brasil</b></p>
     <div class="h-ph" id="hPh">
-      <div class="fr"><img src="fotograma-14a.jpg" alt="" class="on"></div>
+      <div class="fr" id="hFr"><img src="fotograma-14a.jpg" alt="" class="on" fetchpriority="high"></div>
       <a class="badge" href="#indice" aria-label="Índice">
         <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text font-size="11.5" letter-spacing="3.4" font-family="Instrument Sans, sans-serif" font-weight="500"><textPath href="#circ" id="badgeTx">FOTOS · LIBROS · REELS · </textPath></text></svg>
         <span><svg viewBox="0 0 16 16" stroke-width="1.6"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg></span>
@@ -726,8 +727,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
           <div class="segs" id="segs"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
           <div class="who"><i>E</i>castleeee_ed</div>
           <div class="side">
-            <span><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.5 3 5 6.4 5c2 0 3.3 1 4.1 2.3h1C12.3 6 13.6 5 15.6 5 19 5 21.1 8.5 19.6 11.8 17.5 16.4 12 21 12 21z"/></svg>2,4k</span>
-            <span><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/></svg>318</span>
+            <span><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.5 3 5 6.4 5c2 0 3.3 1 4.1 2.3h1C12.3 6 13.6 5 15.6 5 19 5 21.1 8.5 19.6 11.8 17.5 16.4 12 21 12 21z"/></svg></span>
+            <span><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/></svg></span>
             <span><svg viewBox="0 0 24 24"><path d="M3 11 21 3l-7 18-3-7z"/></svg></span>
           </div>
           
@@ -790,7 +791,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
 
 <div id="lb" hidden role="dialog" aria-modal="true">
   <div class="bar"><span id="lbN"></span><button id="lbX" data-t="ui.cerrar"></button></div>
-  <figure><img id="lbImg" alt=""></figure>
+  <figure><img id="lbImg" src="abertura.jpg" alt=""></figure>
   <div class="nav"><button id="lbP" aria-label="←">←</button><button id="lbNx" aria-label="→">→</button></div>
 </div>
 
@@ -1124,7 +1125,7 @@ function renderBooks(){
       ${syn?`<p class="sy">${esc(syn)}</p>`:""}
       ${okUrl(b.amazon)?ext(b.amazon,t("lib.amazon"),I.book,"btn solid"):""}</div>`;
   const st=$("#feat .stage"), b3=$("#b3");
-  if(fine&&!reduce){ st.addEventListener("pointermove",e=>{ const r=st.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; b3.style.setProperty("--ry",(-24+x*34).toFixed(1)+"deg"); b3.style.setProperty("--rx",(4-y*12).toFixed(1)+"deg"); }); st.addEventListener("pointerleave",()=>{ b3.style.removeProperty("--ry"); b3.style.removeProperty("--rx"); }); }
+  if(fine&&!reduce){ st.addEventListener("pointermove",e=>{ if(st.dataset.archiveView) return; const r=st.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; b3.style.setProperty("--ry",(-24+x*34).toFixed(1)+"deg"); b3.style.setProperty("--rx",(4-y*12).toFixed(1)+"deg"); }); st.addEventListener("pointerleave",()=>{ if(st.dataset.archiveView) return; b3.style.removeProperty("--ry"); b3.style.removeProperty("--rx"); }); }
   // tarjeta de acceso
 }
 
@@ -1146,8 +1147,9 @@ function reelStep(){
   const line=(caps[rI%caps.length]||"");
   $("#cap").innerHTML=line.split(" ").map((w,i)=>{ const hl=/^\*.*\*[.,]?$/.test(w); const clean=w.replace(/\*/g,""); return `<span class="${hl?"hl":""}" style="animation-delay:${(.25+i*.2).toFixed(2)}s">${esc(clean)}</span>`; }).join(" ");
 }
-function startReel(){ if(rTimer) return; reelStep(); rTimer=setInterval(reelStep,4200); }
+function startReel(){ if(rTimer) return; if(reduce||document.documentElement.dataset.reelPaused==="true"){ if(rI<0) reelStep(); return; } reelStep(); rTimer=setInterval(reelStep,4200); }
 function stopReel(){ clearInterval(rTimer); rTimer=null; }
+addEventListener("ehc:reel",()=>{ stopReel(); if(document.documentElement.dataset.reelPaused!=="true"){ if(reduce){reelStep(); rTimer=setInterval(reelStep,4200);}else startReel(); } });
 
 /* ───────── apoyo ───────── */
 const fmtIban=s=>String(s||"").replace(/\s+/g,"").replace(/(.{4})/g,"$1 ").trim();
@@ -1318,5 +1320,6 @@ applyText(); onScroll(); checkHash();
 setTimeout(()=>$$(".rv,.rvi").forEach(e=>{ const r=e.getBoundingClientRect(); if(r.top<innerHeight) e.classList.add("in"); }),60);
 })();
 </script>
+<script type="module" src="archive.mjs"></script>
 </body>
 </html>
