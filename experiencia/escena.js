@@ -168,8 +168,15 @@ function quad(w, h) {
   };
 }
 
-let bookDispose = () => {};
-
+let bookDispose = () => {}, bookObserver=null;
+function requestBook(){
+  bookObserver?.disconnect();bookObserver=null;bookDispose();bookDispose=()=>{};
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches||saveData)return;
+  const stage=document.querySelector("#feat .stage");if(!stage)return;
+  if(!("IntersectionObserver" in window)){mountBook();return;}
+  bookObserver=new IntersectionObserver(([entry])=>{if(!entry.isIntersecting||!stage.isConnected)return;bookObserver?.disconnect();bookObserver=null;mountBook();},{rootMargin:"240px"});
+  bookObserver.observe(stage);
+}
 function mountBook() {
   bookDispose();
   bookDispose = () => {};
@@ -205,7 +212,14 @@ function mountBook() {
   const uColor = gl.getUniformLocation(prog, "uColor");
   const uShade = gl.getUniformLocation(prog, "uShade");
   const uHas = gl.getUniformLocation(prog, "uHas");
-  const pbuf = gl.createBuffer(), ubuf = gl.createBuffer(), ibuf = gl.createBuffer();
+  const meshes=new Map();
+  const ap=gl.getAttribLocation(prog,"aPos"),au=gl.getAttribLocation(prog,"aUv");
+  function gpuMesh(geo){let m=meshes.get(geo);if(m)return m;
+    m={p:gl.createBuffer(),u:gl.createBuffer(),i:gl.createBuffer()};
+    gl.bindBuffer(gl.ARRAY_BUFFER,m.p);gl.bufferData(gl.ARRAY_BUFFER,geo.pos,gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER,m.u);gl.bufferData(gl.ARRAY_BUFFER,geo.uv,gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.i);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,geo.idx,gl.STATIC_DRAW);meshes.set(geo,m);return m;
+  }
 
   const W = 1.42, H = 2.12, D = 0.16;
   const face = quad(W, H);
@@ -252,18 +266,10 @@ function mountBook() {
     gl.uniform3f(uColor, color[0], color[1], color[2]);
     gl.uniform1f(uShade, lit(model));
     gl.uniform1f(uHas, useTex && texReady ? 1 : 0);
-    gl.bindBuffer(gl.ARRAY_BUFFER, pbuf);
-    gl.bufferData(gl.ARRAY_BUFFER, geo.pos, gl.DYNAMIC_DRAW);
-    const ap = gl.getAttribLocation(prog, "aPos");
-    gl.enableVertexAttribArray(ap);
-    gl.vertexAttribPointer(ap, 3, gl.FLOAT, false, 0, 0);
-    gl.bindBuffer(gl.ARRAY_BUFFER, ubuf);
-    gl.bufferData(gl.ARRAY_BUFFER, geo.uv, gl.DYNAMIC_DRAW);
-    const au = gl.getAttribLocation(prog, "aUv");
-    gl.enableVertexAttribArray(au);
-    gl.vertexAttribPointer(au, 2, gl.FLOAT, false, 0, 0);
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibuf);
-    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, geo.idx, gl.DYNAMIC_DRAW);
+    const m=gpuMesh(geo);
+    gl.bindBuffer(gl.ARRAY_BUFFER,m.p);gl.enableVertexAttribArray(ap);gl.vertexAttribPointer(ap,3,gl.FLOAT,false,0,0);
+    gl.bindBuffer(gl.ARRAY_BUFFER,m.u);gl.enableVertexAttribArray(au);gl.vertexAttribPointer(au,2,gl.FLOAT,false,0,0);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.i);
     gl.drawElements(gl.TRIANGLES, geo.idx.length, gl.UNSIGNED_SHORT, 0);
   }
 
@@ -277,7 +283,7 @@ function mountBook() {
 
   function frame() {
     raf = 0;
-    if (!alive || gl.isContextLost()) return;
+    if (!alive || gl.isContextLost() || document.hidden) return;
     const rect = stage.getBoundingClientRect();
     if (rect.width < 2 || rect.height < 2) return;
     const dpr = Math.min(1.5, devicePixelRatio || 1);
@@ -288,9 +294,6 @@ function mountBook() {
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     const proj = perspective(0.62, canvas.width / canvas.height, 0.1, 20);
     const view = look([0.05, 0.12, 4.15], [0, 0, 0]);
-    const spin = mul(rotY(yaw), rotX(pitch));
-    vp = mul(proj, view);
-    const model = (m) => mul(spin, m);
     if (!dragging) {
       yaw += vx;
       pitch = clamp(pitch + vy, -0.42, 0.48);
@@ -298,6 +301,7 @@ function mountBook() {
       vy *= 0.9;
       if (Math.hypot(vx, vy) < 0.0007) { vx = 0; vy = 0; }
     }
+    const spin=mul(rotY(yaw),rotX(pitch));vp=mul(proj,view);const model=m=>mul(spin,m);
     open += (target - open) * 0.1;
     if (Math.abs(target - open) < 0.003) open = target;
 
@@ -318,7 +322,7 @@ function mountBook() {
     if (Math.abs(target - open) >= 0.003 || Math.hypot(vx, vy) > 0) schedule();
   }
   function schedule() {
-    if (alive && !raf) raf = requestAnimationFrame(frame);
+    if (alive && !raf && !document.hidden) raf = requestAnimationFrame(frame);
   }
 
   const ui = document.createElement("div");
@@ -370,6 +374,7 @@ function mountBook() {
 
   const onResize = () => schedule();
   addEventListener("resize", onResize);
+  document.addEventListener("visibilitychange",onResize);
   const section = document.getElementById("biblioteca");
   const stopScene = section ? mountScene(section, (p) => {
     if (grabbed || dragging) return;
@@ -383,11 +388,12 @@ function mountBook() {
     alive = false;
     if (raf) cancelAnimationFrame(raf);
     removeEventListener("resize", onResize);
+    document.removeEventListener("visibilitychange",onResize);
     stopScene();
     ui.remove();
     if(!gl.isContextLost()){
       if(texture)gl.deleteTexture(texture);
-      [pbuf,ubuf,ibuf].forEach(b=>gl.deleteBuffer(b));
+      for(const m of meshes.values())[m.p,m.u,m.i].forEach(b=>gl.deleteBuffer(b));meshes.clear();
       gl.deleteProgram(prog);
       gl.getExtension("WEBGL_lose_context")?.loseContext();
     }
@@ -398,7 +404,8 @@ function mountBook() {
   schedule();
 }
 
-window.ehcRemountBook = mountBook;
+window.ehcRemountBook = requestBook;
+matchMedia("(prefers-reduced-motion: reduce)").addEventListener?.("change",requestBook);
 
 function plate(base, save) {
   const pic = document.createElement("picture");
@@ -634,8 +641,8 @@ function mountStudioTilt() {
   });
 }
 function boot() {
-  const go = () => { startLight(); mountBook(); mountHeroPlate(); mountDepth(); mountCursor(); mountMagnet(); mountCurtain(); mountLightFollow(); mountStudioTilt(); };
-  if (document.readyState === "complete") go();
-  else addEventListener("load", go, { once: true });
+  const go = () => { startLight(); requestBook(); mountHeroPlate(); mountDepth(); mountCursor(); mountMagnet(); mountCurtain(); mountLightFollow(); mountStudioTilt(); };
+  if (document.readyState === "loading") addEventListener("DOMContentLoaded",go,{once:true});
+  else go();
 }
 boot();
