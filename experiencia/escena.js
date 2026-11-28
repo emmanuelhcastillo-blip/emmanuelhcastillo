@@ -442,8 +442,44 @@ function mountDepth() {
   if (puente) mountScene(puente, (p) => puente.style.setProperty("--p", p.toFixed(4)));
   if (still) mountScene(still, (p) => still.style.setProperty("--p", p.toFixed(4)));
 }
+function mountCursor() {
+  if (!fine || reduce) return;
+  const c = document.getElementById("cur");
+  if (!c) return;
+  let x = 0, y = 0, tx = 0, ty = 0, id = 0;
+  const loop = () => {
+    id = 0;
+    x += (tx - x) * 0.2;
+    y += (ty - y) * 0.2;
+    c.style.setProperty("--cx", x + "px");
+    c.style.setProperty("--cy", y + "px");
+    if (Math.hypot(tx - x, ty - y) > 0.6) id = requestAnimationFrame(loop);
+  };
+  addEventListener("pointermove", (e) => {
+    tx = e.clientX; ty = e.clientY;
+    const hot = e.target.closest("a, button");
+    const pic = e.target.closest("img, .h-ph, .puente, .sobre-ph");
+    c.classList.toggle("on", !!(hot || pic));
+    if (!id) id = requestAnimationFrame(loop);
+  }, { passive: true });
+}
+function mountMagnet() {
+  if (!fine || reduce) return;
+  addEventListener("pointermove", (e) => {
+    const b = e.target.closest(".btn");
+    if (!b) return;
+    const r = b.getBoundingClientRect();
+    const x = (e.clientX - (r.left + r.width / 2)) * 0.18;
+    const y = (e.clientY - (r.top + r.height / 2)) * 0.22;
+    b.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+  }, { passive: true });
+  addEventListener("pointerout", (e) => {
+    const b = e.target.closest?.(".btn");
+    if (b && !b.contains(e.relatedTarget)) b.style.transform = "";
+  });
+}
 function boot() {
-  const go = () => { startLight(); mountBook(); mountHeroPlate(); mountDepth(); };
+  const go = () => { startLight(); mountBook(); mountHeroPlate(); mountDepth(); mountCursor(); mountMagnet(); };
   if (document.readyState === "complete") go();
   else addEventListener("load", go, { once: true });
 }

@@ -97,6 +97,12 @@ Derivados en `experiencia/medios/`: AVIF, WebP y JPEG a 480, 960, 1600 y 2400 px
 
 Lighthouse 12.2.1, móvil, servidor local, 2026-11-28T15:19:23Z, benchmarkIndex 3823: rendimiento 98, accesibilidad 100, LCP 2,3 s (2253 ms), CLS ≈ 0, TBT 63 ms, FCP 1,7 s. El fotograma del usuario sigue siendo la imagen de la portada; el cuarto oscuro entra después.
 
+## Huecos y bio
+
+El bloque negro y la franja azul marino de la captura de reels eran reales: la sección tenía 176 px de relleno vacío del color `#0d1726` antes del bodegón, y la cabecera fija quedaba encima de ese vacío. El relleno superior de reels ahora es cero y el bodegón funde en ámbar hacia la noche, no en una barra plana. El puente de la tiñosa pasa a ocupar unos tres cuartos de la pantalla, con parallax, y el relleno de fotografía y biblioteca que lo rodeaba baja a unos 50 y 72 px.
+
+La foto de bio es `experiencia/bio/sombrero.webp`, sacada del archivo personal del commit `a905d2b` (pieza «Sombrero», marcada como retrato de autor, 480×720). Es la misma persona que «Perfil», «Retrato editorial» y «Retrato cálido». Se eligió por la luz, el color y la nitidez. No se recortó ni se alteró el rostro. Las fotos de sesión del sitio público son de otras personas y no se usaron como bio.
+
 ## Audio, fichas y tokens
 
 - `experiencia/audio/cuarto-oscuro-ambiente.webm` y `.mp3`: ambiente sintetizado, 22 s, sin licencias de terceros. El botón «Sonido» nace apagado (`aria-pressed=false`). El archivo no se pide hasta activarlo. Con ahorro de datos el botón queda desactivado y no hay petición.

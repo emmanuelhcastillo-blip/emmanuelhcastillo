@@ -565,6 +565,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
   </div>
 </header>
 <span class="prog" id="prog"></span>
+<p class="chap" id="chap" aria-hidden="true"></p>
 
 <nav id="menu" aria-hidden="true">
   <button class="x" id="menuX" data-t="ui.cerrar"></button>
@@ -574,6 +575,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
     <li><a href="#reels" data-t="nav.reels"></a></li>
     <li><a href="#apoyo" data-t="nav.apoyo"></a></li>
     <li><a href="#tienda" data-t="nav.tienda"></a></li>
+    <li><a href="#sobre" data-t="nav.sobre"></a></li>
     <li><a href="#contacto" data-t="nav.contacto"></a></li>
   </ol>
   <p class="m-foot"><a href="simple.html" data-t="ui.simple" style="color:var(--copper2)"></a><br>Emmanuel H. Castillo · Boa Vista, Roraima</p>
@@ -595,6 +597,13 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
     <div class="h-foot"><p data-t="hero.intro"></p><a class="easy" href="simple.html"><span data-t="ui.simple"></span> →</a></div>
   </section>
 
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Matanzas</span><span>Boa Vista</span><span>Retratos de cine</span><span>R$ 80</span><span>A la sombra de una tiñosa</span><span>Radio</span>
+      <span>Matanzas</span><span>Boa Vista</span><span>Retratos de cine</span><span>R$ 80</span><span>A la sombra de una tiñosa</span><span>Radio</span>
+    </div>
+  </div>
+
   <!-- ÍNDICE (el «linktree») -->
   <nav class="idx" id="indice" aria-label="Índice">
     <div class="wrap">
@@ -605,7 +614,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
         <li class="rv"><a href="#reels"><i>03</i><b data-t="nav.reels"></b><span data-t="idx.reels"></span></a></li>
         <li class="rv"><a href="#apoyo"><i>04</i><b data-t="nav.apoyo"></b><span data-t="idx.apoyo"></span></a></li>
         <li class="rv"><a href="#tienda"><i>05</i><b data-t="nav.tienda"></b><span class="chip" id="cTiendaChip"><i></i><span data-t="tienda.espera"></span></span></a></li>
-        <li class="rv"><a href="#contacto"><i>06</i><b data-t="nav.contacto"></b><span data-t="idx.contacto"></span></a></li>
+        <li class="rv"><a href="#sobre"><i>06</i><b data-t="nav.sobre"></b><span data-t="idx.sobre"></span></a></li>
+        <li class="rv"><a href="#contacto"><i>07</i><b data-t="nav.contacto"></b><span data-t="idx.contacto"></span></a></li>
       </ol>
     </div>
   </nav>
@@ -794,6 +804,23 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
     </div>
   </section>
 
+  <section class="sec sobre" id="sobre">
+    <div class="wrap sobre-grid">
+      <figure class="sobre-ph rvi">
+        <img src="experiencia/bio/sombrero.webp" width="480" height="720" alt="Emmanuel H. Castillo" decoding="async" loading="lazy">
+      </figure>
+      <div class="rv">
+        <p class="lbl" style="color:var(--stone)"><span class="num">06</span> &nbsp;<span data-t="nav.sobre"></span></p>
+        <h2><span data-t="sobre.h1"></span> <em data-t="sobre.h2"></em></h2>
+        <p class="lede" data-t="hero.intro"></p>
+        <p data-t="pf.6q"></p>
+        <p class="pull" data-t="pf.6e"></p>
+        <p data-t="pf.6s"></p>
+        <p class="sig"><b>Emmanuel H. Castillo</b><span data-t="pf.6r"></span></p>
+      </div>
+    </div>
+  </section>
+
   <!-- CONTACTO -->
   <section class="sec contacto" id="contacto">
     <div class="wrap">
@@ -802,7 +829,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
         <p class="rv" data-t="contacto.text"></p>
         <ul class="chan rv" id="chan"></ul>
       </div>
-      <footer><span>© <span id="yr"></span> Emmanuel H. Castillo</span><span><span data-t="pie"></span> · <a href="laboratorio/index.html">Tres direcciones</a></span></footer>
+      <div class="foot-cta rv" id="footCta"></div>
+      <footer><span>© <span id="yr"></span> Emmanuel H. Castillo</span><span><span data-t="pie"></span> · <a href="laboratorio/index.html">Tres direcciones</a> · <a href="simple.html" data-t="ui.simple"></a></span></footer>
     </div>
   </section>
 </main>
@@ -853,7 +881,7 @@ const fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
 /* ───────── textos ───────── */
 const T={
 es:{
-"ui.simple":"Versión sencilla","ui.skip":"Saltar al índice","ui.sonido":"Sonido",
+"ui.simple":"Versión sencilla","ui.skip":"Saltar al índice","ui.sonido":"Sonido","nav.sobre":"Sobre mí","idx.sobre":"Matanzas, radio, Boa Vista","sobre.h1":"Desde Matanzas","sobre.h2":"hasta Boa Vista",
 "idx.contacto":"WhatsApp · Instagram · LinkedIn",
 "idx.apoyo":"PIX · USD",
 "idx.reels":"Edición por encargo",
@@ -928,7 +956,7 @@ es:{
 "pie":"Boa Vista, Roraima · Hecho a mano"
 },
 pt:{
-"ui.simple":"Versão simples","ui.skip":"Saltar para o índice","ui.sonido":"Som",
+"ui.simple":"Versão simples","ui.skip":"Saltar para o índice","ui.sonido":"Som","nav.sobre":"Sobre mim","idx.sobre":"Matanzas, rádio, Boa Vista","sobre.h1":"De Matanzas","sobre.h2":"a Boa Vista",
 "idx.contacto":"WhatsApp · Instagram · LinkedIn",
 "idx.apoyo":"PIX · USD",
 "idx.reels":"Edição sob encomenda",
@@ -1003,7 +1031,7 @@ pt:{
 "pie":"Boa Vista, Roraima · Feito à mão"
 },
 en:{
-"ui.simple":"Simple version","ui.skip":"Skip to contents","ui.sonido":"Sound",
+"ui.simple":"Simple version","ui.skip":"Skip to contents","ui.sonido":"Sound","nav.sobre":"About","idx.sobre":"Matanzas, radio, Boa Vista","sobre.h1":"From Matanzas","sobre.h2":"to Boa Vista",
 "idx.contacto":"WhatsApp · Instagram · LinkedIn",
 "idx.apoyo":"PIX · USD",
 "idx.reels":"Editing on commission",
@@ -1227,6 +1255,8 @@ function renderContact(){
   if(ig) items.push([ig,I.ig,t("ch.ig"),handle]);
   if(li) items.push([li,I.li,t("ch.li"),t("ch.liS")]);
   $("#chan").innerHTML=items.map(x=>`<li><a href="${esc(x[0])}" target="_blank" rel="noopener">${x[1]}<span><b>${esc(x[2])}</b><small>${esc(x[3])}</small></span><svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></li>`).join("");
+  const fc=$("#footCta");
+  if(fc) fc.innerHTML=waNum().length>=10?ext(waHref(t("foto.wamsg")),t("foto.reservar"),I.wa,"btn solid"):"";
 }
 
 function renderAll(){ renderGal(); renderBooking(); renderBooks(); renderSvc(); renderSupport(); renderShop(); renderContact(); observe(); }
@@ -1301,11 +1331,12 @@ if(fine&&!reduce){ const c=$("#cur"); document.addEventListener("pointermove",e=
 
 /* cabecera y barra de progreso */
 let lastY=scrollY;
-const CAPS=["fotografia","biblioteca","reels","apoyo","tienda","contacto"];
+const CAPS=["fotografia","biblioteca","reels","apoyo","tienda","sobre","contacto"];
 function markSection(){
   let current=CAPS[0]; const line=innerHeight*0.36;
   for(const id of CAPS){ const el=document.getElementById(id); if(el&&el.getBoundingClientRect().top<=line) current=id; }
   $$("#indice a, #menu a").forEach(a=>{ if(a.getAttribute("href")==="#"+current) a.setAttribute("aria-current","true"); else a.removeAttribute("aria-current"); });
+  const chap=$("#chap"); if(chap) chap.textContent=String(CAPS.indexOf(current)+1).padStart(2,"0")+" / "+String(CAPS.length).padStart(2,"0");
 }
 const onScroll=()=>{ const y=scrollY, top=$("#top"); top.classList.toggle("solid",y>40); top.classList.toggle("hide",y>lastY&&y>500&&!menu.classList.contains("open")&&!top.contains(document.activeElement)); lastY=y; const max=document.documentElement.scrollHeight-innerHeight; $("#prog").style.setProperty("--p",max>0?(y/max).toFixed(4):0); markSection(); };
 addEventListener("scroll",onScroll,{passive:true});
