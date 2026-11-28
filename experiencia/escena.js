@@ -1,3 +1,4 @@
+import { mountScene as factoryMountScene } from "./factory-motion.mjs";
 /* Escena original de Emmanuel H. Castillo.
    Luz: shader sobre la fotografía real (los píxeles de la foto no se reescriben).
    Libro: geometría WebGL (tapas, lomo, pliegos), no un vídeo ni CSS 3D.
@@ -12,30 +13,7 @@ const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const sceneProgress = (top, height, viewport) => clamp(-top / Math.max(1, height - viewport));
 
-function mountScene(el, onProgress) {
-  let id = 0, active = true, visible = true;
-  const draw = () => {
-    id = 0;
-    if (!active || !visible) return;
-    const r = el.getBoundingClientRect();
-    onProgress(reduce ? 0.45 : sceneProgress(r.top, r.height, innerHeight));
-  };
-  const schedule = () => { if (active && visible && !id) id = requestAnimationFrame(draw); };
-  const observer = "IntersectionObserver" in window
-    ? new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) schedule(); }, { rootMargin: "120px" })
-    : null;
-  observer?.observe(el);
-  addEventListener("scroll", schedule, { passive: true });
-  addEventListener("resize", schedule, { passive: true });
-  draw();
-  return () => {
-    active = false;
-    if (id) cancelAnimationFrame(id);
-    observer?.disconnect();
-    removeEventListener("scroll", schedule);
-    removeEventListener("resize", schedule);
-  };
-}
+function mountScene(el, onProgress) { return factoryMountScene(el,{onProgress,staticProgress:0.45}); }
 
 /* ───────── luz sobre el fotograma real ───────── */
 function startLight() {
