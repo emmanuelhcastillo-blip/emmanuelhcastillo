@@ -2,7 +2,7 @@
 const fs=require('node:fs');const path=require('node:path');
 function regression(html,scene){
  const results=[];const check=(name,cond)=>{if(!cond)throw Error(name);results.push(name);};
- const script=html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];new Function(script);new Function(scene);check("Both scripts parse",true);
+ const script=html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];new Function(script);new Function(scene.replace(/^import .*;\n/m,''));check("Both scripts parse",true);
  const start=script.indexOf('const motionQuery=matchMedia('),end=script.indexOf('/* ───────── apoyo',start);check("Sequence module found",start>=0&&end>start);
  function item(active=false){return {hidden:false,textContent:"",attrs:{},listeners:{},setAttribute(k,v){this.attrs[k]=v},addEventListener(k,v){this.listeners[k]=v},classList:{has:active,contains(){return this.has},toggle(k,v){this.has=v}}};}
  const buttons=[item(),item()],reels=[item(true),item(),item()],hero=[item(true),item()],timers=new Map();let id=0;const doc={hidden:false,documentElement:{classList:{toggle(){}}},addEventListener(){}},mq={matches:false,addEventListener(){}};
