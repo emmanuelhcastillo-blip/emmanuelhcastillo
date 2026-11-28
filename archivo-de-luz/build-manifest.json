@@ -1,5 +1,5 @@
 {
-  "source_commit": "47b38263b63779698efd5305285bc0219e0bc33a",
+  "source_commit": "700eba539800bbf961d0b8d0da0a2fad608316b3",
   "files": [
     {
       "path": "a-la-sombra-de-una-tinosa.jpg",
@@ -28,8 +28,8 @@
     },
     {
       "path": "experiencia/archivo.js",
-      "bytes": 7781,
-      "sha256": "bf4001ff252d51c24e6d8312c221175fa720bdf85eb5806b95b4f8f7fba82ff4"
+      "bytes": 6054,
+      "sha256": "e09657aa3766b5edaeb41acedfd1a93eb8b5b39bfd65ce28a05e03f34a777e68"
     },
     {
       "path": "experiencia/audio/cuarto-oscuro-ambiente.mp3",
@@ -40,11 +40,6 @@
       "path": "experiencia/audio/cuarto-oscuro-ambiente.webm",
       "bytes": 137046,
       "sha256": "26f6c5b4ac71f698371f7c68d0e58cd2cc6cc6f329048e94c249171592c28697"
-    },
-    {
-      "path": "experiencia/bio/sombrero.webp",
-      "bytes": 21688,
-      "sha256": "6de1ac3767e3dd808770414897f9277aea6d81b1c4c398cb715b5b3b259ea18b"
     },
     {
       "path": "experiencia/escena.js",
@@ -427,9 +422,29 @@
       "sha256": "c93e0dae10ed37c726a07505124844a7b222f01d997168276d2c16f5b2f07350"
     },
     {
+      "path": "experiencia/reel/poster.jpg",
+      "bytes": 77925,
+      "sha256": "648c76d5093f678a810da8d0c1313ff212d2d6e755f95b5b2a081c4c6acc3c8f"
+    },
+    {
+      "path": "experiencia/reel/um-segundo-de-luz.mp4",
+      "bytes": 1057269,
+      "sha256": "596d003c0ecae70946b9ccdb23a023130f0ea9eb300cd00eaf5be5357fab1e6d"
+    },
+    {
+      "path": "experiencia/reel/um-segundo-de-luz.webm",
+      "bytes": 537911,
+      "sha256": "e7dc861c1b9b575e69364826abfcb40d8d21ace3453d3346d348336aea76f73d"
+    },
+    {
+      "path": "experiencia/reel.js",
+      "bytes": 2020,
+      "sha256": "5e3735981b0d50d425862b9fcbda5c1a258d52f8783dc6ec60f06a5ea224d2c9"
+    },
+    {
       "path": "experiencia/refinamiento.css",
-      "bytes": 4493,
-      "sha256": "33a6de215fb8494f7112cd694d199f764e39b4753528af6510f495bb012fc4b3"
+      "bytes": 6825,
+      "sha256": "64aac1b1b57bde5a2fc26aeb05aa39af3ef4eeedf4853e4cf02bc329e9df90e3"
     },
     {
       "path": "experiencia/tokens.json",
@@ -458,8 +473,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 130647,
-      "sha256": "24d1c9aad00e96d77f26c907a723c72e81fa56139e744bca975bf828b0637ad6"
+      "bytes": 130532,
+      "sha256": "748fb22f1acb2701d5ddab6a2dd1365e32e3243eb14400584a9e12defeea9117"
     },
     {
       "path": "laboratorio/fichas/ficha-a-luz-de-cuarto-oscuro.webp",
@@ -524,5 +539,5 @@
   ],
   "original_photo_bytes": 2161095,
   "optimized_photos": 12,
-  "total_bytes": 8096218
+  "total_bytes": 9750145
 }

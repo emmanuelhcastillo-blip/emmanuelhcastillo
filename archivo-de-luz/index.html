@@ -773,8 +773,7 @@ html.sequences-paused .marquee-track,html.sequences-paused .onda i{animation-pla
           <p class="precio" data-t="sv.price"></p>
           <div id="waEdit"></div>
         </div>
-        <div class="svc-vis">
-        </div>
+
       </article>
 
       <article class="svc-panel" id="svc-content">
@@ -783,16 +782,12 @@ html.sequences-paused .marquee-track,html.sequences-paused .onda i{animation-pla
           <h3 data-t="sv.content"></h3>
           <p data-t="sv.contentp"></p><p class="service-detail" data-refine="phone"></p>
           <p class="precio" data-t="sv.price"></p>
-          <div id="waContent"></div><button type="button" class="sequence-toggle" aria-pressed="false" hidden></button>
+          <div id="waContent"></div><a class="reel-social" id="realReels" target="_blank" rel="noopener noreferrer" data-refine="realReels" hidden></a>
         </div>
-        <div class="phone rvi" aria-hidden="true">
-          <div class="scr" id="reelFrames">
-            <img class="reel-frame on" data-src="fotograma-15.jpg" alt="">
-            <img class="reel-frame" data-src="moda.jpg" alt="">
-            <img class="reel-frame" data-src="editorial.jpg" alt="">
-          </div>
-          <div class="who"><i>E</i><span id="phoneHandle"></span></div>
-        </div>
+        <figure class="reel-demo rvi">
+          <div class="phone" id="reelPhone"><div class="scr"><video id="reelFilm" muted playsinline loop preload="none" poster="experiencia/reel/poster.jpg" data-refine-aria="filmAlt"><source src="experiencia/reel/um-segundo-de-luz.webm" type="video/webm"><source src="experiencia/reel/um-segundo-de-luz.mp4" type="video/mp4"></video></div></div>
+          <figcaption><span data-refine="filmTitle"></span><button id="reelPlay" type="button" class="btn ghost" aria-controls="reelFilm" data-refine="filmPlay"></button><span id="reelStatus" role="status" class="sr"></span></figcaption>
+        </figure>
       </article>
 
       <article class="svc-panel" id="svc-voz">
@@ -818,9 +813,7 @@ html.sequences-paused .marquee-track,html.sequences-paused .onda i{animation-pla
           <p><a href="#fotografia" data-t="nav.foto"></a></p>
           <div id="waFoto"></div>
         </div>
-        <figure class="svc-still rvi">
-          <img data-src="editorial.jpg" alt="" width="941" height="1400" decoding="async">
-        </figure>
+
       </article>
     </div>
   </section>
@@ -864,9 +857,7 @@ html.sequences-paused .marquee-track,html.sequences-paused .onda i{animation-pla
 
   <section class="sec sobre" id="sobre">
     <div class="wrap sobre-grid">
-      <figure class="sobre-ph rvi">
-        <img src="experiencia/bio/sombrero.webp" width="480" height="720" alt="Emmanuel H. Castillo" decoding="async" loading="lazy">
-      </figure>
+      <div class="bio-monogram rvi" aria-hidden="true"><span class="bio-coords">MATANZAS / BOA VISTA</span><b>E<span>H</span>C</b><span class="bio-coords">IMAGEN / PALABRA / VOZ</span></div>
       <div class="rv">
         <p class="lbl" style="color:var(--stone)"><span class="num">06</span> &nbsp;<span data-t="nav.sobre"></span></p>
         <h2><span data-t="sobre.h1"></span> <em data-t="sobre.h2"></em></h2>
@@ -967,8 +958,8 @@ es:{
 "sv.p3":"Edición","sv.p3t":"Corte, color, texto y ritmo.",
 "sv.p4":"Entrega","sv.p4t":"Archivos listos para publicar.",
 "sv.edit":"Edición de vídeo","sv.editp":"Cortes, color y ritmo para Reels, TikTok y Shorts.","sv.price":"A consultar","sv.grade":"Antes y después del color, sobre una foto de sesión.",
-"sv.content":"Creación de contenido","sv.contentp":"Piezas pensadas para publicarse, con fotogramas de mis sesiones. Sin cifras de alcance: no las publico.",
-"sv.voz":"Locución","sv.vozp":"Voz para piezas y campañas. No hay una demo grabada en el sitio.","sv.demo":"Pide una demo",
+"sv.content":"Creación de contenido","sv.contentp":"Piezas verticales con concepto, guion y ritmo visual.",
+"sv.voz":"Locución","sv.vozp":"Voz para narraciones, piezas audiovisuales y campañas.","sv.demo":"Pide una demo",
 "sv.foto":"Fotografía","sv.fotop":"Sesiones al aire libre en Boa Vista. Los precios de abajo son los de la web.",
 "sv.mEdit":"Hola Emmanuel, vi tu web y quiero un presupuesto de edición para mi proyecto.","sv.bEdit":"Pedir edición",
 "sv.mContent":"Hola Emmanuel, vi tu web y quiero creación de contenido para mi proyecto.","sv.bContent":"Pedir contenido",
@@ -1054,8 +1045,8 @@ pt:{
 "sv.p3":"Edição","sv.p3t":"Corte, cor, texto e ritmo.",
 "sv.p4":"Entrega","sv.p4t":"Arquivos prontos para publicar.",
 "sv.edit":"Edição de vídeo","sv.editp":"Cortes, cor e ritmo para Reels, TikTok e Shorts.","sv.price":"Sob consulta","sv.grade":"Antes e depois da cor, numa foto de ensaio.",
-"sv.content":"Criação de conteúdo","sv.contentp":"Peças pensadas para publicar, com fotogramas dos meus ensaios. Sem números de alcance: eu não publico isso.",
-"sv.voz":"Locução","sv.vozp":"Voz para peças e campanhas. Não há uma demo gravada no site.","sv.demo":"Pedir uma demo",
+"sv.content":"Criação de conteúdo","sv.contentp":"Peças verticais com conceito, roteiro e ritmo visual.",
+"sv.voz":"Locução","sv.vozp":"Voz para narrações, peças audiovisuais e campanhas.","sv.demo":"Pedir uma demo",
 "sv.foto":"Fotografia","sv.fotop":"Ensaios ao ar livre em Boa Vista. Os preços abaixo são os do site.",
 "sv.mEdit":"Oi, Emmanuel! Quero um orçamento de edição.","sv.bEdit":"Pedir edição",
 "sv.mContent":"Oi, Emmanuel! Quero conteúdo para redes.","sv.bContent":"Pedir conteúdo",
@@ -1141,8 +1132,8 @@ en:{
 "sv.p3":"Edit","sv.p3t":"Cut, color, type and rhythm.",
 "sv.p4":"Delivery","sv.p4t":"Files ready to publish.",
 "sv.edit":"Video editing","sv.editp":"Cuts, color and pacing for Reels, TikTok and Shorts.","sv.price":"On request","sv.grade":"Before and after color, on a session photo.",
-"sv.content":"Content creation","sv.contentp":"Pieces made to be posted, using stills from my sessions. No reach numbers: I don't publish those.",
-"sv.voz":"Voice-over","sv.vozp":"Voice for pieces and campaigns. There is no recorded demo on the site.","sv.demo":"Ask for a demo",
+"sv.content":"Content creation","sv.contentp":"Vertical pieces with a concept, script and visual rhythm.",
+"sv.voz":"Voice-over","sv.vozp":"Voice for narration, audiovisual pieces and campaigns.","sv.demo":"Ask for a demo",
 "sv.foto":"Photography","sv.fotop":"Outdoor sessions in Boa Vista. The prices below are the ones on the site.",
 "sv.mEdit":"Hi Emmanuel! I'd like a quote for editing.","sv.bEdit":"Ask for an edit",
 "sv.mContent":"Hi Emmanuel! I'd like content for social.","sv.bContent":"Ask for content",
@@ -1264,33 +1255,23 @@ function renderBooks(){
 }
 
 /* ───────── reels ───────── */
-let openSvc=1;
 function renderSvc(){
   const n=waNum();
   const serviceMessages={es:["Hola Emmanuel, vi tu web y quiero un presupuesto de edición para mi proyecto.","Hola Emmanuel, vi tu web y quiero creación de contenido para mi proyecto.","Hola Emmanuel, vi tu web y quiero una demo de locución para mi proyecto.","Hola Emmanuel, vi tu web y quiero reservar una sesión de fotografía."],pt:["Olá, Emmanuel! Vi seu site e gostaria de um orçamento de edição para meu projeto.","Olá, Emmanuel! Vi seu site e gostaria de conversar sobre criação de conteúdo.","Olá, Emmanuel! Vi seu site e gostaria de solicitar uma demonstração de locução.","Olá, Emmanuel! Vi seu site e gostaria de agendar uma sessão fotográfica."],en:["Hi Emmanuel, I saw your website and would like a quote for video editing.","Hi Emmanuel, I saw your website and would like to discuss content creation.","Hi Emmanuel, I saw your website and would like to request a voice-over demo.","Hi Emmanuel, I saw your website and would like to book a photo session."]};
   const M=serviceMessages[lang]||serviceMessages.es;
   const put=(id,msg,label)=>{ const el=$("#"+id); if(el) el.innerHTML=n.length>=10?ext(`https://wa.me/${n}?text=${encodeURIComponent(msg)}`,t(label),I.wa,"btn solid"):""; };
   put("waEdit",M[0],"sv.bEdit"); put("waContent",M[1],"sv.bContent"); put("waVoz",M[2],"sv.bVoz"); put("waFoto",M[3],"sv.bFoto");
-  const g=$("#grade");
-  if(g && !g.dataset.bound){
-    g.dataset.bound="1";
-    const paint=()=>{ const img=document.querySelector(".graded"); if(img) img.style.clipPath=`inset(0 ${100-(+g.value)}% 0 0)`; };
-    g.addEventListener("input", paint); paint();
-  }
   document.querySelectorAll("[data-t-aria]").forEach(el=>el.setAttribute("aria-label", t(el.dataset.tAria)));
 }
 const motionQuery=matchMedia("(prefers-reduced-motion: reduce)");
-let userPaused=false, heroVisible=false, reelVisible=false, frameTimer=null, heroTimer=null;
-const seqLabels={es:["Pausar secuencias","Reanudar secuencias"],pt:["Pausar sequências","Retomar sequências"],en:["Pause sequences","Resume sequences"]};
+let userPaused=false;
+const seqLabels={es:["Pausar movimiento","Reanudar movimiento"],pt:["Pausar movimento","Retomar movimento"],en:["Pause motion","Resume motion"]};
 function canAnimate(){return !motionQuery.matches&&!userPaused&&!document.hidden;}
-function stepFrames(selector){const frames=$$(selector);if(frames.length<2)return;const i=frames.findIndex(el=>el.classList.contains("on"));frames.forEach((el,j)=>el.classList.toggle("on",j===(i+1)%frames.length));}
 function syncSequences(){
- const active=canAnimate();
- if(active&&reelVisible&&$$(".reel-frame").length>1){if(frameTimer===null)frameTimer=setInterval(()=>stepFrames(".reel-frame"),3200);}else{clearInterval(frameTimer);frameTimer=null;}
- if(active&&heroVisible&&$$("#hFr img").length>1){if(heroTimer===null)heroTimer=setInterval(()=>stepFrames("#hFr img"),4800);}else{clearInterval(heroTimer);heroTimer=null;}
- document.documentElement.classList.toggle("sequences-paused",userPaused||motionQuery.matches||document.hidden);
+ document.documentElement.classList.toggle("sequences-paused",!canAnimate());
  const labels=seqLabels[lang]||seqLabels.es;
  $$(".sequence-toggle").forEach(b=>{b.hidden=motionQuery.matches;b.textContent=labels[userPaused?1:0];b.setAttribute("aria-pressed",String(userPaused));});
+ window.ehcReelSync?.();
 }
 $$(".sequence-toggle").forEach(b=>b.addEventListener("click",()=>{userPaused=!userPaused;syncSequences();}));
 document.addEventListener("visibilitychange",syncSequences);
@@ -1345,6 +1326,8 @@ pt:{role:"Fotógrafo · escritor · realizador audiovisual",intro:"Um olhar entr
 en:{role:"Photographer · writer · audiovisual creator",intro:"A perspective between image, word and voice. Based in Boa Vista, Brazil.",explore:"Explore the work",hire:"Work with me",bio1:"Radio, writing and the camera are different ways of approaching the same question: how we see the world and how we tell its stories.",bio2:"My work began in Matanzas and continues in Boa Vista. I combine portraiture, audiovisual production and writing with a narrative sensibility.",photo:"See packages and details in the photography section.",voice:"Voice samples available on request.",phone:"Photographic presentation sequence. Not a video sample.",dial:"Phrase dial · tap to tune",index:"Explore the index",contact:"Chat on WhatsApp",message:"Hi, I saw your portfolio and would like to discuss a project.",support:"If you would like to support my work, contact me for a secure payment method or buy my book.",supportMessage:"Hi, I would like to support your work. What payment method do you recommend?"}};
 const extraR={"es":{"bookingNote":"Confirma disponibilidad, entrega y condiciones antes de reservar. Descuento de primera sesión según la oferta indicada.","packageMessage":"Hola, vi tu portafolio y quiero consultar disponibilidad para el paquete","packageAction":"Consultar este paquete","briefKicker":"Correspondencia / nuevos proyectos","briefTitle":"Cuéntame qué quieres crear.","briefHint":"Selecciona un servicio y describe tu idea. Prepararé el mensaje para que lo revises en WhatsApp.","briefKind":"Tipo de proyecto","briefText":"Tu idea (opcional)","kindPhoto":"Fotografía","kindEdit":"Edición de vídeo","kindContent":"Creación de contenido","kindVoice":"Locución","kindOther":"Otra colaboración","briefPrivacy":"El texto permanece en tu navegador hasta que decidas abrir WhatsApp.","briefLead":"Hola, vi tu portafolio y quiero conversar sobre:","audioError":"No se pudo reproducir el ambiente."},"pt":{"bookingNote":"Confirme disponibilidade, entrega e condições antes de agendar. Desconto do primeiro ensaio conforme a oferta indicada.","packageMessage":"Olá! Vi seu portfólio e gostaria de consultar a disponibilidade do pacote","packageAction":"Consultar este pacote","briefKicker":"Correspondência / novos projetos","briefTitle":"Me conte o que você quer criar.","briefHint":"Escolha um serviço e descreva sua ideia. A mensagem ficará pronta para você revisar no WhatsApp.","briefKind":"Tipo de projeto","briefText":"Sua ideia (opcional)","kindPhoto":"Fotografia","kindEdit":"Edição de vídeo","kindContent":"Criação de conteúdo","kindVoice":"Locução","kindOther":"Outra colaboração","briefPrivacy":"O texto fica no seu navegador até você decidir abrir o WhatsApp.","briefLead":"Olá! Vi seu portfólio e gostaria de conversar sobre:","audioError":"Não foi possível reproduzir o ambiente."},"en":{"bookingNote":"Confirm availability, delivery and terms before booking. First-session discount as shown in the offer.","packageMessage":"Hi, I saw your portfolio and would like to check availability for the package","packageAction":"Ask about this package","briefKicker":"Correspondence / new projects","briefTitle":"Tell me what you want to create.","briefHint":"Choose a service and describe your idea. The message will be ready for you to review on WhatsApp.","briefKind":"Project type","briefText":"Your idea (optional)","kindPhoto":"Photography","kindEdit":"Video editing","kindContent":"Content creation","kindVoice":"Voice-over","kindOther":"Other collaboration","briefPrivacy":"Your text stays in your browser until you decide to open WhatsApp.","briefLead":"Hi, I saw your portfolio and would like to discuss:","audioError":"Ambient sound could not be played."}};
 Object.keys(extraR).forEach(k=>Object.assign(R[k],extraR[k]));
+const reelCopy={"es":{"phone":"Una pieza breve de animación creada para esta web, fotograma a fotograma.","realReels":"Ver mi contenido en Instagram","filmTitle":"Un segundo de luz / stop motion · 8 s","filmPlay":"Reproducir","filmPause":"Pausar","filmAlt":"Animación de papel recortado: una apertura de cámara se transforma en una figura de ave y una estrella.","filmError":"No se pudo reproducir la película."},"pt":{"phone":"Uma peça curta de animação criada para este site, quadro a quadro.","realReels":"Ver meu conteúdo no Instagram","filmTitle":"Um segundo de luz / stop motion · 8 s","filmPlay":"Reproduzir","filmPause":"Pausar","filmAlt":"Animação de recortes de papel: uma abertura de câmera se transforma em um pássaro e uma estrela.","filmError":"Não foi possível reproduzir o filme."},"en":{"phone":"A short frame-by-frame animation created for this website.","realReels":"See my content on Instagram","filmTitle":"One second of light / stop motion · 8 s","filmPlay":"Play","filmPause":"Pause","filmAlt":"Paper-cut animation: a camera aperture transforms into a bird and a star.","filmError":"The film could not be played."}};
+Object.keys(reelCopy).forEach(k=>Object.assign(R[k],reelCopy[k]));
 function renderContact(){
   const E=D.enlaces, ig=okUrl(E.instagram)?E.instagram:"", li=okUrl(E.linkedin)?E.linkedin:"";
   const handle=ig?"@"+ig.replace(/\/+$/,"").split("/").pop():"";
@@ -1356,7 +1339,7 @@ function renderContact(){
   const fc=$("#footCta");
   if(fc) fc.innerHTML=waNum().length>=10?ext(waHref(R[lang].message),R[lang].contact,I.wa,"btn solid"):"";
   const kind=$("#briefKind"),details=$("#briefText");const update=()=>{const link=fc?.querySelector("a");if(!link)return;const k=kind?.selectedOptions[0]?.textContent||"";link.href=waHref(R[lang].briefLead+" "+k+(details?.value.trim()?"\n"+details.value.trim():""));};if(kind&&details){kind.onchange=update;details.oninput=update;update();}
-  const ph=$("#phoneHandle");if(ph)ph.textContent=handle;
+  const social=$("#realReels");if(social){social.hidden=!ig;if(ig)social.href=ig;}window.ehcReelLabel?.();
 }
 
 function renderAll(){ renderGal(); renderBooking(); renderBooks(); renderSvc(); renderSupport(); renderShop(); renderContact(); observe(); }
@@ -1422,8 +1405,6 @@ function observe(){
   if(!io) io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.target.isConnected){io.unobserve(e.target);return;} if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }),{rootMargin:"0px 0px -8% 0px",threshold:.08});
   els.forEach(e=>io.observe(e));
 }
-if("IntersectionObserver" in window){const seqIO=new IntersectionObserver(es=>{for(const e of es){if(e.target.classList.contains("hero"))heroVisible=e.isIntersecting;else reelVisible=e.isIntersecting;}syncSequences();},{threshold:0});if($(".hero"))seqIO.observe($(".hero"));if($(".phone"))seqIO.observe($(".phone"));}else{heroVisible=reelVisible=true;}syncSequences();
-
 /* ───────── portada ───────── */
 /* Hero slideshow is governed by syncSequences, including page visibility. */
 if(fine&&!reduce){ const h=$("#hPh"); addEventListener("pointermove",e=>{ if(scrollY>innerHeight) return; const x=e.clientX/innerWidth-.5, y=e.clientY/innerHeight-.5; h.style.setProperty("--mx",(x*-14).toFixed(1)+"px"); h.style.setProperty("--my",(y*-14).toFixed(1)+"px"); },{passive:true}); }
@@ -1496,5 +1477,6 @@ setTimeout(()=>$$(".rv,.rvi").forEach(e=>{ const r=e.getBoundingClientRect(); if
 </script>
 <script type="module" src="experiencia/escena.js"></script>
 <script defer src="experiencia/archivo.js"></script>
+<script defer src="experiencia/reel.js"></script>
 </body>
 </html>
