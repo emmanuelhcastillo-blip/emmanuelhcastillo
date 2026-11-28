@@ -549,6 +549,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
 }
 </style>
 <link rel="stylesheet" href="immersive.css">
+<link rel="stylesheet" href="cinema.css">
 </head>
 <body>
 <header class="top" id="top">
@@ -566,9 +567,9 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
   <button class="x" id="menuX" data-t="ui.cerrar"></button>
   <ol>
     <li><a href="#fotografia" data-t="nav.foto"></a></li>
-    <li><a href="#biblioteca" data-t="nav.libros"></a></li>
+    <li><a href="#archivo-personal" data-t="cin.archiveH1">Archivo</a></li><li><a href="#biblioteca" data-t="nav.libros"></a></li>
     <li><a href="#reels" data-t="nav.reels"></a></li>
-    <li><a href="#apoyo" data-t="nav.apoyo"></a></li>
+    <li><a href="#colaboraciones" data-t="cin.commercialLabel">Colaboraciones</a></li><li><a href="#apoyo" data-t="nav.apoyo"></a></li>
     <li><a href="#tienda" data-t="nav.tienda"></a></li>
     <li><a href="#contacto" data-t="nav.contacto"></a></li>
   </ol>
@@ -576,6 +577,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
 </nav>
 
 <main>
+<section id="cine" class="cin-entry" aria-labelledby="cin-heading"><div class="cin-edge"><span>01 · EHC / 35 MM</span><a href="#inicio" data-t="cin.skip">Ir directamente a la obra</a></div><div class="cin-screen"><div class="cin-camera"><img class="cin-poster" src="assets/immersive/camera-poster.webp" alt="" width="640" height="360"><video id="cin-intro" muted playsinline preload="none" aria-hidden="true" data-src="assets/immersive/camera-film.webm"></video><div class="cin-iris" aria-hidden="true"></div><div class="cin-cross" aria-hidden="true">+</div><span class="cin-frame-id" aria-hidden="true">EHC / FRAME 001</span></div><div class="cin-copy"><p class="cin-kicker"><span data-t="cin.kick">Cine de autor / archivo digital</span></p><h2 id="cin-heading"><span data-t="cin.h1">La vida</span><em data-t="cin.h2">en fotogramas.</em></h2><p class="cin-note"><span data-t="cin.introHelp">La cámara abre el archivo. Puedes saltar esta introducción.</span></p><div class="cin-actions"><button type="button" id="cin-play" class="cin-enter"><span data-t="cin.enter">Entrar por la lente</span> <span aria-hidden="true">↗</span></button><a href="#inicio" class="cin-quiet" data-t="cin.skip">Ir directamente a la obra</a></div></div></div><div class="cin-perf" aria-hidden="true"></div></section>
   <!-- PORTADA -->
   <section class="hero" id="inicio"><div class="av-film-line" aria-hidden="true"></div><span class="av-hero-meta" aria-hidden="true">EHC / 01</span>
     <p class="h-kick lbl"><span>Matanzas, Cuba</span><b>→ Boa Vista, Brasil</b></p>
@@ -609,7 +611,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
   <div class="av-stage"><video class="av-video" muted loop playsinline preload="none" data-src="assets/immersive/aperture.webm" aria-hidden="true"></video>
     <div class="av-topline"><span data-t="av.label">Archivo personal</span><a class="av-skip" href="#fotografia" data-t="av.skip">Ir a fotografía</a></div>
     <div class="av-visual">
-      <div class="av-ring" aria-hidden="true"></div>
+      <div class="av-ring" aria-hidden="true"></div><video class="av-video cin-rings-video" muted loop playsinline preload="none" data-src="assets/immersive/rings-motion.webm" aria-hidden="true"></video>
       <figure class="av-a"><img src="assets/immersive/rings.webp" width="720" height="900" loading="lazy" alt=""><figcaption>01 / <span data-t="av.look">Mirar</span></figcaption></figure>
       <figure class="av-b"><img src="assets/immersive/camera.webp" width="720" height="900" loading="lazy" alt=""><figcaption>02 / <span data-t="av.make">Crear</span></figcaption></figure>
       <figure class="av-c"><img src="assets/immersive/street.webp" width="600" height="900" loading="lazy" alt=""><figcaption>03 / <span data-t="av.tell">Contar</span></figcaption></figure>
@@ -619,6 +621,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
     <div class="av-track" aria-hidden="true"><i></i></div>
   </div>
 </section>
+<section class="cin-strip" aria-labelledby="cin-film-label"><div class="cin-strip-top"><span id="cin-film-label" data-t="cin.filmLabel">Fotogramas / selección</span><a href="#fotografia" data-t="cin.photo">Ver fotografía</a></div><div class="cin-roll" tabindex="0" aria-label="Filmstrip"><a href="#fotografia" class="cin-frame" aria-label="Frame 01"><img src="abertura.jpg" alt="" loading="lazy" decoding="async"><span aria-hidden="true">01 / EHC</span></a><a href="#fotografia" class="cin-frame" aria-label="Frame 02"><img src="pasta-a.jpg" alt="" loading="lazy" decoding="async"><span aria-hidden="true">02 / EHC</span></a><a href="#fotografia" class="cin-frame" aria-label="Frame 03"><img src="pasta-b.jpg" alt="" loading="lazy" decoding="async"><span aria-hidden="true">03 / EHC</span></a><a href="#fotografia" class="cin-frame" aria-label="Frame 04"><img src="fotograma-12a.jpg" alt="" loading="lazy" decoding="async"><span aria-hidden="true">04 / EHC</span></a><a href="#fotografia" class="cin-frame" aria-label="Frame 05"><img src="fotograma-13.jpg" alt="" loading="lazy" decoding="async"><span aria-hidden="true">05 / EHC</span></a><a href="#fotografia" class="cin-frame" aria-label="Frame 06"><img src="fotograma-14a.jpg" alt="" loading="lazy" decoding="async"><span aria-hidden="true">06 / EHC</span></a><a href="#fotografia" class="cin-frame" aria-label="Frame 07"><img src="fotograma-15.jpg" alt="" loading="lazy" decoding="async"><span aria-hidden="true">07 / EHC</span></a><a href="#fotografia" class="cin-frame" aria-label="Frame 08"><img src="olhar.jpg" alt="" loading="lazy" decoding="async"><span aria-hidden="true">08 / EHC</span></a><a href="#fotografia" class="cin-frame" aria-label="Frame 09"><img src="moda.jpg" alt="" loading="lazy" decoding="async"><span aria-hidden="true">09 / EHC</span></a><a href="#fotografia" class="cin-frame" aria-label="Frame 10"><img src="editorial.jpg" alt="" loading="lazy" decoding="async"><span aria-hidden="true">10 / EHC</span></a><a href="#fotografia" class="cin-frame" aria-label="Frame 11"><img src="medo.jpg" alt="" loading="lazy" decoding="async"><span aria-hidden="true">11 / EHC</span></a><a href="#fotografia" class="cin-frame" aria-label="Frame 12"><img src="poster.jpg" alt="" loading="lazy" decoding="async"><span aria-hidden="true">12 / EHC</span></a><a href="#fotografia" class="cin-frame" aria-label="Frame 13"><img src="sessao.jpg" alt="" loading="lazy" decoding="async"><span aria-hidden="true">13 / EHC</span></a><a href="#biblioteca" class="cin-frame" aria-label="Frame 14"><img src="a-la-sombra-de-una-tinosa.jpg" alt="" loading="lazy" decoding="async"><span aria-hidden="true">14 / EHC</span></a></div></section>
   <!-- FOTOGRAFÍA -->
   <section class="sec foto" id="fotografia">
     <div class="wrap">
@@ -707,6 +710,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
     </div>
   </section>
 
+<section class="cin-archive" id="archivo-personal"><div class="cin-wrap"><p class="cin-kicker"><span data-t="cin.archiveLabel">Exposición / 20 piezas</span></p><h2><span data-t="cin.archiveH1">Archivo</span> <em data-t="cin.archiveH2">de autor.</em></h2><p class="cin-lede"><span data-t="cin.archiveText">Imágenes personales, experimentos visuales y piezas conceptuales. Un archivo distinto de mi portafolio de retratos.</span></p><div class="cin-filters" role="group" aria-label="Archive filter"><button type="button" data-filter="all" aria-pressed="true" data-t="cin.all">Todas</button><button type="button" data-filter="portrait" aria-pressed="false" data-t="cin.portrait">Retratos</button><button type="button" data-filter="experiment" aria-pressed="false" data-t="cin.experiment">Experimentación</button></div><div class="cin-grid"><button class="cin-work" data-kind="experiment" data-archive-index="0" type="button" aria-label="Círculos"><img src="assets/immersive/rings.webp" alt="Círculos" loading="lazy" decoding="async"><span>01 / Círculos</span></button><button class="cin-work" data-kind="portrait" data-archive-index="1" type="button" aria-label="Monumento"><img src="assets/immersive/monument.webp" alt="Monumento" loading="lazy" decoding="async"><span>02 / Monumento</span></button><button class="cin-work" data-kind="portrait" data-archive-index="2" type="button" aria-label="Cámara"><img src="assets/immersive/camera.webp" alt="Cámara" loading="lazy" decoding="async"><span>03 / Cámara</span></button><button class="cin-work" data-kind="experiment" data-archive-index="3" type="button" aria-label="Castle Photography"><img src="assets/immersive/castle-logo.webp" alt="Castle Photography" loading="lazy" decoding="async"><span>04 / Castle Photography</span></button><button class="cin-work" data-kind="portrait" data-archive-index="4" type="button" aria-label="Retrato"><img src="assets/immersive/playful.webp" alt="Retrato" loading="lazy" decoding="async"><span>05 / Retrato</span></button><button class="cin-work" data-kind="experiment" data-archive-index="5" type="button" aria-label="Libertad de conciencia"><img src="assets/immersive/libertad.webp" alt="Libertad de conciencia" loading="lazy" decoding="async"><span>06 / Libertad de conciencia</span></button><button class="cin-work" data-kind="experiment" data-archive-index="6" type="button" aria-label="Deja el berro"><img src="assets/immersive/deja-el-berro.webp" alt="Deja el berro" loading="lazy" decoding="async"><span>07 / Deja el berro</span></button><button class="cin-work" data-kind="experiment" data-archive-index="7" type="button" aria-label="Claroscuro"><img src="assets/immersive/dark-room.webp" alt="Claroscuro" loading="lazy" decoding="async"><span>08 / Claroscuro</span></button><button class="cin-work" data-kind="experiment" data-archive-index="8" type="button" aria-label="Ave"><img src="assets/immersive/bird.webp" alt="Ave" loading="lazy" decoding="async"><span>09 / Ave</span></button><button class="cin-work" data-kind="experiment" data-archive-index="9" type="button" aria-label="Suicidio de un burócrata"><img src="assets/immersive/burocrata.webp" alt="Suicidio de un burócrata" loading="lazy" decoding="async"><span>10 / Suicidio de un burócrata</span></button><button class="cin-work" data-kind="experiment" data-archive-index="10" type="button" aria-label="Tríptico"><img src="assets/immersive/triptych.webp" alt="Tríptico" loading="lazy" decoding="async"><span>11 / Tríptico</span></button><button class="cin-work" data-kind="experiment" data-archive-index="11" type="button" aria-label="Luz azul"><img src="assets/immersive/blue-flash.webp" alt="Luz azul" loading="lazy" decoding="async"><span>12 / Luz azul</span></button><button class="cin-work" data-kind="experiment" data-archive-index="12" type="button" aria-label="Contraste"><img src="assets/immersive/contrast.webp" alt="Contraste" loading="lazy" decoding="async"><span>13 / Contraste</span></button><button class="cin-work" data-kind="portrait" data-archive-index="13" type="button" aria-label="Retrato cálido"><img src="assets/immersive/beige.webp" alt="Retrato cálido" loading="lazy" decoding="async"><span>14 / Retrato cálido</span></button><button class="cin-work" data-kind="experiment" data-archive-index="14" type="button" aria-label="Abstracciones"><img src="assets/immersive/abstracciones.webp" alt="Abstracciones" loading="lazy" decoding="async"><span>15 / Abstracciones</span></button><button class="cin-work" data-kind="portrait" data-archive-index="15" type="button" aria-label="Escena de calle"><img src="assets/immersive/street.webp" alt="Escena de calle" loading="lazy" decoding="async"><span>16 / Escena de calle</span></button><button class="cin-work" data-kind="portrait" data-archive-index="16" type="button" aria-label="Retrato urbano"><img src="assets/immersive/phone.webp" alt="Retrato urbano" loading="lazy" decoding="async"><span>17 / Retrato urbano</span></button><button class="cin-work" data-kind="portrait" data-archive-index="17" type="button" aria-label="Perfil"><img src="assets/immersive/profile.webp" alt="Perfil" loading="lazy" decoding="async"><span>18 / Perfil</span></button><button class="cin-work" data-kind="portrait" data-archive-index="18" type="button" aria-label="Sombrero"><img src="assets/immersive/hat.webp" alt="Sombrero" loading="lazy" decoding="async"><span>19 / Sombrero</span></button><button class="cin-work" data-kind="portrait" data-archive-index="19" type="button" aria-label="Retrato editorial"><img src="assets/immersive/suspenders.webp" alt="Retrato editorial" loading="lazy" decoding="async"><span>20 / Retrato editorial</span></button></div></div></section>
   <!-- BIBLIOTECA -->
   <section class="sec lib" id="biblioteca">
     <div class="wrap">
@@ -751,8 +755,9 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
     </div>
   </section>
 
+<section id="colaboraciones" class="cin-commercial"><video class="av-video cin-ticket-video" data-src="assets/immersive/tickets-film.webm" poster="assets/immersive/tickets-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video><div class="cin-wrap"><p class="cin-kicker"><span data-t="cin.commercialLabel">Colaboraciones / encargos</span></p><h2><span data-t="cin.commercialH1">Hagamos</span> <em data-t="cin.commercialH2">algo distinto.</em></h2><p class="cin-lede"><span data-t="cin.commercialText">Fotografía, edición y contenido para personas y marcas que prefieren contar algo antes que interrumpir a alguien.</span></p><div class="cin-tickets"><a href="#contacto" data-commission="1" class="cin-ticket"><div class="cin-ticket-main"><span class="cin-ticket-num">EHC / 01</span><strong data-t="cin.offer1">Retrato y editorial</strong><p data-t="cin.offer1d">Sesiones, portafolios y dirección de imagen.</p></div><div class="cin-ticket-stub" aria-hidden="true"><span>01</span><span>↗</span></div></a><a href="#contacto" data-commission="2" class="cin-ticket"><div class="cin-ticket-main"><span class="cin-ticket-num">EHC / 02</span><strong data-t="cin.offer2">Publicidad y marcas</strong><p data-t="cin.offer2d">Fotografía de producto, contenido para negocios y campañas creativas.</p></div><div class="cin-ticket-stub" aria-hidden="true"><span>02</span><span>↗</span></div></a><a href="#contacto" data-commission="3" class="cin-ticket"><div class="cin-ticket-main"><span class="cin-ticket-num">EHC / 03</span><strong data-t="cin.offer3">Reels y UGC</strong><p data-t="cin.offer3d">Edición vertical, guion, subtítulos y contenido para redes.</p></div><div class="cin-ticket-stub" aria-hidden="true"><span>03</span><span>↗</span></div></a><a href="#contacto" data-commission="4" class="cin-ticket"><div class="cin-ticket-main"><span class="cin-ticket-num">EHC / 04</span><strong data-t="cin.offer4">Voz y narrativa</strong><p data-t="cin.offer4d">Locución, comunicación y piezas audiovisuales.</p></div><div class="cin-ticket-stub" aria-hidden="true"><span>04</span><span>↗</span></div></a></div><div class="cin-commercial-actions"><a href="#contacto" data-commission="0" class="cin-enter" data-t="cin.project">Proponer un proyecto</a><a href="#contacto" data-commission="5" class="cin-quiet" data-t="cin.sponsor">Consultar publicidad o patrocinio</a></div></div></section>
   <!-- APOYO -->
-  <section class="sec apoyo" id="apoyo">
+  <section class="sec apoyo" id="apoyo" data-hj-suppress>
     <div class="wrap">
       <div class="s-head rv">
         <div><p class="lbl" style="color:#6c6359"><span class="num" style="color:var(--terra)">04</span> &nbsp;<span data-t="nav.apoyo"></span></p><h2><span data-t="apoyo.h1"></span> <em style="color:var(--terra)" data-t="apoyo.h2"></em></h2></div>
@@ -789,7 +794,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
   </section>
 
   <!-- CONTACTO -->
-  <section class="sec contacto" id="contacto">
+  <section class="sec contacto" id="contacto" data-hj-suppress>
     <div class="wrap">
       <h2 class="rv"><span data-t="contacto.h1"></span> <em data-t="contacto.h2"></em></h2>
       <div class="c-row">
@@ -809,7 +814,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
   <div class="nav"><button id="lbP" aria-label="←">←</button><button id="lbNx" aria-label="→">→</button></div>
 </div>
 
-<div id="studio" hidden>
+<div id="studio" hidden data-hj-suppress>
   <div class="st-p" role="dialog" aria-modal="true" aria-label="Estudio">
     <div class="st-h">
       <div><h3 class="serif">Estudio</h3><p>Tu sala privada. Lo que cambies aquí se ve al momento, pero solo en tu pantalla. Para que lo vea todo el mundo, copia el bloque y pégalo en GitHub.</p></div>
@@ -847,6 +852,44 @@ const fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
 /* ───────── textos ───────── */
 const T={
 es:{
+"cin.kick":"Cine de autor / archivo digital",
+"cin.h1":"La vida",
+"cin.h2":"en fotogramas.",
+"cin.enter":"Entrar por la lente",
+"cin.skip":"Ir directamente a la obra",
+"cin.replay":"Volver a reproducir",
+"cin.archiveLabel":"Exposición / 20 piezas",
+"cin.archiveH1":"Archivo",
+"cin.archiveH2":"de autor.",
+"cin.archiveText":"Imágenes personales, experimentos visuales y piezas conceptuales. Un archivo distinto de mi portafolio de retratos.",
+"cin.all":"Todas",
+"cin.portrait":"Retratos",
+"cin.experiment":"Experimentación",
+"cin.close":"Cerrar",
+"cin.prev":"Anterior",
+"cin.next":"Siguiente",
+"cin.commercialLabel":"Colaboraciones / encargos",
+"cin.commercialH1":"Hagamos",
+"cin.commercialH2":"algo distinto.",
+"cin.commercialText":"Fotografía, edición y contenido para personas y marcas que prefieren contar algo antes que interrumpir a alguien.",
+"cin.offer1":"Retrato y editorial",
+"cin.offer1d":"Sesiones, portafolios y dirección de imagen.",
+"cin.offer2":"Publicidad y marcas",
+"cin.offer2d":"Fotografía de producto, contenido para negocios y campañas creativas.",
+"cin.offer3":"Reels y UGC",
+"cin.offer3d":"Edición vertical, guion, subtítulos y contenido para redes.",
+"cin.offer4":"Voz y narrativa",
+"cin.offer4d":"Locución, comunicación y piezas audiovisuales.",
+"cin.project":"Proponer un proyecto",
+"cin.sponsor":"Consultar publicidad o patrocinio",
+"cin.filmLabel":"Fotogramas / selección",
+"cin.photo":"Ver fotografía",
+"cin.books":"Ver libros",
+"cin.edit":"Ver edición",
+"cin.introHelp":"La cámara abre el archivo. Puedes saltar esta introducción.",
+"cin.cine":"Cine / 01",
+"cin.privacy":"Política de medición",
+"cin.privacyText":"Sin seguimiento activo. La analítica opcional se configurará únicamente con consentimiento y tras revisión de privacidad.",
 "av.label":"Archivo personal / 01",
 "av.skip":"Ir a fotografía",
 "av.look":"Mirar",
@@ -929,6 +972,44 @@ es:{
 "pie":"Boa Vista, Roraima · Hecho a mano"
 },
 pt:{
+"cin.kick":"Cinema de autor / arquivo digital",
+"cin.h1":"A vida",
+"cin.h2":"em fotogramas.",
+"cin.enter":"Entrar pela lente",
+"cin.skip":"Ir direto à obra",
+"cin.replay":"Reproduzir novamente",
+"cin.archiveLabel":"Exposição / 20 peças",
+"cin.archiveH1":"Arquivo",
+"cin.archiveH2":"de autor.",
+"cin.archiveText":"Imagens pessoais, experimentos visuais e peças conceituais. Um arquivo distinto do meu portfólio de retratos.",
+"cin.all":"Todas",
+"cin.portrait":"Retratos",
+"cin.experiment":"Experimentação",
+"cin.close":"Fechar",
+"cin.prev":"Anterior",
+"cin.next":"Próxima",
+"cin.commercialLabel":"Colaborações / trabalhos",
+"cin.commercialH1":"Vamos fazer",
+"cin.commercialH2":"algo diferente.",
+"cin.commercialText":"Fotografia, edição e conteúdo para pessoas e marcas que preferem contar algo a interromper alguém.",
+"cin.offer1":"Retrato e editorial",
+"cin.offer1d":"Ensaios, portfólios e direção de imagem.",
+"cin.offer2":"Publicidade e marcas",
+"cin.offer2d":"Fotografia de produto, conteúdo para negócios e campanhas criativas.",
+"cin.offer3":"Reels e UGC",
+"cin.offer3d":"Edição vertical, roteiro, legendas e conteúdo para redes.",
+"cin.offer4":"Voz e narrativa",
+"cin.offer4d":"Locução, comunicação e peças audiovisuais.",
+"cin.project":"Propor um projeto",
+"cin.sponsor":"Consultar publicidade ou patrocínio",
+"cin.filmLabel":"Fotogramas / seleção",
+"cin.photo":"Ver fotografia",
+"cin.books":"Ver livros",
+"cin.edit":"Ver edição",
+"cin.introHelp":"A câmera abre o arquivo. Você pode pular esta introdução.",
+"cin.cine":"Cinema / 01",
+"cin.privacy":"Política de medição",
+"cin.privacyText":"Sem rastreamento ativo. A análise opcional será configurada somente com consentimento e após revisão de privacidade.",
 "av.label":"Arquivo pessoal / 01",
 "av.skip":"Ir à fotografia",
 "av.look":"Olhar",
@@ -1011,6 +1092,44 @@ pt:{
 "pie":"Boa Vista, Roraima · Feito à mão"
 },
 en:{
+"cin.kick":"Auteur cinema / digital archive",
+"cin.h1":"Life",
+"cin.h2":"in frames.",
+"cin.enter":"Enter through the lens",
+"cin.skip":"Go straight to the work",
+"cin.replay":"Play again",
+"cin.archiveLabel":"Exhibition / 20 pieces",
+"cin.archiveH1":"An author's",
+"cin.archiveH2":"archive.",
+"cin.archiveText":"Personal images, visual experiments and conceptual pieces. A separate archive from my portrait portfolio.",
+"cin.all":"All",
+"cin.portrait":"Portraits",
+"cin.experiment":"Experiments",
+"cin.close":"Close",
+"cin.prev":"Previous",
+"cin.next":"Next",
+"cin.commercialLabel":"Collaborations / commissions",
+"cin.commercialH1":"Let's make",
+"cin.commercialH2":"something different.",
+"cin.commercialText":"Photography, editing and content for people and brands who would rather tell a story than interrupt someone.",
+"cin.offer1":"Portraits and editorial",
+"cin.offer1d":"Sessions, portfolios and image direction.",
+"cin.offer2":"Advertising and brands",
+"cin.offer2d":"Product photography, business content and creative campaigns.",
+"cin.offer3":"Reels and UGC",
+"cin.offer3d":"Vertical editing, scripts, captions and social content.",
+"cin.offer4":"Voice and narrative",
+"cin.offer4d":"Voice-over, communication and audiovisual work.",
+"cin.project":"Propose a project",
+"cin.sponsor":"Ask about advertising or sponsorship",
+"cin.filmLabel":"Frames / selection",
+"cin.photo":"View photography",
+"cin.books":"View books",
+"cin.edit":"View editing",
+"cin.introHelp":"The camera opens the archive. You can skip this introduction.",
+"cin.cine":"Cinema / 01",
+"cin.privacy":"Measurement policy",
+"cin.privacyText":"No active tracking. Optional analytics will be configured only with consent and after a privacy review.",
 "av.label":"Personal archive / 01",
 "av.skip":"Go to photography",
 "av.look":"Look",
@@ -1361,5 +1480,6 @@ setTimeout(()=>$$(".rv,.rvi").forEach(e=>{ const r=e.getBoundingClientRect(); if
 })();
 </script>
 <button class="av-motion" type="button" aria-pressed="false">Reducir movimiento</button><script src="immersive.js" defer></script>
+<dialog id="cin-viewer" class="cin-viewer" aria-label="Archivo personal"><div class="cin-view-top"><span id="cin-count"></span><button id="cin-close" type="button" data-t="cin.close">Cerrar</button></div><img id="cin-full" alt=""><div class="cin-view-bottom"><button id="cin-prev" type="button" data-t="cin.prev">Anterior</button><button id="cin-next" type="button" data-t="cin.next">Siguiente</button></div></dialog><script src="cinema.js" defer></script>
 </body>
 </html>
