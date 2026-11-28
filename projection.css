@@ -14,3 +14,7 @@
 @media(max-width:600px){.projection-scene{left:-45%}.hero .h-ph .fr img.on{filter:brightness(calc(.76 + var(--proj-p)*.26))}.projection-light{opacity:calc(.36 + var(--proj-p)*.44)}}
 .av-reduced .projection-photo-light,.av-reduced .projection-light{opacity:.36}.av-reduced .beam-cone,.av-reduced .beam-dust{transform:none}
 @media(prefers-reduced-motion:reduce){.projection-photo-light,.projection-light{opacity:.36!important}.beam-cone,.beam-dust{transform:none!important}.hero .h-ph .fr img.on{filter:none}}
+
+/* Keep the projector visible above the large desktop name, and align its lens. */
+.projection-scene .projection-prop{top:44.2%}
+@media(min-width:800px){.projection-scene{transform:translateY(-28%);left:-45%}.projection-light{opacity:calc(.40 + var(--proj-p)*.53)}}
