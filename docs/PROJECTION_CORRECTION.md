@@ -1,2 +1,0 @@
-# Integrated projector correction
-Removed the standalone cinematic gate. Original hero and actual photographic image are the opening scene. Transparent original SVG projector, lens aligned with a separate luminous cone, dust, and photo illumination; scroll drives intensity and beam spread. No changes to the original image. No raster generation or video card. Reduced-motion static alternative. Projector is vector artwork, not a photo or a 3D render. Previous camera video remains available as an unused source asset.
