@@ -1,0 +1,55 @@
+{
+  "note": "Las piezas de esta carpeta son atmósfera. No son obras del portafolio y no sustituyen fotografías profesionales. Las que lleguen después (Figma, Canva, audio) se dejan en entrantes/ y se declaran aquí antes de usarlas en la página. Nada de esto se publica solo: la rama experimental no es el sitio público.",
+  "figma": "https://www.figma.com/design/ByPtA220lmM1ot9LLHezSa",
+  "slots": {
+    "hero-atmosphere": {
+      "dir": "cuarto",
+      "role": "atmosphere",
+      "generated": "ai",
+      "source": "higgsfield",
+      "model": "nano_banana_pro",
+      "job": "e479ea2c-f1f8-47a6-a678-71659916408b",
+      "lcp": false,
+      "widths": [480, 960, 1600, 2400],
+      "formats": ["avif", "webp", "jpg"]
+    },
+    "reels-still-life": {
+      "dir": "bodegon",
+      "role": "atmosphere",
+      "generated": "ai",
+      "source": "higgsfield",
+      "model": "nano_banana_pro",
+      "job": "9f1f240a-e49f-4f50-bfe3-834c9d20b966",
+      "lcp": false,
+      "widths": [480, 960, 1600, 2400]
+    },
+    "paper-overlay": {
+      "file": "papel/overlay.webp",
+      "role": "texture",
+      "generated": "ai",
+      "source": "higgsfield",
+      "model": "nano_banana_pro",
+      "job": "03567124-72af-4092-ae46-d1060c9b95b3",
+      "lcp": false
+    },
+    "library-bridge": {
+      "dir": "tinosa",
+      "role": "atmosphere",
+      "generated": "ai",
+      "source": "higgsfield",
+      "model": "nano_banana_pro",
+      "job": "47ba531d-ff92-41b4-a7e7-715f5dc251ea",
+      "lcp": false,
+      "widths": [480, 960, 1600, 2400]
+    },
+    "ambience": {
+      "dir": "../audio",
+      "files": ["cuarto-oscuro-ambiente.webm", "cuarto-oscuro-ambiente.mp3"],
+      "role": "audio",
+      "generated": "synthesized",
+      "default": "off",
+      "saveData": "disabled"
+    }
+  },
+  "incoming": "entrantes/"
+}
