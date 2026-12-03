@@ -8,10 +8,23 @@
 <meta property="og:title" content="Emmanuel H. Castillo">
 <meta property="og:description" content="Libros, retratos y reels. Matanzas → Boa Vista.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="abertura.jpg">
+<meta property="og:image" content="experiencia/hero-480.jpg">
 <meta name="theme-color" content="#0f0d0b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%230f0d0b'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-style='italic' font-size='28' text-anchor='middle' fill='%23e9c9a8'%3EE%3C/text%3E%3C/svg%3E">
 <link rel="preload" as="image" href="experiencia/hero-480.jpg" media="(max-width: 759px)" fetchpriority="high">
+<script>
+(function(){
+  try{
+    var n=navigator, c=n.connection;
+    var lite=matchMedia("(max-width: 900px) and (pointer: coarse)").matches
+      || matchMedia("(prefers-reduced-motion: reduce)").matches
+      || !!(c&&c.saveData)
+      || (n.hardwareConcurrency||8)<=4
+      || (n.deviceMemory||8)<=4;
+    if(lite) document.documentElement.classList.add("lite");
+  }catch(e){}
+})();
+</script>
 <link rel="stylesheet" href="experiencia/luz.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -770,9 +783,9 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
             </div>
             <div class="playhead"></div>
           </div>
-          <div class="grade">
-            <img data-src="sessao.jpg" alt="" width="1400" height="932" decoding="async">
-            <img class="graded" data-src="sessao.jpg" alt="" width="1400" height="932" decoding="async">
+          <div class="grade grade-abs">
+            <div class="g-before"></div>
+            <div class="g-after"></div>
             <input id="grade" type="range" min="0" max="100" value="46" data-t-aria="sv.grade">
           </div>
           <p class="grade-note" data-t="sv.grade"></p>
@@ -787,13 +800,30 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
           <p class="precio" data-t="sv.price"></p>
           <div id="waContent"></div>
         </div>
-        <div class="phone rvi" aria-hidden="true">
-          <div class="scr" id="reelFrames">
-            <img class="reel-frame on" data-src="fotograma-15.jpg" alt="">
-            <img class="reel-frame" data-src="moda.jpg" alt="">
-            <img class="reel-frame" data-src="editorial.jpg" alt="">
+        <div class="phone" id="reelPhone">
+          <div class="scr">
+            <div class="ad" aria-hidden="true">
+              <div class="reel-segs"><i></i><i></i><i></i></div>
+              <div class="wash"></div>
+              <div class="cuts"><b></b><b></b><b></b><b></b></div>
+              <p class="line l1">Edición que retiene</p>
+              <p class="line l2">Cortes · color · ritmo</p>
+              <p class="line l3">Tu marca en 3 segundos</p>
+              <div class="mini-tl"><i></i><i></i><i></i><span></span></div>
+              <div class="reel-side">
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 4.6-7 9-7 9z"/></svg></span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 16.5 4 19V6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8A2.5 2.5 0 0 1 17.5 17H8z"/></svg></span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M9 7H6.5A2.5 2.5 0 0 0 4 9.5v8A2.5 2.5 0 0 0 6.5 20h8a2.5 2.5 0 0 0 2.5-2.5V15"/></svg></span>
+                <span class="disc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.2"/></svg></span>
+              </div>
+              <div class="reel-meta">
+                <b><i>E</i>castleeee_ed</b>
+                <p>Cortes, color y ritmo para que el anuncio se quede.</p>
+                <small>audio original · edición</small>
+              </div>
+            </div>
+            <a class="reel-cta" id="reelCta" target="_blank" rel="noopener">Pedir edición</a>
           </div>
-          <div class="who"><i>E</i>castleeee_ed</div>
         </div>
       </article>
 
@@ -807,7 +837,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
           <div id="waVoz"></div>
         </div>
         <figure class="mic rvi">
-          <img data-src="experiencia/medios/bodegon/w960.webp" alt="" width="960" height="536" decoding="async">
+          <img data-src="experiencia/medios/bodegon/w480.webp" data-srcset="experiencia/medios/bodegon/w480.webp 480w, experiencia/medios/bodegon/w960.webp 960w" sizes="(max-width: 759px) 92vw, 46vw" alt="" width="960" height="536" decoding="async">
         </figure>
       </article>
 
@@ -823,9 +853,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin
           <p><a href="#fotografia" data-t="nav.foto"></a></p>
           <div id="waFoto"></div>
         </div>
-        <figure class="svc-still rvi">
-          <img data-src="editorial.jpg" alt="" width="941" height="1400" decoding="async">
-        </figure>
+        <div class="svc-mark" aria-hidden="true"><b>R$ 80</b><b>R$ 130</b><span>Boa Vista</span></div>
       </article>
     </div>
   </section>
@@ -997,9 +1025,9 @@ es:{
 "sv.p2":"Rodaje o grabación","sv.p2t":"Fotos en Boa Vista, o el material que ya tienes.",
 "sv.p3":"Edición","sv.p3t":"Corte, color, texto y ritmo.",
 "sv.p4":"Entrega","sv.p4t":"Archivos listos para publicar.",
-"sv.edit":"Edición de vídeo","sv.editp":"Cortes, color y ritmo para Reels, TikTok y Shorts.","sv.price":"A consultar","sv.grade":"Antes y después del color, sobre una foto de sesión.",
-"sv.content":"Creación de contenido","sv.contentp":"Piezas pensadas para publicarse, con fotogramas de mis sesiones. Sin cifras de alcance: no las publico.",
-"sv.voz":"Locución","sv.vozp":"Voz para piezas y campañas. No hay una demo grabada en el sitio.","sv.demo":"Pide una demo",
+"sv.edit":"Edición de vídeo","sv.editp":"Cortes, color y ritmo para Reels, TikTok y Shorts.","sv.price":"A consultar","sv.grade":"Arrastra para ver el antes y el después del color.",
+"sv.content":"Creación de contenido","sv.contentp":"Piezas con gancho, texto y ritmo, listas para publicar. El teléfono es una muestra de edición, sin cifras de alcance.",
+"sv.voz":"Locución","sv.vozp":"Voz para anuncios, documentales y redes. Te preparo una demo con tu propio guion.","sv.demo":"Pide una demo",
 "sv.foto":"Fotografía","sv.fotop":"Sesiones al aire libre en Boa Vista. Los precios de abajo son los de la web.",
 "sv.mEdit":"Hola Emmanuel, vi tu web y quiero un presupuesto de edición para mi proyecto.","sv.bEdit":"Pedir edición",
 "sv.mContent":"Hola Emmanuel, vi tu web y quiero creación de contenido para mi proyecto.","sv.bContent":"Pedir contenido",
@@ -1084,9 +1112,9 @@ pt:{
 "sv.p2":"Gravação","sv.p2t":"Fotos em Boa Vista, ou o material que você já tem.",
 "sv.p3":"Edição","sv.p3t":"Corte, cor, texto e ritmo.",
 "sv.p4":"Entrega","sv.p4t":"Arquivos prontos para publicar.",
-"sv.edit":"Edição de vídeo","sv.editp":"Cortes, cor e ritmo para Reels, TikTok e Shorts.","sv.price":"Sob consulta","sv.grade":"Antes e depois da cor, numa foto de ensaio.",
-"sv.content":"Criação de conteúdo","sv.contentp":"Peças pensadas para publicar, com fotogramas dos meus ensaios. Sem números de alcance: eu não publico isso.",
-"sv.voz":"Locução","sv.vozp":"Voz para peças e campanhas. Não há uma demo gravada no site.","sv.demo":"Pedir uma demo",
+"sv.edit":"Edição de vídeo","sv.editp":"Cortes, cor e ritmo para Reels, TikTok e Shorts.","sv.price":"Sob consulta","sv.grade":"Arrasta para ver o antes e o depois da cor.",
+"sv.content":"Criação de conteúdo","sv.contentp":"Peças com gancho, texto e ritmo, prontas para publicar. O telemóvel é uma amostra de edição, sem números de alcance.",
+"sv.voz":"Locução","sv.vozp":"Voz para anúncios, documentários e redes. Preparo uma demo com o teu próprio guião.","sv.demo":"Pedir uma demo",
 "sv.foto":"Fotografia","sv.fotop":"Ensaios ao ar livre em Boa Vista. Os preços abaixo são os do site.",
 "sv.mEdit":"Oi, Emmanuel! Quero um orçamento de edição.","sv.bEdit":"Pedir edição",
 "sv.mContent":"Oi, Emmanuel! Quero conteúdo para redes.","sv.bContent":"Pedir conteúdo",
@@ -1171,9 +1199,9 @@ en:{
 "sv.p2":"Shoot or record","sv.p2t":"Photos in Boa Vista, or footage you already have.",
 "sv.p3":"Edit","sv.p3t":"Cut, color, type and rhythm.",
 "sv.p4":"Delivery","sv.p4t":"Files ready to publish.",
-"sv.edit":"Video editing","sv.editp":"Cuts, color and pacing for Reels, TikTok and Shorts.","sv.price":"On request","sv.grade":"Before and after color, on a session photo.",
-"sv.content":"Content creation","sv.contentp":"Pieces made to be posted, using stills from my sessions. No reach numbers: I don't publish those.",
-"sv.voz":"Voice-over","sv.vozp":"Voice for pieces and campaigns. There is no recorded demo on the site.","sv.demo":"Ask for a demo",
+"sv.edit":"Video editing","sv.editp":"Cuts, color and pacing for Reels, TikTok and Shorts.","sv.price":"On request","sv.grade":"Drag to see the color before and after.",
+"sv.content":"Content creation","sv.contentp":"Pieces with a hook, type and rhythm, ready to post. The phone is an editing sample, with no reach numbers.",
+"sv.voz":"Voice-over","sv.vozp":"Voice for ads, documentaries and social. I’ll cut a demo from your own script.","sv.demo":"Ask for a demo",
 "sv.foto":"Photography","sv.fotop":"Outdoor sessions in Boa Vista. The prices below are the ones on the site.",
 "sv.mEdit":"Hi Emmanuel! I'd like a quote for editing.","sv.bEdit":"Ask for an edit",
 "sv.mContent":"Hi Emmanuel! I'd like content for social.","sv.bContent":"Ask for content",
@@ -1298,10 +1326,16 @@ function renderSvc(){
   put("waContent","Hola Emmanuel, vi tu web y quiero creación de contenido para mi proyecto.","sv.bContent");
   put("waVoz","Hola Emmanuel, vi tu web y quiero una demo de voice over para mi proyecto.","sv.bVoz");
   put("waFoto","Hola Emmanuel, vi tu web y quiero reservar una sesión de fotografía.","sv.bFoto");
+  const reel=$("#reelCta");
+  if(reel){
+    reel.href=`https://wa.me/${n}?text=${encodeURIComponent("Hola Emmanuel, vi tu web y quiero un presupuesto de edición para mi proyecto.")}`;
+    reel.target="_blank"; reel.rel="noopener";
+    const lab=t("sv.bEdit"); if(typeof lab==="string") reel.textContent=lab;
+  }
   const g=$("#grade");
   if(g && !g.dataset.bound){
     g.dataset.bound="1";
-    const paint=()=>{ const img=document.querySelector(".graded"); if(img) img.style.clipPath=`inset(0 ${100-(+g.value)}% 0 0)`; };
+    const paint=()=>{ const img=document.querySelector(".g-after"); if(img) img.style.clipPath=`inset(0 ${100-(+g.value)}% 0 0)`; };
     g.addEventListener("input", paint); paint();
   }
   document.querySelectorAll("[data-t-aria]").forEach(el=>el.setAttribute("aria-label", t(el.dataset.tAria)));
@@ -1528,7 +1562,7 @@ addEventListener("hashchange",checkHash);
 })();
 
 function ehcKinetic(){
-  if(reduce) return;
+  if(reduce||document.documentElement.classList.contains("lite")) return;
   document.querySelectorAll("#sobre h2 [data-t], #reels h2 [data-t], .f-intro h2 [data-t], .s-head h2 [data-t], .t-grid h2 [data-t], .contacto h2 [data-t]").forEach(el=>{
     const phrase=el.querySelector(".k")?el.dataset.plain:el.textContent;
     if(!phrase||!phrase.trim()) return;
@@ -1566,6 +1600,13 @@ window.ehcKinetic=ehcKinetic;
 
 /* arranque */
 $("#yr").textContent=new Date().getFullYear();
+(()=>{
+  const nodes=$$(".phone, .onda, .marquee");
+  if(!nodes.length) return;
+  if(!("IntersectionObserver" in window)){ nodes.forEach(n=>n.classList.add("play")); return; }
+  const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("play", e.isIntersecting)),{rootMargin:"60px"});
+  nodes.forEach(n=>io.observe(n));
+})();
 applyText(); onScroll(); checkHash(); armLazy(document);
 setTimeout(()=>$$(".rv,.rvi").forEach(e=>{ const r=e.getBoundingClientRect(); if(r.top<innerHeight) e.classList.add("in"); }),60);
 })();

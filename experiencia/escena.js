@@ -8,6 +8,7 @@
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const saveData = !!(navigator.connection && navigator.connection.saveData);
 const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+const lite = document.documentElement.classList.contains("lite");
 
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const sceneProgress = (top, height, viewport) => clamp(-top / Math.max(1, height - viewport));
@@ -39,7 +40,7 @@ function mountScene(el, onProgress) {
 
 /* ───────── luz sobre el fotograma real ───────── */
 function startLight() {
-  if (reduce || saveData) return;
+  if (reduce || saveData || lite) return;
   const frame = document.querySelector("#hPh .fr");
   const hero = document.querySelector(".hero");
   if (!frame || !hero) return;
@@ -189,7 +190,7 @@ let bookDispose = () => {};
 function mountBook() {
   bookDispose();
   bookDispose = () => {};
-  if (reduce || saveData) return;
+  if (reduce || saveData || lite) return;
   const stage = document.querySelector("#feat .stage");
   const coverEl = stage?.querySelector(".fc");
   if (!stage || !coverEl) return;
@@ -485,7 +486,7 @@ window.ehcFx = {
   whoosh() { noise(0.12, 480, 0.04); }
 };
 function mountCurtain() {
-  if (reduce || saveData) return;
+  if (reduce || saveData || lite) return;
   const canvas = document.createElement("canvas");
   canvas.className = "cortina";
   canvas.setAttribute("aria-hidden", "true");
@@ -563,7 +564,7 @@ function mountHeroPlate() {
   slot.appendChild(plate("experiencia/medios/cuarto", save));
 }
 function mountDepth() {
-  if (reduce) return;
+  if (reduce || lite) return;
   const hero = document.querySelector(".hero");
   const puente = document.querySelector(".puente");
   const tl = document.getElementById("tl");
@@ -619,7 +620,7 @@ function mountMagnet() {
   });
 }
 function mountStudioTilt() {
-  if (!fine || reduce) return;
+  if (!fine || reduce || lite) return;
   document.querySelectorAll(".svc-panel").forEach((el) => {
     el.addEventListener("pointermove", (e) => {
       const r = el.getBoundingClientRect();
